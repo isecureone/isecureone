@@ -1,607 +1,1839 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>iSecureOne | Global Outsourcing Resources</title>
-<meta name="claude:search" content="Landing page for iSecureOne, a global outsourcing provider of pre-screened technology professionals for short-term and long-term engagements, including C2C contracts. Covers identity and access management, cloud (AWS, Azure, GCP), front-end and back-end development, data, databases, QA, and ServiceNow and Salesforce platforms. Animated, responsive, with contact details. Also known as a technical staffing and outsourcing brochure.">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sindoor | IAM & Security Architecture</title>
 <style>
   :root {
-    --blue: #0078D4;
-    --dark: #2B579A;
-    --navy: #1F3A5F;
-    --sky: #DEECF9;
-    --grey: #F3F2F1;
-    --line: #E1DFDD;
-    --text: #201F1E;
-    --muted: #605E5C;
-    --white: #FFFFFF;
-    --shadow: 0 10px 30px rgba(31, 58, 95, 0.12);
+    --red: #b91c1c;
+    --red-light: #fdf2f2;
+    --dark: #1f2937;
+    --grey: #6b7280;
+    --border: #e5e7eb;
+    --bg: #ffffff;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+  html { scroll-behavior: smooth; }
+
   body {
-    font-family: "Segoe UI", Calibri, "Helvetica Neue", Arial, sans-serif;
-    color: var(--text);
-    background: var(--white);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--dark);
+    background: var(--bg);
     line-height: 1.6;
     overflow-x: hidden;
   }
-  img, svg { max-width: 100%; }
-  a { color: var(--dark); text-decoration: none; }
 
-  /* ---------- Reveal animation ---------- */
-  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
-  .reveal.visible { opacity: 1; transform: none; }
-  .delay-1 { transition-delay: .1s; }
-  .delay-2 { transition-delay: .2s; }
-  .delay-3 { transition-delay: .3s; }
-  .delay-4 { transition-delay: .4s; }
+  a { color: inherit; text-decoration: none; }
 
-  /* ---------- Navigation ---------- */
+  /* ---------- Navbar ---------- */
   nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-    padding-top: env(safe-area-inset-top, 0px);
-    background: rgba(255,255,255,.92);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
-    transition: box-shadow .3s ease;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 6%;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    animation: slideDown 0.6s ease both;
   }
-  nav.scrolled { box-shadow: 0 4px 18px rgba(0,0,0,.08); }
-  .nav-inner {
-    max-width: 1140px; margin: 0 auto; padding: 14px 24px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  .logo { font-weight: 800; font-size: 1.5rem; color: var(--red); letter-spacing: 1px; }
+  .nav-brand { display: flex; align-items: center; gap: 28px; }
+  .nav-phones { display: flex; gap: 18px; font-size: 0.82rem; color: var(--grey); white-space: nowrap; }
+  .nav-phones a { display: inline-flex; align-items: center; gap: 4px; transition: color 0.2s ease; }
+  .nav-phones a strong { color: var(--red); font-weight: 700; }
+  .ph-icon { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .flag { font-size: 1rem; line-height: 1; }
+  .nav-phones a:hover { color: var(--red); }
+  nav ul { display: flex; gap: 28px; list-style: none; }
+  nav ul a { font-size: 0.95rem; position: relative; }
+  nav ul a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 0; height: 2px;
+    background: var(--red);
+    transition: width 0.3s ease;
   }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy); font-size: 1.1rem; }
-  .logo {
-    width: 36px; height: 36px; border-radius: 9px;
-    background: linear-gradient(135deg, var(--blue), var(--dark));
-    display: flex; align-items: center; justify-content: center; gap: 3px; color: #fff; font-weight: 800; font-size: 1rem;
-    box-shadow: 0 4px 10px rgba(0,120,212,.35);
+  nav ul a:hover::after { width: 100%; }
+  .btn-nav {
+    background: var(--red);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .logo .eye { width: 15px; height: 15px; flex: none; }
-  .nav-links { display: flex; gap: 22px; list-style: none; }
-  .nav-links a { color: var(--muted); font-size: .95rem; font-weight: 500; transition: color .2s; }
-  .nav-links a:hover { color: var(--blue); }
-  .nav-cta {
-    background: var(--blue); color: #fff !important; padding: 9px 18px; border-radius: 6px;
-    transition: background .2s, transform .2s;
-  }
-  .nav-cta:hover { background: var(--dark); transform: translateY(-1px); }
+  .btn-nav:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(185, 28, 28, 0.3); }
 
   /* ---------- Hero ---------- */
   .hero {
-    position: relative; overflow: hidden;
-    min-height: 100vh; padding: 140px 24px 90px;
-    display: flex; align-items: center;
-    background: linear-gradient(135deg, var(--navy) 0%, var(--dark) 55%, var(--blue) 100%);
-    color: #fff;
-  }
-  .hero::before {
-    content: ""; position: absolute; inset: 0;
-    background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px);
-    background-size: 26px 26px; opacity: .5;
-    animation: drift 30s linear infinite;
-  }
-  @keyframes drift { to { background-position: 260px 260px; } }
-
-  .orb { position: absolute; border-radius: 50%; filter: blur(2px); opacity: .25; animation: float 12s ease-in-out infinite; }
-  .orb.a { width: 340px; height: 340px; background: #50E6FF; top: -80px; right: -60px; }
-  .orb.b { width: 220px; height: 220px; background: #FFB900; bottom: 40px; left: -60px; animation-duration: 16s; opacity: .18; }
-  .orb.c { width: 140px; height: 140px; background: #7FBA00; top: 40%; left: 45%; animation-duration: 10s; opacity: .15; }
-  @keyframes float {
-    0%, 100% { transform: translate(0,0) scale(1); }
-    50% { transform: translate(20px,-30px) scale(1.06); }
-  }
-
-  .hero-inner { position: relative; max-width: 1140px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
-    padding: 6px 14px; border-radius: 999px; font-size: .85rem; letter-spacing: .04em;
-  }
-  .pulse { width: 8px; height: 8px; border-radius: 50%; background: #7FBA00; box-shadow: 0 0 0 0 rgba(127,186,0,.7); animation: pulse 2s infinite; }
-  @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(127,186,0,.7); }
-    70% { box-shadow: 0 0 0 10px rgba(127,186,0,0); }
-    100% { box-shadow: 0 0 0 0 rgba(127,186,0,0); }
-  }
-  h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.12; margin: 20px 0 18px; font-weight: 800; }
-  .hero p.lead { font-size: 1.15rem; color: #DEECF9; max-width: 560px; }
-  .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 14px 26px; border-radius: 8px; font-weight: 600; font-size: 1rem;
-    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
-  }
-  .btn-primary { background: #fff; color: var(--navy); box-shadow: 0 8px 22px rgba(0,0,0,.18); }
-  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,.25); }
-  .btn-ghost { border: 1.5px solid rgba(255,255,255,.6); color: #fff; }
-  .btn-ghost:hover { background: rgba(255,255,255,.12); transform: translateY(-3px); }
-
-  /* Globe */
-  .globe-wrap { position: relative; width: 100%; aspect-ratio: 1; max-width: 460px; justify-self: center; }
-  .globe {
-    position: absolute; inset: 8%; border-radius: 50%;
-    background:
-      radial-gradient(circle at 32% 30%, rgba(255,255,255,.35), transparent 42%),
-      radial-gradient(circle at 60% 70%, rgba(0,0,0,.25), transparent 55%),
-      linear-gradient(160deg, #1f6fb8, #0b3d70);
-    box-shadow: inset -20px -24px 60px rgba(0,0,0,.35), 0 30px 60px rgba(0,0,0,.35);
+    min-height: auto;
+    padding: 120px 6% 80px;
+    display: block;
+    background: linear-gradient(135deg, var(--red-light), #ffffff 70%);
+    position: relative;
     overflow: hidden;
-    animation: spin 40s linear infinite;
   }
-  .globe::after {
-    content: ""; position: absolute; inset: 0;
-    background:
-      repeating-linear-gradient(90deg, transparent 0 46px, rgba(255,255,255,.14) 46px 48px),
-      repeating-linear-gradient(0deg, transparent 0 46px, rgba(255,255,255,.14) 46px 48px);
+  .hero-row {
+    min-height: calc(100vh - 200px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .hero-text { max-width: 620px; }
+  .hero-carousel { margin-top: 40px; }
+  .hero-carousel .carousel-stage { --card-w: 280px; --card-h: 230px; --radius: 300px; height: 280px; }
+  .hero-carousel .c-card { padding: 24px 22px; }
+  .hero-carousel .c-card h3 { font-size: 1.05rem; }
+  .hero-carousel .c-card p { font-size: 0.9rem; margin-bottom: 12px; }
+  .hero-carousel .c-card .c-icon { width: 50px; height: 50px; font-size: 1.4rem; margin-bottom: 12px; }
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    animation: fadeUp 0.9s ease both 0.2s;
+  }
+  .hero h1 span { color: var(--red); }
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--grey);
+    margin-bottom: 32px;
+    animation: fadeUp 0.9s ease both 0.4s;
+  }
+  .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeUp 0.9s ease both 0.6s; }
+  .btn {
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 600;
+    border: 2px solid var(--red);
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .btn-primary { background: var(--red); color: #fff; }
+  .btn-outline { background: transparent; color: var(--red); }
+  .btn:hover { transform: translateY(-3px); }
+  .btn-outline:hover { background: var(--red); color: #fff; }
+
+  .hero-visual {
+    width: 420px;
+    height: 420px;
+    max-width: 100%;
+    position: relative;
+    animation: float 6s ease-in-out infinite;
+  }
+  .orb {
+    position: absolute;
     border-radius: 50%;
+    background: var(--red-light);
+    border: 2px solid #f3d6d6;
   }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .ring {
-    position: absolute; inset: 0; border-radius: 50%;
-    border: 1.5px dashed rgba(255,255,255,.35);
-    animation: spin 24s linear infinite reverse;
-  }
-  .ring.r2 { inset: -10%; border-style: solid; border-color: rgba(80,230,255,.25); animation-duration: 34s; }
-  .node {
-    position: absolute; width: 14px; height: 14px; border-radius: 50%;
-    background: #50E6FF; box-shadow: 0 0 0 4px rgba(80,230,255,.25);
-    animation: blink 2.4s ease-in-out infinite;
-  }
-  .node:nth-child(odd) { animation-delay: .6s; }
-  .node.n1 { top: 22%; left: 28%; }
-  .node.n2 { top: 60%; left: 70%; background: #FFB900; box-shadow: 0 0 0 4px rgba(255,185,0,.25); }
-  .node.n3 { top: 72%; left: 22%; background: #7FBA00; box-shadow: 0 0 0 4px rgba(127,186,0,.25); }
-  .node.n4 { top: 36%; left: 78%; }
-  @keyframes blink { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: .6; } }
+  .orb.one { width: 300px; height: 300px; top: 60px; left: 60px; animation: pulse 4s ease-in-out infinite; }
+  .orb.two { width: 120px; height: 120px; top: 0; right: 20px; background: var(--red); opacity: 0.15; }
+  .orb.three { width: 80px; height: 80px; bottom: 20px; left: 10px; background: var(--red); opacity: 0.25; }
 
   /* ---------- Sections ---------- */
-  section { padding: 96px 24px; }
-  .container { max-width: 1140px; margin: 0 auto; }
-  .section-head { text-align: center; max-width: 700px; margin: 0 auto 56px; }
-  .tag { color: var(--blue); font-weight: 700; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
-  h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); color: var(--navy); margin: 10px 0 14px; line-height: 1.2; }
-  .section-head p { color: var(--muted); font-size: 1.05rem; }
-
-  /* Stats */
-  .stats { background: var(--grey); padding: 0 24px; }
-  .stats-grid {
-    max-width: 1140px; margin: -60px auto 0; position: relative; z-index: 2;
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  section { padding: 100px 6%; }
+  .section-title {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 12px;
+    text-align: center;
   }
-  .stat {
-    background: #fff; border-radius: 14px; padding: 28px 22px; text-align: center;
-    box-shadow: var(--shadow); border-top: 4px solid var(--blue);
-    transition: transform .3s ease, box-shadow .3s ease;
-  }
-  .stat:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(31,58,95,.18); }
-  .stat .num { font-size: 2.4rem; font-weight: 800; color: var(--dark); }
-  .stat .label { color: var(--muted); font-size: .95rem; margin-top: 4px; }
-  .stats-spacer { height: 60px; background: var(--grey); }
-
-  /* Models */
-  .models { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-  .model {
-    border-radius: 18px; padding: 40px 36px; color: #fff; position: relative; overflow: hidden;
-    transition: transform .35s ease, box-shadow .35s ease;
-  }
-  .model:hover { transform: translateY(-8px); box-shadow: 0 24px 50px rgba(31,58,95,.25); }
-  .model.short { background: linear-gradient(135deg, var(--blue), #2E8BE0); }
-  .model.long { background: linear-gradient(135deg, var(--dark), var(--navy)); }
-  .model::after {
-    content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%;
-    background: rgba(255,255,255,.08); right: -70px; top: -70px;
-    transition: transform .6s ease;
-  }
-  .model:hover::after { transform: scale(1.4); }
-  .model h3 { font-size: 1.5rem; margin-bottom: 14px; }
-  .model ul { list-style: none; display: grid; gap: 10px; }
-  .model li { padding-left: 28px; position: relative; color: #EAF3FC; }
-  .model li::before {
-    content: "✓"; position: absolute; left: 0; top: 0;
-    width: 20px; height: 20px; border-radius: 50%; background: rgba(255,255,255,.2);
-    font-size: .75rem; display: grid; place-items: center; font-weight: 700;
-  }
-  .model .badge { display: inline-block; font-size: .8rem; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,.18); margin-bottom: 16px; }
-
-  /* Global coverage */
-  .regions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .region {
-    background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 32px 28px;
-    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
-  }
-  .region:hover { transform: translateY(-6px); border-color: var(--blue); box-shadow: var(--shadow); }
-  .region .icon {
-    width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center;
-    background: var(--sky); color: var(--dark); font-size: 1.6rem; margin-bottom: 18px;
-    transition: transform .4s ease;
-  }
-  .region:hover .icon { transform: rotate(-8deg) scale(1.08); }
-  .region h3 { color: var(--navy); margin-bottom: 8px; }
-  .region p { color: var(--muted); font-size: .97rem; }
-  .coverage-note {
-    margin-top: 36px; text-align: center; color: var(--muted); font-size: .98rem;
-    background: var(--grey); padding: 18px 24px; border-radius: 12px;
+  .section-sub {
+    text-align: center;
+    color: var(--grey);
+    margin: 0 auto 50px;
+    max-width: 680px;
   }
 
-  /* Practice grid */
-  .practice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
-  .card {
-    background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 20px;
-    position: relative; overflow: hidden;
-    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
   }
-  .card::before {
-    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--blue);
-    transform: scaleY(0); transform-origin: top; transition: transform .35s ease;
-  }
-  .card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: transparent; }
-  .card:hover::before { transform: scaleY(1); }
-  .card .no { font-size: .8rem; color: var(--blue); font-weight: 700; letter-spacing: .08em; }
-  .card h4 { color: var(--navy); font-size: 1.08rem; margin: 6px 0 8px; }
-  .card p { color: var(--muted); font-size: .92rem; line-height: 1.5; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
 
-  /* Why */
-  .why { background: linear-gradient(180deg, #fff, var(--grey)); }
-  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-  .why-item { text-align: center; padding: 10px; }
-  .why-item .circle {
-    width: 74px; height: 74px; margin: 0 auto 16px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--blue), var(--dark)); color: #fff;
-    display: grid; place-items: center; font-size: 1.6rem; box-shadow: 0 10px 22px rgba(0,120,212,.3);
-    transition: transform .4s ease;
+  /* ---------- Expertise chips ---------- */
+  .expertise { background: #f9fafb; }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    max-width: 1100px;
+    margin: 0 auto;
   }
-  .why-item:hover .circle { transform: translateY(-6px) rotate(6deg); }
-  .why-item h4 { color: var(--navy); margin-bottom: 6px; }
-  .why-item p { color: var(--muted); font-size: .94rem; }
-
-  /* Contact */
-  .contact {
-    background: linear-gradient(135deg, var(--navy), var(--dark));
-    color: #fff; position: relative; overflow: hidden;
-  }
-  .contact::before {
-    content: ""; position: absolute; width: 480px; height: 480px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(80,230,255,.25), transparent 65%);
-    top: -160px; right: -120px; animation: float 14s ease-in-out infinite;
-  }
-  .contact-grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .contact h2 { color: #fff; }
-  .contact p.lead { color: #DEECF9; margin-bottom: 26px; }
-  .contact-cards { display: grid; gap: 16px; }
-  .contact-item {
-    display: flex; align-items: center; gap: 16px;
-    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
-    border-radius: 14px; padding: 18px 20px; color: #fff;
-    transition: background .25s ease, transform .25s ease;
-  }
-  .contact-item:hover { background: rgba(255,255,255,.18); transform: translateX(8px); }
-  .contact-item .ic {
-    width: 46px; height: 46px; border-radius: 12px; background: #fff; color: var(--dark);
-    display: grid; place-items: center; font-size: 1.2rem; flex-shrink: 0;
-  }
-  .contact-item small { display: block; color: #9CC9F0; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
-  .contact-item span { font-weight: 600; font-size: 1.05rem; word-break: break-word; }
-
-  footer { background: #0F1F33; color: #9FB3C8; padding: 28px 24px; text-align: center; font-size: .9rem; }
-  footer strong { color: #fff; }
-
-  /* ---------- Testing team ---------- */
-  .testing { background: var(--grey); }
-  .trend-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .trend {
-    background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px 24px;
-    position: relative; overflow: hidden;
-    transition: transform .3s ease, box-shadow .3s ease;
-  }
-  .trend::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
-    background: linear-gradient(90deg, var(--blue), #50E6FF);
-    transform: scaleX(0); transform-origin: left; transition: transform .45s ease;
-  }
-  .trend:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
-  .trend:hover::after { transform: scaleX(1); }
-  .trend .ti {
-    width: 52px; height: 52px; border-radius: 13px; margin-bottom: 16px;
-    background: linear-gradient(135deg, var(--blue), var(--dark)); color: #fff;
-    display: grid; place-items: center; font-size: 1.35rem;
-    box-shadow: 0 8px 18px rgba(0,120,212,.28);
-    transition: transform .4s ease;
-  }
-  .trend:hover .ti { transform: rotate(-6deg) scale(1.08); }
-  .trend h3 { color: var(--navy); font-size: 1.12rem; margin-bottom: 8px; }
-  .trend p { color: var(--muted); font-size: .94rem; line-height: 1.55; }
-  .testing-sub { text-align: center; font-weight: 700; color: var(--navy); margin: 52px 0 18px; font-size: 1.1rem; }
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
   .chip {
-    background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px;
-    font-size: .9rem; font-weight: 600; color: var(--dark);
-    transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
+    background: #fff;
+    border: 2px solid #f3d6d6;
+    color: var(--red);
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    opacity: 0;
+    transform: scale(0.9);
+    animation: chipIn 0.5s ease forwards;
+    animation-delay: calc(var(--i) * 0.06s + 0.2s);
   }
-  .chip:hover { background: var(--blue); color: #fff; border-color: var(--blue); transform: translateY(-3px); }
-  @media (max-width: 960px) { .trend-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 640px) { .trend-grid { grid-template-columns: 1fr; } }
+  .chip:hover { background: var(--red); color: #fff; transform: translateY(-4px) scale(1.03); }
 
-  /* ---------- Responsive ---------- */
-  @media (max-width: 960px) {
-    .hero-inner, .contact-grid { grid-template-columns: 1fr; }
-    .globe-wrap { max-width: 340px; margin-top: 30px; }
-    .stats-grid, .why-grid { grid-template-columns: repeat(2, 1fr); }
-    .regions { grid-template-columns: 1fr 1fr; }
-    .nav-links li:not(:last-child) { display: none; }
+  /* ---------- Services cards ---------- */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
   }
-  @media (max-width: 640px) {
-    .models, .regions { grid-template-columns: 1fr; }
-    .stats-grid, .why-grid { grid-template-columns: 1fr 1fr; }
-    .hero { padding-top: 120px; }
-    section { padding: 72px 18px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 32px 28px;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+    border-color: #f3d6d6;
+  }
+  .card .icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: var(--red-light);
+    color: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 18px;
+    transition: transform 0.35s ease;
+  }
+  .card:hover .icon { transform: rotate(-8deg) scale(1.1); }
+  .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+  .card p { color: var(--grey); font-size: 0.95rem; }
+
+  /* ---------- Positions ---------- */
+  .positions {
+    max-width: 800px;
+    margin: 0 auto;
+    display: grid;
+    gap: 14px;
+  }
+  .position {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #fff;
+    border-left: 5px solid var(--red);
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+  }
+  .position:hover { transform: translateX(10px); }
+  .position .dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--red);
+    flex-shrink: 0;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  .position span { font-weight: 600; font-size: 1.1rem; }
+
+  /* "Why Choose Us": 8 items in two columns of four */
+  .positions {
+    max-width: 1000px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (max-width: 700px) {
+    .positions { grid-template-columns: 1fr; }
+  }
+
+  /* Why Choose Us: hover to expand a three-line description */
+  .position { align-items: flex-start; cursor: default; }
+  .position .dot { margin-top: 8px; }
+  .pos-text { display: flex; flex-direction: column; min-width: 0; }
+  .pos-detail {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    margin-top: 0;
+    transition: grid-template-rows 0.45s ease, opacity 0.35s ease, margin-top 0.35s ease;
+  }
+  .pos-detail p {
+    min-height: 0;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    margin: 0;
+    color: var(--grey);
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .position:hover .pos-detail,
+  .position:focus-visible .pos-detail {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 10px;
+  }
+  .position:focus-visible { outline: 3px solid rgba(185, 28, 28, 0.35); outline-offset: 3px; }
+
+  /* Red accent on the right side of each position card, matching the left */
+  .position { border-right: 5px solid var(--red); }
+
+  /* ---------- Contact ---------- */
+  .contact { background: var(--dark); color: #fff; }
+  .contact .section-sub { color: #d1d5db; }
+  .contact-form {
+    max-width: 560px;
+    margin: 0 auto;
+    display: grid;
+    gap: 16px;
+  }
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid #374151;
+    background: #111827;
+    color: #fff;
+    font: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--red);
+    box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.25);
+  }
+  .contact-form textarea { min-height: 130px; resize: vertical; }
+  .contact-form .btn { justify-self: start; }
+
+  /* Left-align the Contact heading and intro to match the two-column layout below */
+  .contact .section-title {
+    text-align: left;
+    margin: 0 0 12px;
+  }
+  .contact .section-sub {
+    text-align: left;
+    max-width: none;
+    margin: 0 0 28px;
+    min-height: 1.6em;
+  }
+  .contact-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .contact-col .contact-form { margin: 0; max-width: none; }
+  .contact-col.contact-map { gap: 14px; }
+
+  /* ---------- Contact two-column layout with map ---------- */
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: start;
+  }
+  .contact-layout .contact-form { max-width: none; margin: 0; }
+  .contact-map { display: grid; gap: 14px; }
+  .map-frame {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #374151;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    height: 340px;
+  }
+  /* Map controls overlay the map itself */
+  .map-overlay {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    max-width: calc(100% - 28px);
+    background: rgba(17, 24, 39, 0.85);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid #374151;
+    border-radius: 12px;
+  }
+  .map-overlay .map-toolbar { gap: 10px; }
+  .map-overlay .map-status:empty { display: none; }
+  .map-frame { position: relative; background: linear-gradient(135deg, #111827, #1f2937); }
+  .map-frame::before {
+    content: "Loading map...";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    font-size: 0.95rem;
+    z-index: 0;
+  }
+  .map-frame iframe { position: relative; z-index: 1; width: 100%; height: 100%; border: 0; display: block; }
+  .map-toolbar { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .map-label { color: #e5e7eb; font-weight: 600; }
+  .map-btn { font-size: 0.9rem; padding: 10px 18px; color: #fca5a5; border-color: var(--red); }
+  .map-status { color: #9ca3af; min-height: 1.4em; font-size: 0.9rem; margin: 0; }
+  .office-tabs { display: flex; gap: 10px; }
+  .office-tab {
+    background: #111827;
+    color: #e5e7eb;
+    border: 1px solid #374151;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .office-tab:hover { border-color: var(--red); color: #fff; }
+  .office-tab.active { background: var(--red); border-color: var(--red); color: #fff; }
+  .office-list { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .office-list li {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    padding: 14px;
+    display: grid;
+    gap: 4px;
+    transition: border-color 0.2s ease;
+  }
+  .office-list strong { color: #fff; font-size: 0.9rem; }
+  .office-list span { color: #9ca3af; font-size: 0.85rem; }
+  .office-list a { color: #fca5a5; font-size: 0.85rem; word-break: break-word; }
+  .office-list a:hover { color: #fff; }
+  @media (max-width: 900px) {
+    .contact-layout { grid-template-columns: 1fr; gap: 36px; }
+    .office-list { grid-template-columns: 1fr; }
+  }
+
+  footer {
+    text-align: center;
+    padding: 28px;
+    background: #111827;
+    color: #9ca3af;
+    font-size: 0.9rem;
+  }
+
+  /* ---------- Footer social links ---------- */
+  footer .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .social-link {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    border: 1px solid #374151;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d1d5db;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .social-link svg { width: 18px; height: 18px; fill: currentColor; }
+  .social-link:hover { background: var(--red); border-color: var(--red); color: #fff; transform: translateY(-3px); }
+  .social-link:focus-visible { outline: 3px solid rgba(185, 28, 28, 0.4); outline-offset: 3px; }
+  .footer-copy { margin: 0; }
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 40px;
+    max-width: 1200px;
+    margin: 0 auto 36px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #1f2937;
+  }
+  .footer-top .footer-logo { margin: 0; justify-content: flex-start; }
+  .footer-phones { display: flex; flex-wrap: wrap; gap: 14px 28px; }
+  .footer-phones a {
+    color: #e5e7eb;
+    font-size: 0.95rem;
+    padding: 8px 16px;
+    border: 1px solid #374151;
+    border-radius: 999px;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .footer-phones a { display: inline-flex; align-items: center; gap: 8px; }
+  .footer-phones .ph-icon { stroke: #fca5a5; }
+  .footer-phones a strong { color: #fca5a5; margin-right: 6px; font-weight: 700; }
+  .footer-phones a:hover { border-color: var(--red); color: #fff; }
+  .connect-title {
+    color: #fff;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    padding-left: 10px;
+    border-left: 3px solid var(--red);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto 34px;
+    text-align: left;
+    align-items: start;
+  }
+  .footer-connect .footer-logo { justify-content: flex-start; margin-bottom: 16px; }
+  .footer-connect .social-links { justify-content: flex-start; margin-bottom: 0; }
+  .office h4 {
+    color: #fff;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    padding-left: 10px;
+    border-left: 3px solid var(--red);
+  }
+  .office p { margin-bottom: 6px; line-height: 1.5; padding-left: 13px; }
+  .office a { color: #d1d5db; transition: color 0.2s ease; }
+  .office a:hover { color: #fca5a5; }
+  @media (max-width: 1000px) {
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .footer-grid { grid-template-columns: 1fr; text-align: center; }
+    .office h4 { border-left: none; padding-left: 0; }
+    .office p { padding-left: 0; }
+    .footer-connect .social-links { justify-content: center; }
+    .connect-title { border-left: none; padding-left: 0; }
+    .footer-top { justify-content: center; text-align: center; }
+    .footer-top .footer-logo { justify-content: center; }
+    .footer-phones { justify-content: center; }
+  }
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+  }
+  .footer-logo svg { width: 28px; height: 28px; }
+
+  /* ---------- Secure shield graphic ---------- */
+  .secure-svg { width: 100%; height: 100%; overflow: visible; }
+  .secure-svg .ring {
+    fill: none;
+    stroke: var(--red);
+    stroke-width: 2;
+    stroke-dasharray: 6 10;
+    opacity: 0.35;
+    transform-origin: 200px 200px;
+    animation: spin 18s linear infinite;
+  }
+  .secure-svg .ring-2 { animation-direction: reverse; animation-duration: 12s; stroke-dasharray: 2 12; }
+  .secure-svg .shield-fill {
+    fill: var(--red-light);
+    opacity: 0;
+    animation: fadeIn 0.8s ease 0.6s forwards;
+  }
+  .secure-svg .shield {
+    fill: none;
+    stroke: var(--red);
+    stroke-width: 6;
+    stroke-linejoin: round;
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation: drawShield 1.8s ease-out 0.2s forwards;
+  }
+  .secure-svg .lock { transform-origin: 200px 200px; animation: lockIn 0.8s cubic-bezier(.2,1.4,.4,1) 1.6s both; }
+  .secure-svg .shackle {
+    fill: none;
+    stroke: var(--dark);
+    stroke-width: 8;
+    stroke-linecap: round;
+    transform-origin: 178px 196px;
+    animation: shackleOpen 1.6s ease-in-out 2.6s infinite alternate;
+  }
+  .secure-svg .body { fill: var(--red); }
+  .secure-svg .keyhole { fill: #fff; }
+  .secure-svg rect.keyhole { fill: #fff; }
+  .secure-svg .scan-dot {
+    fill: var(--red);
+    opacity: 0.8;
+    animation: scan 3.2s ease-in-out 2s infinite;
+  }
+  .secure-label {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--dark);
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 4px;
+    font-size: 0.85rem;
+    padding: 8px 18px;
+    border-radius: 999px;
+    animation: fadeUp 0.8s ease 2s both;
+  }
+
+  /* ---------- Full-width corporate banner ---------- */
+  .banner {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    height: 560px;
+    overflow: hidden;
+    background: linear-gradient(120deg, #7f1d1d 0%, #1f2937 100%);
+    color: #fff;
+  }
+  .banner-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+  }
+  .banner-slide.active { opacity: 1; pointer-events: auto; }
+  .banner-slide img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.04);
+    transition: transform 6s ease;
+  }
+  .banner-slide.active img { transform: scale(1); }
+  .banner-slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(17,24,39,0.9) 0%, rgba(17,24,39,0.65) 45%, rgba(17,24,39,0.15) 100%);
+    z-index: 1;
+  }
+  .banner-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 6%;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+  }
+  .banner-slide.active .banner-content { opacity: 1; transform: translateY(0); }
+  .banner-kicker {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #fca5a5;
+    border-left: 3px solid var(--red);
+    padding-left: 12px;
+    margin-bottom: 18px;
+  }
+  .banner-content h2 {
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+    line-height: 1.15;
+    margin-bottom: 18px;
+    color: #fff;
+  }
+  .banner-content p {
+    font-size: 1.1rem;
+    color: #e5e7eb;
+    max-width: 620px;
+    margin-bottom: 30px;
+  }
+  .banner-outline { color: #fff; border-color: #fff; }
+  .banner-outline:hover { background: #fff; color: var(--dark); }
+  .banner-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.7);
+    background: rgba(17,24,39,0.35);
+    color: #fff;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .banner-arrow:hover { background: var(--red); border-color: var(--red); }
+  .banner-prev { left: 3%; }
+  .banner-next { right: 3%; }
+  .banner-dots {
+    position: absolute;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    gap: 10px;
+  }
+  .banner-dots button {
+    width: 12px; height: 12px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(255,255,255,0.45);
+    cursor: pointer;
+    padding: 0;
+    transition: width 0.3s ease, background 0.3s ease;
+  }
+  .banner-dots button.active { width: 32px; background: #fff; }
+
+  @media (max-width: 800px) {
+    .banner { height: 500px; }
+    .banner-slide::before { background: linear-gradient(180deg, rgba(17,24,39,0.6) 0%, rgba(17,24,39,0.9) 100%); }
+    .banner-content { text-align: left; }
+    .banner-arrow { display: none; }
+  }
+
+  /* ---------- Banner side visuals (animated security illustrations) ---------- */
+  .banner-visual {
+    position: absolute;
+    right: 9%;
+    top: 50%;
+    width: min(380px, 32vw);
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-50%) translateX(40px);
+    transition: opacity 0.9s ease 0.4s, transform 0.9s ease 0.4s;
+  }
+  .banner-slide.active .banner-visual { opacity: 1; transform: translateY(-50%) translateX(0); }
+  .banner-visual svg { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.35)); }
+  .bv-float { animation: bvFloat 6s ease-in-out infinite; }
+  .bv-spin { transform-origin: 200px 180px; animation: bvSpin 22s linear infinite; }
+  .bv-spin-rev { transform-origin: 200px 180px; animation: bvSpin 16s linear infinite reverse; }
+  .bv-ring { transform-origin: 200px 180px; animation: bvPulse 4s ease-in-out infinite; }
+  .bv-ring.d { animation-delay: 2s; }
+  .bv-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: bvBar 2.6s ease-in-out infinite alternate; }
+  .bv-scan { animation: bvScan 3.2s ease-in infinite; }
+  .bv-check { stroke-dasharray: 30; animation: bvCheck 2.6s ease-in-out infinite; }
+  .bv-flow { stroke-dasharray: 6 6; animation: bvFlow 1.2s linear infinite; }
+  .bv-key { animation: bvKey 4s ease-in-out infinite; }
+  .bv-avatar { animation: bvFloat 5s ease-in-out infinite; }
+  .bv-avatar.d { animation-delay: 1.5s; }
+
+  @keyframes bvFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes bvSpin { to { transform: rotate(360deg); } }
+  @keyframes bvPulse { 0%,100% { transform: scale(1); opacity: 0.25; } 50% { transform: scale(1.06); opacity: 0.7; } }
+  @keyframes bvBar { from { transform: scaleY(0.45); } to { transform: scaleY(1); } }
+  @keyframes bvScan { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(230px); opacity: 0; } }
+  @keyframes bvCheck { 0%,100% { stroke-dashoffset: 30; } 40%,70% { stroke-dashoffset: 0; } }
+  @keyframes bvFlow { to { stroke-dashoffset: -24; } }
+  @keyframes bvKey { 0% { transform: translateX(-90px); opacity: 0; } 30% { opacity: 1; } 65% { transform: translateX(0); opacity: 1; } 85%,100% { transform: translateX(0); opacity: 0; } }
+
+  @media (max-width: 900px) { .banner-visual { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .banner-visual * { animation: none !important; } }
+
+  /* ---------- Full-width sliding carousel ---------- */
+  .carousel-section { background: #fff; overflow: hidden; }
+  .carousel3d {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .carousel-stage {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 20px;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .c-track {
+    display: flex;
+    transition: transform 0.7s cubic-bezier(.22,.8,.3,1);
+    will-change: transform;
+  }
+  .c-card {
+    flex: 0 0 100%;
+    width: 100%;
+    min-height: 340px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 44px 48px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+  }
+  .c-card .c-icon {
+    width: 60px; height: 60px;
+    border-radius: 16px;
+    background: var(--red-light);
+    color: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.7rem;
+    margin-bottom: 18px;
+  }
+  .c-card h3 { font-size: 1.5rem; margin-bottom: 12px; }
+  .c-card p { color: var(--grey); font-size: 1.05rem; margin-bottom: 20px; }
+  .c-tags { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+  .c-tags span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--red);
+    background: var(--red-light);
+    border: 1px solid #f3d6d6;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  .carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 30px;
+  }
+  .c-btn {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    border: 2px solid var(--red);
+    background: #fff;
+    color: var(--red);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+  .c-btn:hover { background: var(--red); color: #fff; transform: scale(1.08); }
+  .c-btn:focus-visible, .c-dot:focus-visible { outline: 3px solid rgba(185, 28, 28, 0.35); outline-offset: 3px; }
+  .c-dots { display: flex; gap: 10px; }
+  .c-dot {
+    width: 10px; height: 10px;
+    border-radius: 999px;
+    border: none;
+    background: #f3d6d6;
+    cursor: pointer;
+    padding: 0;
+    transition: width 0.3s ease, background 0.3s ease;
+  }
+  .c-dot.active { width: 28px; background: var(--red); }
+
+  @media (max-width: 800px) {
+    .c-card { padding: 28px 22px; min-height: 360px; }
+    .c-card h3 { font-size: 1.25rem; }
+  }
+
+  /* ---------- Carousel cards: text box on the left, illustration on the right ---------- */
+  .carousel-stage {
+    border-radius: 22px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.08);
+  }
+  .c-card {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 28px;
+    align-items: stretch;
+    padding: 28px;
+    min-height: 380px;
+    background: linear-gradient(135deg, #ffffff 0%, #fdf2f2 100%);
+    border: none;
+    box-shadow: none;
+    border-radius: 22px;
+  }
+  .c-body {
+    background: #fff;
+    border: 1px solid #f3e4e4;
+    border-radius: 18px;
+    padding: 36px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    display: flex;
+    flex-direction: column;
+  }
+  .c-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+  }
+  .c-visual svg { width: 100%; height: auto; max-height: 340px; overflow: visible; }
+  @media (max-width: 800px) {
+    .c-card { grid-template-columns: 1fr; padding: 16px; min-height: 0; }
+    .c-body { padding: 26px; }
+    .c-visual svg { max-height: 200px; }
+  }
+
+  /* One white section per slide: text and illustration together, no inner boxes */
+  .c-card {
+    background: #fff;
+    border: none;
+    box-shadow: none;
+  }
+  .c-body {
+    background: #fff;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .c-visual { background: #fff; }
+
+  /* ---------- Delivery thumbnail cards ---------- */
+  .deliver-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 22px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .deliver-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .deliver-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(0,0,0,0.08);
+    border-color: #f3d6d6;
+  }
+  .d-thumb {
+    background: linear-gradient(135deg, var(--red-light), #fff);
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .d-thumb svg { width: 120px; height: 80px; }
+  .d-head {
+    padding: 18px 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .d-head h3 { font-size: 1.1rem; color: var(--dark); line-height: 1.2; }
+  .d-body { padding: 8px 20px 18px; flex: 1; }
+  .d-body p { color: var(--grey); font-size: 0.92rem; }
+  .d-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: #fafafa;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--grey);
+  }
+  .d-avatar { width: 28px; height: 28px; flex-shrink: 0; }
+
+  /* ---------- Keyframes ---------- */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes fadeIn { to { opacity: 1; } }
+  @keyframes drawShield { to { stroke-dashoffset: 0; } }
+  @keyframes lockIn { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
+  @keyframes shackleOpen { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+  @keyframes scan { 0%, 100% { transform: translateY(-40px); opacity: 0; } 50% { transform: translateY(40px); opacity: 0.9; } }
+  @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  @keyframes chipIn { to { opacity: 1; transform: scale(1); } }
+
+  @media (max-width: 800px) {
+    nav ul { display: none; }
+    .nav-phones { display: none; }
+    .hero { text-align: center; padding-top: 140px; }
+    .hero-row { flex-direction: column; min-height: auto; }
+    .hero-carousel .carousel-stage { --card-w: 240px; --card-h: 230px; --radius: 200px; height: 270px; }
+    .hero-buttons { justify-content: center; }
+    .hero-visual { width: 280px; height: 280px; }
+    .orb.one { width: 200px; height: 200px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .reveal { opacity: 1; transform: none; }
+    .chip { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
 
-<nav id="nav">
-  <div class="nav-inner">
-    <div class="brand"><div class="logo"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>iSecureOne</div>
-    <ul class="nav-links">
-      <li><a href="#global">Global</a></li>
-      <li><a href="#models">Engagements</a></li>
-      <li><a href="#practices">Practice Areas</a></li>
-      <li><a href="#testing">Testing</a></li>
-      <li><a href="#why">Why Us</a></li>
-      <li><a class="nav-cta" href="#contact">Contact</a></li>
-    </ul>
+<nav>
+  <div class="nav-brand">
+    <div class="logo">SINDOOR</div>
+    <div class="nav-phones">
+      <a href="tel:+442079460123"><strong>UK</strong> +44 20 7946 0123</a>
+      <a href="tel:+15550123456"><strong>US</strong> +1 (555) 012-3456</a>
+      <a href="tel:+919876543210"><strong>IN</strong> +91 98765 43210</a>
+    </div>
   </div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#sailpoint">SailPoint</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#positions">Positions</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
 </nav>
 
-<header class="hero">
-  <div class="orb a"></div>
-  <div class="orb b"></div>
-  <div class="orb c"></div>
-  <div class="hero-inner">
-    <div>
-      <span class="eyebrow reveal"><span class="pulse"></span> Available worldwide</span>
-      <h1 class="reveal delay-1">Global Outsourcing Resources for Short &amp; Long-Term Needs</h1>
-      <p class="lead reveal delay-2">Pre-screened technology professionals with 3 to 10+ years of experience, ready to support your projects across every region and time zone.</p>
-      <div class="hero-actions reveal delay-3">
-        <a class="btn btn-primary" href="#contact">Request Resources →</a>
-        <a class="btn btn-ghost" href="#practices">Explore Practice Areas</a>
-      </div>
-    </div>
-    <div class="globe-wrap reveal delay-2" aria-hidden="true">
-      <div class="ring r2"></div>
-      <div class="globe"></div>
-      <div class="ring"></div>
-      <div class="node n1"></div>
-      <div class="node n2"></div>
-      <div class="node n3"></div>
-      <div class="node n4"></div>
+<header class="hero" id="home">
+<div class="hero-row">
+  <div class="hero-text">
+    <h1>Securing Identity.<br /><span>Protecting Access.</span></h1>
+    <p>Enterprise identity, access and security architecture built for scale, compliance and Zero Trust.</p>
+    <div class="hero-buttons">
+      <a href="#services" class="btn btn-primary">Explore Services</a>
+      <a href="#contact" class="btn btn-outline">Contact Us</a>
     </div>
   </div>
-</header>
-
-<div class="stats">
-  <div class="stats-grid">
-    <div class="stat reveal"><div class="num" data-count="22">0</div><div class="label">Technology Practice Areas</div></div>
-    <div class="stat reveal delay-1"><div class="num" data-count="10" data-suffix="+">0</div><div class="label">Maximum Years of Experience</div></div>
-    <div class="stat reveal delay-2"><div class="num" data-count="3">0</div><div class="label">Regions Covered Worldwide</div></div>
-    <div class="stat reveal delay-3"><div class="num" data-count="24" data-suffix="/7">0</div><div class="label">Responsive Coordination</div></div>
+  <div class="hero-visual" aria-hidden="true">
+    <svg class="secure-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <circle class="ring ring-1" cx="200" cy="200" r="170" />
+      <circle class="ring ring-2" cx="200" cy="200" r="135" />
+      <path class="shield-fill" d="M200 70 L300 105 L300 195 C300 265 255 316 200 336 C145 316 100 265 100 195 L100 105 Z" />
+      <path class="shield" d="M200 70 L300 105 L300 195 C300 265 255 316 200 336 C145 316 100 265 100 195 L100 105 Z" />
+      <g class="lock">
+        <path class="shackle" d="M178 196 L178 176 C178 156 222 156 222 176 L222 196" />
+        <rect class="body" x="164" y="194" width="72" height="62" rx="10" />
+        <circle class="keyhole" cx="200" cy="218" r="7" />
+        <rect class="keyhole" x="197" y="222" width="6" height="16" rx="3" />
+      </g>
+      <circle class="scan-dot" cx="200" cy="200" r="6" />
+    </svg>
+    <div class="secure-label">SECURE</div>
   </div>
 </div>
-<div class="stats-spacer"></div>
 
-<section id="models">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="tag">Engagement Models</div>
-      <h2>Flexible outsourcing for every timeline</h2>
-      <p>Choose the model that fits your scope, budget, and duration.</p>
+</header>
+
+<section class="banner" id="banner" aria-roledescription="carousel" aria-label="Corporate highlights">
+  <div class="banner-slide active">
+    <img src="images/banner-hr-leader.jpg" alt="Confident HR leader in a corporate meeting" onerror="this.remove()" />
+    <div class="banner-content">
+      <span class="banner-kicker">Identity &amp; Access Leadership</span>
+      <h2>Trusted Partners for<br />Enterprise Identity</h2>
+      <p>Certified SailPoint and CyberArk specialists helping HR and IT leaders secure every user, every role and every access request.</p>
+      <a href="#contact" class="btn btn-primary">Talk to Our Experts</a>
     </div>
-    <div class="models">
-      <div class="model short reveal">
-        <span class="badge">Short-Term</span>
-        <h3>Project &amp; Urgent Staffing</h3>
-        <ul>
-          <li>Project-based and urgent staffing needs</li>
-          <li>Defined scope with flexible duration</li>
-          <li>Rapid onboarding of pre-screened resources</li>
-          <li>Ideal for peak workloads and specialized tasks</li>
-        </ul>
+      <div class="banner-visual" aria-hidden="true">
+        <svg viewBox="0 0 400 360">
+          <defs>
+            <linearGradient id="bvShield" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f87171"/>
+              <stop offset="1" stop-color="#991b1b"/>
+            </linearGradient>
+          </defs>
+          <circle class="bv-ring" cx="200" cy="180" r="150" fill="none" stroke="#fca5a5" stroke-width="1.5"/>
+          <circle class="bv-ring d" cx="200" cy="180" r="112" fill="none" stroke="#f87171" stroke-width="1.5"/>
+          <g class="bv-spin-rev">
+            <circle cx="350" cy="180" r="7" fill="#fca5a5"/>
+            <circle cx="125" cy="310" r="7" fill="#fca5a5"/>
+            <circle cx="125" cy="50" r="7" fill="#fca5a5"/>
+          </g>
+          <g class="bv-float">
+            <path d="M200 70 L290 102 V180 C290 240 250 282 200 302 C150 282 110 240 110 180 V102 Z" fill="url(#bvShield)" stroke="#fecaca" stroke-width="2"/>
+            <circle cx="200" cy="168" r="14" fill="#fff"/>
+            <rect x="195" y="168" width="10" height="26" rx="3" fill="#fff"/>
+            <circle cx="268" cy="232" r="20" fill="#22c55e"/>
+            <path class="bv-check" d="M258 232 L266 240 L280 224" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
       </div>
-      <div class="model long reveal delay-2">
-        <span class="badge">Long-Term</span>
-        <h3>Dedicated &amp; C2C Partnership</h3>
-        <ul>
-          <li>Dedicated resources for ongoing initiatives</li>
-          <li>Contract-to-Contract (C2C) arrangements</li>
-          <li>Continuity of knowledge and team stability</li>
-          <li>Ideal for product development and platform support</li>
-        </ul>
+  </div>
+  <div class="banner-slide">
+    <img src="images/banner-team-meeting.jpg" alt="Corporate team reviewing access governance dashboards" onerror="this.remove()" />
+    <div class="banner-content">
+      <span class="banner-kicker">Governance &amp; Compliance</span>
+      <h2>Access Governance<br />Built for Audit</h2>
+      <p>Certifications, segregation of duties and joiner-mover-leaver automation aligned with NIST, ISO 27001, PCI DSS and SOC 2.</p>
+      <a href="#sailpoint" class="btn btn-outline banner-outline">Explore SailPoint</a>
+    </div>
+      <div class="banner-visual" aria-hidden="true">
+        <svg viewBox="0 0 400 360">
+          <rect x="50" y="40" width="300" height="250" rx="18" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+          <rect x="75" y="62" width="120" height="10" rx="5" fill="rgba(255,255,255,0.55)"/>
+          <rect x="75" y="80" width="80" height="6" rx="3" fill="rgba(255,255,255,0.25)"/>
+          <rect class="bv-bar" x="80" y="200" width="26" height="70" rx="4" fill="#fca5a5" style="animation-delay:0s"/>
+          <rect class="bv-bar" x="120" y="160" width="26" height="110" rx="4" fill="#f87171" style="animation-delay:0.3s"/>
+          <rect class="bv-bar" x="160" y="180" width="26" height="90" rx="4" fill="#ef4444" style="animation-delay:0.6s"/>
+          <rect class="bv-bar" x="200" y="120" width="26" height="150" rx="4" fill="#dc2626" style="animation-delay:0.9s"/>
+          <rect class="bv-bar" x="240" y="145" width="26" height="125" rx="4" fill="#fca5a5" style="animation-delay:1.2s"/>
+          <rect class="bv-scan" x="60" y="50" width="280" height="2" fill="#fecaca"/>
+          <circle cx="330" cy="60" r="16" fill="#22c55e"/>
+          <path class="bv-check" d="M322 60 L328 66 L339 54" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="50" y="314" width="84" height="28" rx="14" fill="#fdf2f2"/>
+          <text x="92" y="333" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c" font-family="system-ui, sans-serif">NIST</text>
+          <rect x="146" y="314" width="108" height="28" rx="14" fill="#fdf2f2"/>
+          <text x="200" y="333" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c" font-family="system-ui, sans-serif">ISO 27001</text>
+          <rect x="266" y="314" width="84" height="28" rx="14" fill="#fdf2f2"/>
+          <text x="308" y="333" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c" font-family="system-ui, sans-serif">SOC 2</text>
+        </svg>
       </div>
+  </div>
+  <div class="banner-slide">
+    <img src="images/banner-hr-partnership.jpg" alt="Women professionals collaborating in a modern office" onerror="this.remove()" />
+    <div class="banner-content">
+      <span class="banner-kicker">Partnering With HR &amp; IT</span>
+      <h2>Secure Onboarding.<br />Seamless Experience.</h2>
+      <p>We help HR and IT teams deliver fast, secure joiners and leavers with least-privilege access from day one.</p>
+      <a href="#contact" class="btn btn-primary">Start a Conversation</a>
+    </div>
+      <div class="banner-visual" aria-hidden="true">
+        <svg viewBox="0 0 400 360">
+          <defs>
+            <linearGradient id="bvLock" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fca5a5"/>
+              <stop offset="1" stop-color="#b91c1c"/>
+            </linearGradient>
+          </defs>
+          <path class="bv-flow" d="M80 100 Q120 150 165 190" fill="none" stroke="#fca5a5" stroke-width="2" stroke-opacity="0.8"/>
+          <path class="bv-flow" d="M320 100 Q280 150 235 190" fill="none" stroke="#fca5a5" stroke-width="2" stroke-opacity="0.8"/>
+          <circle class="bv-ring" cx="200" cy="222" r="95" fill="none" stroke="#fca5a5" stroke-width="1.5"/>
+          <g class="bv-avatar">
+            <circle cx="80" cy="80" r="26" fill="rgba(255,255,255,0.12)" stroke="#fca5a5" stroke-width="2"/>
+            <circle cx="80" cy="74" r="8" fill="#fff"/>
+            <path d="M66 98 Q80 86 94 98" fill="#fff"/>
+          </g>
+          <g class="bv-avatar d">
+            <circle cx="320" cy="80" r="26" fill="rgba(255,255,255,0.12)" stroke="#fca5a5" stroke-width="2"/>
+            <circle cx="320" cy="74" r="8" fill="#fff"/>
+            <path d="M306 98 Q320 86 334 98" fill="#fff"/>
+          </g>
+          <path d="M164 176 V146 a36 36 0 0 1 72 0 V176" fill="none" stroke="#e5e7eb" stroke-width="10" stroke-linecap="round"/>
+          <rect x="140" y="176" width="120" height="96" rx="16" fill="url(#bvLock)" stroke="#fecaca" stroke-width="2"/>
+          <circle cx="200" cy="216" r="11" fill="#fff"/>
+          <rect x="195" y="216" width="10" height="26" rx="4" fill="#fff"/>
+          <g class="bv-key">
+            <circle cx="90" cy="216" r="12" fill="none" stroke="#fde68a" stroke-width="6"/>
+            <rect x="102" y="213" width="93" height="6" rx="3" fill="#fde68a"/>
+            <rect x="160" y="219" width="5" height="10" fill="#fde68a"/>
+            <rect x="176" y="219" width="5" height="8" fill="#fde68a"/>
+          </g>
+        </svg>
+      </div>
+  </div>
+
+  <button class="banner-arrow banner-prev" aria-label="Previous slide">&#8249;</button>
+  <button class="banner-arrow banner-next" aria-label="Next slide">&#8250;</button>
+  <div class="banner-dots" id="bannerDots"></div>
+</section>
+
+
+<section id="services">
+  <h2 class="section-title reveal">Our Services</h2>
+  <p class="section-sub reveal">Architecture, governance and privileged access solutions for modern enterprises.</p>
+  <div class="cards">
+    <div class="card reveal">
+      <div class="icon">🛡️</div>
+      <h3>IAM / CIAM Architecture</h3>
+      <p>Workforce and customer identity designed for security, scale and user experience.</p>
+    </div>
+    <div class="card reveal">
+      <div class="icon">📋</div>
+      <h3>Identity Governance &amp; Administration (IGA)</h3>
+      <p>Access certification, lifecycle management and SailPoint IIQ implementation.</p>
+    </div>
+    <div class="card reveal">
+      <div class="icon">🔐</div>
+      <h3>Privileged Access Management (PAM)</h3>
+      <p>Vaulting, session control and least-privilege access with CyberArk.</p>
+    </div>
+    <div class="card reveal">
+      <div class="icon">🌐</div>
+      <h3>Identity Federation &amp; SSO</h3>
+      <p>SAML, OAuth 2.0, OIDC and MFA across cloud and on-premises applications.</p>
+    </div>
+    <div class="card reveal">
+      <div class="icon">🧭</div>
+      <h3>Zero Trust &amp; RBAC</h3>
+      <p>Role-based access models and Zero Trust controls that verify every request.</p>
+    </div>
+    <div class="card reveal">
+      <div class="icon">📡</div>
+      <h3>SIEM / SOAR &amp; Endpoint Security</h3>
+      <p>Splunk SIEM and SOAR with CrowdStrike for detection and automated response.</p>
+    </div>
+    <div class="card reveal">
+      <div class="icon">☁️</div>
+      <h3>Cloud Security</h3>
+      <p>AWS and Azure identity and security architecture for hybrid environments.</p>
+    </div>
+    <div class="card reveal">
+      <div class="icon">✅</div>
+      <h3>Compliance</h3>
+      <p>Alignment with NIST, ISO 27001, PCI DSS and SOC 2 requirements.</p>
+    </div>
+    <div class="card reveal">
+      <div class="icon">🤝</div>
+      <h3>Direct Clients</h3>
+      <p>Working directly with enterprise clients on identity and security programs.</p>
+    </div>
+    <div class="card reveal">
+      <div class="icon">🏢</div>
+      <h3>Tier 1 Vendors</h3>
+      <p>Engagement as a Tier 1 vendor for large organizations and their programs.</p>
+    </div>
+    <div class="card reveal">
+      <div class="icon">⭐</div>
+      <h3>Prime Vendors</h3>
+      <p>Serving as prime vendor, managing delivery and accountability end to end.</p>
+    </div>
+    <div class="card reveal">
+      <div class="icon">🛠️</div>
+      <h3>Implementation Partners</h3>
+      <p>Partnering with teams to implement and integrate identity and security solutions.</p>
+    </div>
+    <div class="card reveal">
+      <div class="icon">👥</div>
+      <h3>IT Staffing Companies</h3>
+      <p>Supplying skilled identity and security professionals for staffing needs.</p>
     </div>
   </div>
 </section>
 
-<section id="global" style="background: var(--grey);">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="tag">Global Coverage</div>
-      <h2>Outsourcing resources across the world</h2>
-      <p>Support for clients in the Americas, Europe, the Middle East, Africa, and Asia-Pacific, with delivery that fits your time zone.</p>
+<section id="sailpoint">
+  <h2 class="section-title reveal">SailPoint IIQ &amp; ISC Service Offerings</h2>
+  <p class="section-sub reveal">Consulting, implementation, migration and managed services delivered by an expert SailPoint team.</p>
+
+  <h3 class="reveal" style="text-align:center; margin-bottom:24px; color:var(--red);">Our Service Portfolio</h3>
+  <div class="cards">
+    <div class="card reveal">
+      <div class="icon">🧩</div>
+      <h3>IIQ Services</h3>
+      <p>Assess, implement, integrate, govern and upgrade SailPoint IdentityIQ.</p>
     </div>
-    <div class="regions">
-      <div class="region reveal">
-        <div class="icon">🌎</div>
-        <h3>Americas</h3>
-        <p>Resources aligned with North, Central, and South American business hours for close collaboration and real-time support.</p>
-      </div>
-      <div class="region reveal delay-1">
-        <div class="icon">🌍</div>
-        <h3>Europe, Middle East &amp; Africa</h3>
-        <p>Cross-border delivery for enterprises across EMEA, with support for regional compliance and multi-language teams.</p>
-      </div>
-      <div class="region reveal delay-2">
-        <div class="icon">🌏</div>
-        <h3>Asia-Pacific</h3>
-        <p>Cost-effective, round-the-clock capacity with strong talent pools in India and the wider Asia-Pacific region.</p>
-      </div>
+    <div class="card reveal">
+      <div class="icon">☁️</div>
+      <h3>ISC Services</h3>
+      <p>Implement and operate SailPoint Identity Security Cloud, the SaaS platform.</p>
     </div>
-    <div class="coverage-note reveal">Hybrid, remote, and onsite engagements are available worldwide, with around-the-clock coordination for time-critical projects.</div>
+    <div class="card reveal">
+      <div class="icon">🔄</div>
+      <h3>Migration</h3>
+      <p>Move legacy IAM to SailPoint, and IIQ to ISC, in managed waves with parallel validation.</p>
+    </div>
+    <div class="card reveal">
+      <div class="icon">🛎️</div>
+      <h3>Managed Services</h3>
+      <p>L1 to L3 support, platform administration and continuous improvement after go-live.</p>
+    </div>
+    <div class="card reveal">
+      <div class="icon">🧠</div>
+      <h3>Advanced Expertise</h3>
+      <p>Custom development, enterprise architecture and security consulting.</p>
+    </div>
+  </div>
+
+  <h3 class="reveal" style="text-align:center; margin:60px 0 24px; color:var(--red);">IIQ vs ISC</h3>
+  <div class="cards" style="max-width:900px;">
+    <div class="card reveal">
+      <h3>SailPoint IIQ</h3>
+      <p>Self-hosted on-premise or private cloud. Deep customization with rules, BeanShell, plugins and custom connectors. Best for complex, highly tailored and regulated estates.</p>
+    </div>
+    <div class="card reveal">
+      <h3>SailPoint ISC</h3>
+      <p>SaaS tenant managed by SailPoint with continuous releases, configuration-led setup and APIs. Best for fast time-to-value and cloud-first strategies.</p>
+    </div>
+  </div>
+
+  <h3 class="reveal" style="text-align:center; margin:60px 0 24px; color:var(--red);">Governance &amp; Lifecycle Capabilities</h3>
+  <div class="chips">
+    <span class="chip" style="--i:0">Joiner-Mover-Leaver Automation</span>
+    <span class="chip" style="--i:1">Birthright Access</span>
+    <span class="chip" style="--i:2">Role-Based Access Control</span>
+    <span class="chip" style="--i:3">Access Certifications</span>
+    <span class="chip" style="--i:4">Segregation of Duties (SoD)</span>
+    <span class="chip" style="--i:5">Role Mining</span>
+    <span class="chip" style="--i:6">Emergency &amp; Privileged Access Workflows</span>
+    <span class="chip" style="--i:7">Audit &amp; Compliance Reporting</span>
+    <span class="chip" style="--i:8">Least Privilege Enforcement</span>
+    <span class="chip" style="--i:9">Custom Connectors (REST, SOAP, JDBC)</span>
+  </div>
+
+  <h3 class="reveal" style="text-align:center; margin:60px 0 24px; color:var(--red);">Migration Paths</h3>
+  <div class="chips">
+    <span class="chip" style="--i:0">IBM Security Identity Manager</span>
+    <span class="chip" style="--i:1">Oracle OIM</span>
+    <span class="chip" style="--i:2">CA Identity Manager</span>
+    <span class="chip" style="--i:3">NetIQ</span>
+    <span class="chip" style="--i:4">Microsoft Identity Manager</span>
+    <span class="chip" style="--i:5">Saviynt</span>
+    <span class="chip" style="--i:6">Homegrown IAM</span>
+    <span class="chip" style="--i:7">IIQ to ISC</span>
+  </div>
+
+  <h3 class="reveal" style="text-align:center; margin:60px 0 24px; color:var(--red);">How We Deliver</h3>
+  <div class="deliver-grid">
+    <article class="deliver-card reveal">
+      <div class="d-thumb"><svg viewBox="0 0 120 80" aria-hidden="true"><circle cx="52" cy="36" r="18" fill="#fff" stroke="#b91c1c" stroke-width="4"/><line x1="65" y1="49" x2="82" y2="66" stroke="#1f2937" stroke-width="7" stroke-linecap="round"/><line x1="44" y1="36" x2="60" y2="36" stroke="#f3d6d6" stroke-width="4" stroke-linecap="round"/></svg></div>
+      <div class="d-head"><svg class="d-avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fdf2f2"/><circle cx="20" cy="16" r="6" fill="#f3d6d6"/><path d="M9 34c2-7 6-10 11-10s9 3 11 10c-4 3-7 4-11 4s-7-1-11-4z" fill="#b91c1c"/></svg><h3>1. Assess</h3></div>
+      <div class="d-body"><p>Maturity, gaps, roadmap</p></div>
+      <div class="d-foot"><span>Step 1 of 6</span></div>
+    </article>
+    <article class="deliver-card reveal">
+      <div class="d-thumb"><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="30" y="16" width="60" height="48" rx="6" fill="#fff" stroke="#b91c1c" stroke-width="3"/><line x1="40" y1="30" x2="80" y2="30" stroke="#f3d6d6" stroke-width="4" stroke-linecap="round"/><line x1="40" y1="42" x2="70" y2="42" stroke="#f3d6d6" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="54" r="4" fill="#b91c1c"/><circle cx="60" cy="54" r="4" fill="#1f2937"/><circle cx="80" cy="54" r="4" fill="#b91c1c"/></svg></div>
+      <div class="d-head"><svg class="d-avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#f3f4f6"/><circle cx="20" cy="16" r="6" fill="#f3d6d6"/><path d="M9 34c2-7 6-10 11-10s9 3 11 10c-4 3-7 4-11 4s-7-1-11-4z" fill="#1f2937"/></svg><h3>2. Design</h3></div>
+      <div class="d-body"><p>Architecture, access model, data flows</p></div>
+      <div class="d-foot"><span>Step 2 of 6</span></div>
+    </article>
+    <article class="deliver-card reveal">
+      <div class="d-thumb"><svg viewBox="0 0 120 80" aria-hidden="true"><circle cx="60" cy="40" r="22" fill="none" stroke="#b91c1c" stroke-width="8" stroke-dasharray="6 6"/><circle cx="60" cy="40" r="13" fill="#1f2937"/><circle cx="60" cy="40" r="5" fill="#fff"/></svg></div>
+      <div class="d-head"><svg class="d-avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fdf2f2"/><circle cx="20" cy="16" r="6" fill="#f3d6d6"/><path d="M9 34c2-7 6-10 11-10s9 3 11 10c-4 3-7 4-11 4s-7-1-11-4z" fill="#b91c1c"/></svg><h3>3. Build</h3></div>
+      <div class="d-body"><p>Configure, integrate, develop</p></div>
+      <div class="d-foot"><span>Step 3 of 6</span></div>
+    </article>
+    <article class="deliver-card reveal">
+      <div class="d-thumb"><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="36" y="14" width="48" height="56" rx="6" fill="#fff" stroke="#b91c1c" stroke-width="3"/><rect x="50" y="10" width="20" height="8" rx="3" fill="#1f2937"/><path d="M48 44 L56 52 L72 34" fill="none" stroke="#1f2937" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="d-head"><svg class="d-avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#f3f4f6"/><circle cx="20" cy="16" r="6" fill="#f3d6d6"/><path d="M9 34c2-7 6-10 11-10s9 3 11 10c-4 3-7 4-11 4s-7-1-11-4z" fill="#6b7280"/></svg><h3>4. Test</h3></div>
+      <div class="d-body"><p>SIT, UAT, performance, security</p></div>
+      <div class="d-foot"><span>Step 4 of 6</span></div>
+    </article>
+    <article class="deliver-card reveal">
+      <div class="d-thumb"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M60 12 L82 40 H70 V68 H50 V40 H38 Z" fill="#b91c1c"/><rect x="48" y="66" width="24" height="4" rx="2" fill="#1f2937"/></svg></div>
+      <div class="d-head"><svg class="d-avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fdf2f2"/><circle cx="20" cy="16" r="6" fill="#f3d6d6"/><path d="M9 34c2-7 6-10 11-10s9 3 11 10c-4 3-7 4-11 4s-7-1-11-4z" fill="#1f2937"/></svg><h3>5. Deploy</h3></div>
+      <div class="d-body"><p>Cutover from DEV to PROD</p></div>
+      <div class="d-foot"><span>Step 5 of 6</span></div>
+    </article>
+    <article class="deliver-card reveal">
+      <div class="d-thumb"><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="26" y="16" width="68" height="44" rx="6" fill="#fff" stroke="#b91c1c" stroke-width="3"/><polyline points="36,40 48,40 54,28 62,52 68,36 84,36" fill="none" stroke="#b91c1c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="54" y="64" width="12" height="6" fill="#1f2937"/><rect x="42" y="70" width="36" height="3" rx="1.5" fill="#1f2937"/></svg></div>
+      <div class="d-head"><svg class="d-avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#f3f4f6"/><circle cx="20" cy="16" r="6" fill="#f3d6d6"/><path d="M9 34c2-7 6-10 11-10s9 3 11 10c-4 3-7 4-11 4s-7-1-11-4z" fill="#b91c1c"/></svg><h3>6. Operate</h3></div>
+      <div class="d-body"><p>Support and optimize</p></div>
+      <div class="d-foot"><span>Step 6 of 6</span></div>
+    </article>
+  </div>
+
+  <h3 class="reveal" style="text-align:center; margin:60px 0 24px; color:var(--red);">Industries We Serve</h3>
+  <div class="chips">
+    <span class="chip" style="--i:0">Banking &amp; Financial Services</span>
+    <span class="chip" style="--i:1">Healthcare &amp; Pharma</span>
+    <span class="chip" style="--i:2">IT &amp; Software</span>
+    <span class="chip" style="--i:3">Manufacturing &amp; Automotive</span>
+    <span class="chip" style="--i:4">Telecommunications</span>
+    <span class="chip" style="--i:5">Retail &amp; E-Commerce</span>
+    <span class="chip" style="--i:6">Energy &amp; Utilities</span>
+    <span class="chip" style="--i:7">Government &amp; Public Sector</span>
+    <span class="chip" style="--i:8">Education &amp; Universities</span>
+  </div>
+
+  <h3 class="reveal" style="text-align:center; margin:60px 0 24px; color:var(--red);">Why Choose Us</h3>
+  <div class="positions">
+    <div class="position reveal" tabindex="0"><div class="dot"></div><div class="pos-text"><span>Certified SailPoint experts</span><div class="pos-detail"><p>Our consultants hold current SailPoint certifications and bring vendor best practice to every IIQ and ISC engagement, from design through go-live.</p></div></div></div>
+    <div class="position reveal" tabindex="0"><div class="dot"></div><div class="pos-text"><span>End-to-end IAM delivery</span><div class="pos-detail"><p>We run identity programmes end to end: current-state assessment, roadmap, build, testing, onboarding and handover, with clear milestones at each stage.</p></div></div></div>
+    <div class="position reveal" tabindex="0"><div class="dot"></div><div class="pos-text"><span>IIQ and ISC implementation specialists</span><div class="pos-detail"><p>Our specialists implement IIQ and ISC for joiner, mover and leaver processes, connectors, certifications and access requests, tuned to your policies.</p></div></div></div>
+    <div class="position reveal" tabindex="0"><div class="dot"></div><div class="pos-text"><span>Complex application integrations</span><div class="pos-detail"><p>We connect HR sources, directories, databases and business applications to your identity platform, including custom connectors and complex entitlement models.</p></div></div></div>
+    <div class="position reveal" tabindex="0"><div class="dot"></div><div class="pos-text"><span>Cloud and on-premise IAM experience</span><div class="pos-detail"><p>We design and run identity across on-premise and cloud estates, covering hybrid directories, SaaS applications and cloud platform access roles.</p></div></div></div>
+    <div class="position reveal" tabindex="0"><div class="dot"></div><div class="pos-text"><span>Migration and upgrade expertise</span><div class="pos-detail"><p>We move existing IAM deployments to newer versions and platforms with minimal disruption, preserving rules, workflows and audit history.</p></div></div></div>
+    <div class="position reveal" tabindex="0"><div class="dot"></div><div class="pos-text"><span>Managed services and production support</span><div class="pos-detail"><p>After go-live we run your identity platform day to day: monitoring, incident response, change requests, patching and continuous improvement.</p></div></div></div>
+    <div class="position reveal" tabindex="0"><div class="dot"></div><div class="pos-text"><span>Audit, compliance and governance specialists</span><div class="pos-detail"><p>We help you evidence compliance with NIST, ISO 27001, PCI DSS and SOC 2 through access reviews, segregation of duties and audit-ready reporting.</p></div></div></div>
   </div>
 </section>
 
-<section id="practices">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="tag">Practice Areas</div>
-      <h2>22 technology specializations</h2>
-      <p>Hands-on professionals across identity, cloud, development, data, and quality.</p>
-    </div>
-    <div class="practice-grid">
-      <div class="card reveal"><div class="no">01</div><h4>Identity &amp; Access Management (IAM)</h4><p>SailPoint IIQ and ISC, Okta, Ping Identity, and Saviynt for governance, SSO, and MFA.</p></div>
-      <div class="card reveal delay-1"><div class="no">02</div><h4>AI / ML</h4><p>Machine learning model development, deployment, and MLOps.</p></div>
-      <div class="card reveal delay-2"><div class="no">03</div><h4>Azure AI</h4><p>Azure AI Services, Azure Machine Learning, and Cognitive Services.</p></div>
-      <div class="card reveal delay-3"><div class="no">04</div><h4>Amazon Web Services (AWS)</h4><p>EC2, S3, Lambda, EKS, RDS, VPC, CloudFormation, and related services.</p></div>
-      <div class="card reveal"><div class="no">05</div><h4>Microsoft Azure</h4><p>Virtual Machines, AKS, App Service, Functions, Cosmos DB, Entra ID, and DevOps.</p></div>
-      <div class="card reveal delay-1"><div class="no">06</div><h4>Google Cloud Platform (GCP)</h4><p>Compute Engine, GKE, Cloud Run, BigQuery, Pub/Sub, and Vertex AI.</p></div>
-      <div class="card reveal delay-2"><div class="no">07</div><h4>Python / Django</h4><p>Python automation, backend services, and Django and Django REST Framework apps.</p></div>
-      <div class="card reveal delay-3"><div class="no">08</div><h4>Java</h4><p>Core Java, Spring and Spring Boot, and enterprise application development.</p></div>
-      <div class="card reveal"><div class="no">09</div><h4>Ruby on Rails (ROR)</h4><p>Ruby on Rails web application development and maintenance.</p></div>
-      <div class="card reveal delay-1"><div class="no">10</div><h4>React</h4><p>React.js front-end development, Redux, and component design.</p></div>
-      <div class="card reveal delay-2"><div class="no">11</div><h4>Angular</h4><p>Angular single-page applications, RxJS, and enterprise front ends.</p></div>
-      <div class="card reveal delay-3"><div class="no">12</div><h4>Vue.js</h4><p>Vue.js front-end development with Vuex or Pinia state management.</p></div>
-      <div class="card reveal"><div class="no">13</div><h4>TypeScript</h4><p>Strongly typed development for front-end and Node.js back-end applications.</p></div>
-      <div class="card reveal delay-1"><div class="no">14</div><h4>.NET</h4><p>C#, ASP.NET, and .NET Core enterprise applications.</p></div>
-      <div class="card reveal delay-2"><div class="no">15</div><h4>Salesforce</h4><p>Salesforce platform development, configuration, and administration.</p></div>
-      <div class="card reveal delay-3"><div class="no">16</div><h4>ServiceNow</h4><p>ServiceNow platform development and ITSM and ITOM modules.</p></div>
-      <div class="card reveal"><div class="no">17</div><h4>Data Engineering</h4><p>ETL and ELT pipelines, data warehousing, and big data platforms.</p></div>
-      <div class="card reveal delay-1"><div class="no">18</div><h4>Oracle</h4><p>Oracle database development, PL/SQL, and administration.</p></div>
-      <div class="card reveal delay-2"><div class="no">19</div><h4>MySQL</h4><p>Database design, query optimization, replication, and administration.</p></div>
-      <div class="card reveal delay-3"><div class="no">20</div><h4>SQL (SQL Server / T-SQL)</h4><p>Stored procedures, query tuning, and database administration.</p></div>
-      <div class="card reveal"><div class="no">21</div><h4>QA / Testing</h4><p>Manual and automation testing, AI-assisted test generation, self-healing automation, and performance testing.</p></div>
-      <div class="card reveal delay-1"><div class="no">22</div><h4>Microservices</h4><p>Microservices architecture, API design, and containerized deployment.</p></div>
-    </div>
+<section class="expertise" id="expertise">
+  <h2 class="section-title reveal">Expertise &amp; Technologies</h2>
+  <p class="section-sub reveal">The platforms and standards behind every engagement.</p>
+  <div class="chips">
+    <span class="chip" style="--i:0">SailPoint IIQ</span>
+    <span class="chip" style="--i:1">IAM / CIAM Architecture</span>
+    <span class="chip" style="--i:2">Identity Governance &amp; Administration (IGA)</span>
+    <span class="chip" style="--i:3">Privileged Access Management (PAM)</span>
+    <span class="chip" style="--i:4">CyberArk</span>
+    <span class="chip" style="--i:5">PingFederate / PingID</span>
+    <span class="chip" style="--i:6">Okta / Keycloak</span>
+    <span class="chip" style="--i:7">SSO | SAML | OAuth 2.0 | OIDC | MFA</span>
+    <span class="chip" style="--i:8">RBAC | Zero Trust | Identity Federation</span>
+    <span class="chip" style="--i:9">Splunk SIEM / SOAR</span>
+    <span class="chip" style="--i:10">CrowdStrike</span>
+    <span class="chip" style="--i:11">AWS / Azure Cloud Security</span>
+    <span class="chip" style="--i:12">NIST | ISO 27001 | PCI DSS | SOC 2</span>
   </div>
 </section>
 
-<section id="testing" class="testing">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="tag">Testing &amp; QA Team</div>
-      <h2>Modern quality engineering, from manual to AI-driven</h2>
-      <p>Our QA professionals work across the latest testing practices, with 3 to 10+ years of experience in automation, API, performance, and security testing.</p>
-    </div>
-    <div class="trend-grid">
-      <div class="trend reveal"><div class="ti">🤖</div><h3>Agentic &amp; AI-Assisted Testing</h3><p>AI agents that help generate, run, and refine test cases, with human review to keep quality high.</p></div>
-      <div class="trend reveal delay-1"><div class="ti">🩹</div><h3>Self-Healing Automation</h3><p>Automated tests that adapt to UI and locator changes, reducing maintenance effort.</p></div>
-      <div class="trend reveal delay-2"><div class="ti">↔</div><h3>Shift-Left &amp; Shift-Right Quality</h3><p>Testing early in design and continuously in production, backed by monitoring and observability.</p></div>
-      <div class="trend reveal"><div class="ti">🔗</div><h3>API &amp; Microservices Testing</h3><p>Contract, integration, and service-level testing for distributed and cloud-native architectures.</p></div>
-      <div class="trend reveal delay-1"><div class="ti">📱</div><h3>Cross-Platform &amp; Real-Device Testing</h3><p>Consistent coverage across web, mobile, and cloud device labs.</p></div>
-      <div class="trend reveal delay-2"><div class="ti">🛡</div><h3>Security &amp; Performance Testing</h3><p>Security checks in CI/CD pipelines, load and stress testing, and validation of AI-generated output.</p></div>
-    </div>
-    <div class="testing-sub reveal">Tools &amp; Platforms</div>
-    <div class="chips reveal">
-      <span class="chip">Selenium</span><span class="chip">Playwright</span><span class="chip">Cypress</span><span class="chip">Appium</span><span class="chip">Katalon</span><span class="chip">Tricentis</span><span class="chip">Postman</span><span class="chip">JMeter</span><span class="chip">k6</span><span class="chip">TestRail</span><span class="chip">Jira &amp; Xray</span><span class="chip">GitHub Actions</span><span class="chip">Jenkins</span><span class="chip">Azure DevOps</span>
-    </div>
-  </div>
-</section>
-
-<section id="why" class="why">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="tag">Why Partner With Us</div>
-      <h2>Trusted talent, delivered with confidence</h2>
-    </div>
-    <div class="why-grid">
-      <div class="why-item reveal"><div class="circle">✔</div><h4>Pre-Qualified Talent</h4><p>Every resource is screened for technical skill and experience before submission.</p></div>
-      <div class="why-item reveal delay-1"><div class="circle">⟳</div><h4>Flexible Engagement</h4><p>Short-term and long-term models, including C2C, built around your staffing needs.</p></div>
-      <div class="why-item reveal delay-2"><div class="circle">⌖</div><h4>Global Reach</h4><p>Coverage across regions and time zones for around-the-clock delivery.</p></div>
-      <div class="why-item reveal delay-3"><div class="circle">☎</div><h4>Responsive Support</h4><p>Dedicated coordination from first request through placement and beyond.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="contact">
-  <div class="container">
-    <div class="contact-grid">
-      <div class="reveal">
-        <div class="tag" style="color:#9CC9F0">Get In Touch</div>
-        <h2>Need resources? Let’s talk.</h2>
-        <p class="lead">Share your requirement and timeline. We will respond with matching, pre-screened professionals.</p>
+<section class="carousel-section" id="skill-carousel">
+  <h2 class="section-title reveal">Core Skill Highlights</h2>
+  <p class="section-sub reveal">A closer look at the domains behind our engagements.</p>
+  <div class="carousel3d reveal" aria-roledescription="carousel" aria-label="Core skill highlights">
+    <div class="carousel-stage" id="carouselStage" tabindex="0">
+      <div class="c-track" id="carouselTrack">
+      <article class="c-card">
+      <div class="c-body">
+          <div class="c-icon">🛡️</div>
+          <h3>IAM / CIAM Architecture</h3>
+          <p>Workforce and customer identity designed for security, scale and user experience.</p>
+          <div class="c-tags"><span>Workforce IAM</span><span>CIAM</span><span>Scale</span></div>
+      
       </div>
-      <div class="contact-cards">
-        <a class="contact-item reveal delay-1" href="mailto:hr@isecureone.com">
-          <div class="ic">✉</div>
-          <div><small>Email</small><span>hr@isecureone.com</span></div>
-        </a>
-        <a class="contact-item reveal delay-2" href="tel:+918105777500">
-          <div class="ic">☎</div>
-          <div><small>Phone</small><span>+91 8105777500</span></div>
-        </a>
-        <a class="contact-item reveal delay-3" href="https://www.isecureone.com" target="_blank" rel="noopener">
-          <div class="ic">🌐</div>
-          <div><small>Website</small><span>www.isecureone.com</span></div>
-        </a>
+      <div class="c-visual">
+        <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" rx="18" fill="#fff"/>
+  <circle class="bv-ring" style="transform-origin:180px 150px" cx="180" cy="150" r="108" fill="none" stroke="#fca5a5" stroke-width="1.5"/>
+  <circle class="bv-ring d" style="transform-origin:180px 150px" cx="180" cy="150" r="80" fill="none" stroke="#f87171" stroke-width="1.5"/>
+  <g class="bv-float">
+    <path d="M180 62 L250 88 V150 C250 200 220 232 180 248 C140 232 110 200 110 150 V88 Z" fill="#b91c1c"/>
+    <circle cx="180" cy="126" r="16" fill="#fff"/>
+    <path d="M150 190 Q180 160 210 190 V196 H150 Z" fill="#fff"/>
+  </g>
+</svg>
+      </div>
+    </article>
+      <article class="c-card">
+      <div class="c-body">
+          <div class="c-icon">🧩</div>
+          <h3>SailPoint IIQ</h3>
+          <p>Assessment, implementation, integration and governance on self-hosted estates.</p>
+          <div class="c-tags"><span>Rules</span><span>Connectors</span><span>Governance</span></div>
+      
+      </div>
+      <div class="c-visual">
+        <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" rx="18" fill="#fff"/>
+  <path class="bv-flow" d="M130 110 H230 M180 140 V176" fill="none" stroke="#f87171" stroke-width="3"/>
+  <g class="bv-float">
+    <rect x="62" y="78" width="108" height="66" rx="14" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
+    <rect x="80" y="96" width="56" height="8" rx="4" fill="#fca5a5"/>
+    <rect x="80" y="112" width="38" height="8" rx="4" fill="#fecaca"/>
+    <rect x="190" y="78" width="108" height="66" rx="14" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
+    <rect x="208" y="96" width="56" height="8" rx="4" fill="#fca5a5"/>
+    <rect x="208" y="112" width="38" height="8" rx="4" fill="#fecaca"/>
+    <rect x="120" y="180" width="120" height="70" rx="14" fill="#b91c1c"/>
+    <rect x="140" y="200" width="80" height="8" rx="4" fill="#fecaca"/>
+    <rect x="140" y="216" width="50" height="8" rx="4" fill="#f87171"/>
+  </g>
+</svg>
+      </div>
+    </article>
+      <article class="c-card">
+      <div class="c-body">
+          <div class="c-icon">🔐</div>
+          <h3>CyberArk PAM</h3>
+          <p>Vaulting, session control and least-privilege access for privileged accounts.</p>
+          <div class="c-tags"><span>Vault</span><span>Sessions</span><span>Least Privilege</span></div>
+      
+      </div>
+      <div class="c-visual">
+        <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" rx="18" fill="#fff"/>
+  <g class="bv-float">
+    <rect x="92" y="64" width="176" height="176" rx="18" fill="#b91c1c"/>
+    <rect x="106" y="78" width="148" height="148" rx="12" fill="none" stroke="#fca5a5" stroke-width="2"/>
+    <circle cx="180" cy="152" r="40" fill="none" stroke="#fecaca" stroke-width="6"/>
+    <circle cx="180" cy="152" r="10" fill="#fff"/>
+    <rect x="176" y="158" width="8" height="18" rx="3" fill="#fff"/>
+    <rect x="82" y="100" width="14" height="30" rx="5" fill="#7f1d1d"/>
+    <rect x="82" y="180" width="14" height="30" rx="5" fill="#7f1d1d"/>
+  </g>
+</svg>
+      </div>
+    </article>
+      <article class="c-card">
+      <div class="c-body">
+          <div class="c-icon">🌐</div>
+          <h3>Federation &amp; SSO</h3>
+          <p>SAML, OAuth 2.0, OIDC and MFA across cloud and on-premises applications.</p>
+          <div class="c-tags"><span>SAML</span><span>OIDC</span><span>MFA</span></div>
+      
+      </div>
+      <div class="c-visual">
+        <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" rx="18" fill="#fff"/>
+  <path class="bv-flow" d="M120 150 H146 M214 150 H240 M180 96 V116 M180 184 V204" fill="none" stroke="#f87171" stroke-width="2.5"/>
+  <g class="bv-float">
+    <rect x="46" y="112" width="74" height="76" rx="14" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
+    <rect x="240" y="112" width="74" height="76" rx="14" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
+    <rect x="143" y="40" width="74" height="56" rx="12" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
+    <rect x="143" y="204" width="74" height="56" rx="12" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
+    <circle cx="180" cy="150" r="32" fill="#b91c1c"/>
+    <circle cx="172" cy="146" r="8" fill="none" stroke="#fff" stroke-width="4"/>
+    <rect x="178" y="145" width="18" height="5" rx="2" fill="#fff"/>
+  </g>
+</svg>
+      </div>
+    </article>
+      <article class="c-card">
+      <div class="c-body">
+          <div class="c-icon">🧭</div>
+          <h3>Zero Trust &amp; RBAC</h3>
+          <p>Role-based access models and controls that verify every single request.</p>
+          <div class="c-tags"><span>Zero Trust</span><span>RBAC</span></div>
+      
+      </div>
+      <div class="c-visual">
+        <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" rx="18" fill="#fff"/>
+  <circle class="bv-ring" style="transform-origin:180px 150px" cx="180" cy="150" r="110" fill="none" stroke="#fca5a5" stroke-width="1.5"/>
+  <path class="bv-flow" d="M180 150 L180 58 M180 150 L282 150 M180 150 L180 242 M180 150 L78 150" fill="none" stroke="#fca5a5" stroke-width="2"/>
+  <circle cx="180" cy="58" r="22" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
+  <circle cx="282" cy="150" r="22" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
+  <circle cx="180" cy="242" r="22" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
+  <circle cx="78" cy="150" r="22" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
+  <circle cx="180" cy="58" r="7" fill="#b91c1c"/>
+  <circle cx="282" cy="150" r="7" fill="#b91c1c"/>
+  <circle cx="180" cy="242" r="7" fill="#b91c1c"/>
+  <circle cx="78" cy="150" r="7" fill="#b91c1c"/>
+  <g class="bv-float">
+    <path d="M180 118 L212 130 V158 C212 180 198 195 180 202 C162 195 148 180 148 158 V130 Z" fill="#b91c1c"/>
+    <path d="M166 158 L177 169 L196 146" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
+      </div>
+    </article>
+      <article class="c-card">
+      <div class="c-body">
+          <div class="c-icon">☁️</div>
+          <h3>Cloud Security</h3>
+          <p>AWS and Azure identity and security architecture for hybrid environments.</p>
+          <div class="c-tags"><span>AWS</span><span>Azure</span><span>Hybrid</span></div>
+      
+      </div>
+      <div class="c-visual">
+        <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" rx="18" fill="#fff"/>
+  <circle class="bv-ring" style="transform-origin:180px 150px" cx="180" cy="150" r="112" fill="none" stroke="#fca5a5" stroke-width="1.5"/>
+  <g class="bv-float">
+    <circle cx="140" cy="150" r="40" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
+    <circle cx="200" cy="122" r="50" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
+    <circle cx="256" cy="152" r="36" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
+    <rect x="104" y="148" width="188" height="50" rx="25" fill="#fff"/>
+    <rect x="104" y="148" width="188" height="50" rx="25" fill="none" stroke="#fca5a5" stroke-width="2"/>
+    <path d="M200 160 L218 167 V182 C218 192 210 198 200 202 C190 198 182 192 182 182 V167 Z" fill="#b91c1c"/>
+  </g>
+</svg>
+      </div>
+    </article>
       </div>
     </div>
+    <div class="carousel-controls">
+      <button class="c-btn" id="carouselPrev" aria-label="Previous skill">&#8249;</button>
+      <div class="c-dots" id="carouselDots"></div>
+      <button class="c-btn" id="carouselNext" aria-label="Next skill">&#8250;</button>
+    </div>
+  </div>
+</section>
+
+<section id="positions">
+  <h2 class="section-title reveal">Target Positions</h2>
+  <p class="section-sub reveal">Roles we are focused on.</p>
+  <div class="positions">
+    <div class="position reveal"><div class="dot"></div><span>Senior IAM Architect</span></div>
+    <div class="position reveal"><div class="dot"></div><span>IAM Security Architect</span></div>
+    <div class="position reveal"><div class="dot"></div><span>PAM / CyberArk Architect</span></div>
+    <div class="position reveal"><div class="dot"></div><span>Identity Governance Architect</span></div>
+    <div class="position reveal"><div class="dot"></div><span>Enterprise Security Architect</span></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-layout">
+
+    <div class="contact-col">
+      <h2 class="section-title reveal">Contact Us</h2>
+      <p class="section-sub reveal">Tell us about your identity and security goals.</p>
+      <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+        <input type="text" placeholder="Your name" required />
+        <input type="email" placeholder="Your email" required />
+        <textarea placeholder="Your message" required></textarea>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <p id="form-status" style="color:#9ca3af; min-height:1.5em;"></p>
+      </form>
+    </div>
+
+    <div class="contact-col contact-map">
+      <h2 class="section-title reveal">Find Our Offices</h2>
+      <p class="section-sub reveal">Pick an office or show your current location on the map.</p>
+
+      <div class="map-frame reveal">
+        <iframe id="contactMap" title="Map of your location or Sindoor office"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=London%2C%20United%20Kingdom&amp;z=11&amp;output=embed"></iframe>
+        <div class="map-overlay">
+        <div class="map-toolbar reveal">
+          <span id="mapLabel" class="map-label">Sindoor UK, London</span>
+          <button type="button" id="useLocation" class="btn btn-outline map-btn">Use my current location</button>
+        </div>
+        <p id="mapStatus" class="map-status" aria-live="polite"></p>
+
+        <div class="office-tabs" role="group" aria-label="Show an office on the map">
+          <button type="button" class="office-tab active" data-office="uk">UK</button>
+          <button type="button" class="office-tab" data-office="us">US</button>
+          <button type="button" class="office-tab" data-office="in">India</button>
+        </div>
+
+        </div>
+      </div>
+
+      
+    </div>
+
   </div>
 </section>
 
 <footer>
-  <strong>iSecureOne</strong> &nbsp;|&nbsp; Global Outsourcing Resources &nbsp;|&nbsp; © <span id="year"></span> All rights reserved.
+  <div class="footer-top">
+    <div class="footer-logo" aria-label="Sindoor">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L20 5 V11.5 C20 16.5 16.5 20.5 12 22 C7.5 20.5 4 16.5 4 11.5 V5 Z" fill="#b91c1c"/><rect x="9" y="11" width="6" height="5" rx="1" fill="#fff"/><path d="M10 11 V9.5 a2 2 0 0 1 4 0 V11" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
+      <span>SINDOOR</span>
+    </div>
+    <div class="footer-phones">
+      <a href="tel:+442079460123"><strong>UK</strong> +44 20 7946 0123</a>
+      <a href="tel:+15550123456"><strong>US</strong> +1 (555) 012-3456</a>
+      <a href="tel:+919876543210"><strong>IN</strong> +91 98765 43210</a>
+    </div>
+  </div>
+
+  <div class="footer-grid">
+    <!-- Replace the bracketed placeholders with your real office details -->
+    <div class="office">
+      <h4>United Kingdom</h4>
+      <p>[UK street address]<br />[City, Postcode]</p>
+    </div>
+    <div class="office">
+      <h4>United States</h4>
+      <p>[US street address]<br />[City, State ZIP]</p>
+    </div>
+    <div class="office">
+      <h4>India</h4>
+      <p>[India street address]<br />[City, State, PIN]</p>
+    </div>
+    <div class="footer-connect">
+      <h4 class="connect-title">Follow Us</h4>
+      <div class="social-links" role="group" aria-label="Social media">
+    <!-- Replace each href="#" with your real profile URL -->
+    <a href="#" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.25 9.75h3.83v1.6h.05c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.13V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg>
+    </a>
+    <a href="#" class="social-link" aria-label="X (Twitter)" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg>
+    </a>
+    <a href="#" class="social-link" aria-label="Facebook" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+    </a>
+    <a href="#" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+    </a>
+    <a href="#" class="social-link" aria-label="YouTube" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/></svg>
+    </a>
+  </div>
+    </div>
+  </div>
+  <p class="footer-copy">© Sindoor. All rights reserved.</p>
 </footer>
 
 <script>
-  // Year
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
+  // Reveal sections and cards as they scroll into view
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        io.unobserve(entry.target);
+        setTimeout(() => entry.target.classList.add('visible'), index * 80);
+        observer.unobserve(entry.target);
       }
     });
   }, { threshold: 0.15 });
-  reveals.forEach(el => io.observe(el));
 
-  // Count-up numbers
-  const counters = document.querySelectorAll('[data-count]');
-  const countObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const target = parseInt(el.dataset.count, 10);
-      const suffix = el.dataset.suffix || '';
-      const duration = 1400;
-      const start = performance.now();
-      function tick(now) {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.round(target * eased) + suffix;
-        if (progress < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-      countObserver.unobserve(el);
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+  // Full-width corporate banner
+  (function () {
+    const banner = document.getElementById('banner');
+    if (!banner) return;
+    const slides = Array.from(banner.querySelectorAll('.banner-slide'));
+    const dotsWrap = document.getElementById('bannerDots');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let active = 0;
+    let timer = null;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+      dot.addEventListener('click', () => show(i));
+      dotsWrap.appendChild(dot);
     });
-  }, { threshold: 0.5 });
-  counters.forEach(el => countObserver.observe(el));
+    const dots = Array.from(dotsWrap.children);
 
-  // Navbar shadow on scroll
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 20);
-  }, { passive: true });
+    function show(i) {
+      active = ((i % slides.length) + slides.length) % slides.length;
+      slides.forEach((sl, idx) => {
+        sl.classList.toggle('active', idx === active);
+        sl.setAttribute('aria-hidden', idx === active ? 'false' : 'true');
+      });
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === active));
+    }
+
+    banner.querySelector('.banner-next').addEventListener('click', () => { show(active + 1); restart(); });
+    banner.querySelector('.banner-prev').addEventListener('click', () => { show(active - 1); restart(); });
+
+    function start() { if (!reduceMotion) timer = setInterval(() => show(active + 1), 6000); }
+    function restart() { clearInterval(timer); start(); }
+    banner.addEventListener('mouseenter', () => clearInterval(timer));
+    banner.addEventListener('mouseleave', restart);
+
+    show(0);
+    start();
+  })();
+
+  // Full-width sliding carousel
+  function initCarousel(ids) {
+    const stage = document.getElementById(ids.stage);
+    if (!stage) return;
+    const track = document.getElementById(ids.track);
+    const cards = Array.from(track.querySelectorAll('.c-card'));
+    const dotsWrap = document.getElementById(ids.dots);
+    const prevBtn = document.getElementById(ids.prev);
+    const nextBtn = document.getElementById(ids.next);
+    const n = cards.length;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let active = 0;
+    let timer = null;
+
+    cards.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'c-dot';
+      dot.setAttribute('aria-label', 'Go to skill ' + (i + 1));
+      dot.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(dot);
+    });
+    const dots = Array.from(dotsWrap.children);
+
+    function render() {
+      track.style.transform = 'translateX(' + (-active * 100) + '%)';
+      cards.forEach((card, i) => card.setAttribute('aria-hidden', i === active ? 'false' : 'true'));
+      dots.forEach((d, i) => d.classList.toggle('active', i === active));
+    }
+
+    function goTo(i) {
+      active = ((i % n) + n) % n;
+      render();
+      restartAuto();
+    }
+    const next = () => goTo(active + 1);
+    const prev = () => goTo(active - 1);
+
+    prevBtn.addEventListener('click', prev);
+    nextBtn.addEventListener('click', next);
+
+    stage.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') next();
+      if (e.key === 'ArrowLeft') prev();
+    });
+
+    // Touch / mouse swipe
+    let startX = null;
+    const onStart = (x) => { startX = x; };
+    const onEnd = (x) => {
+      if (startX === null) return;
+      const dx = x - startX;
+      if (Math.abs(dx) > 40) (dx < 0 ? next() : prev());
+      startX = null;
+    };
+    stage.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX), { passive: true });
+    stage.addEventListener('touchend', (e) => onEnd(e.changedTouches[0].clientX));
+    stage.addEventListener('mousedown', (e) => onStart(e.clientX));
+    stage.addEventListener('mouseup', (e) => onEnd(e.clientX));
+
+    // Autoplay (paused on hover and for reduced-motion users)
+    function startAuto() {
+      if (reduceMotion) return;
+      timer = setInterval(next, 4000);
+    }
+    function restartAuto() {
+      clearInterval(timer);
+      startAuto();
+    }
+    stage.addEventListener('mouseenter', () => clearInterval(timer));
+    stage.addEventListener('mouseleave', restartAuto);
+
+    render();
+    startAuto();
+  }
+  initCarousel({ stage: 'carouselStage', track: 'carouselTrack', dots: 'carouselDots', prev: 'carouselPrev', next: 'carouselNext' });
+
+  // Contact map: office tabs and the visitor's current location
+  (function () {
+    const frame = document.getElementById('contactMap');
+    if (!frame) return;
+    const label = document.getElementById('mapLabel');
+    const status = document.getElementById('mapStatus');
+    const tabs = Array.from(document.querySelectorAll('.office-tab'));
+    const cards = Array.from(document.querySelectorAll('.office-list li'));
+
+    const offices = {
+      uk: { query: 'London, United Kingdom', label: 'Sindoor UK, London' },
+      us: { query: 'New York, NY, USA', label: 'Sindoor US, New York' },
+      in: { query: 'Hyderabad, Telangana, India', label: 'Sindoor India, Hyderabad' }
+    };
+
+    function showMap(src, text) {
+      frame.src = src;
+      label.textContent = text;
+    }
+
+    function highlight(key) {
+      tabs.forEach((t) => t.classList.toggle('active', t.dataset.office === key));
+      cards.forEach((c) => c.classList.toggle('active', c.dataset.office === key));
+    }
+
+    function showOffice(key) {
+      const o = offices[key];
+      highlight(key);
+      status.textContent = '';
+      showMap('https://www.google.com/maps?q=' + encodeURIComponent(o.query) + '&z=11&output=embed', o.label);
+    }
+
+    tabs.forEach((t) => t.addEventListener('click', () => showOffice(t.dataset.office)));
+    cards.forEach((c) => c.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      showOffice(c.dataset.office);
+    }));
+
+    document.getElementById('useLocation').addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        status.textContent = 'Your browser does not support location sharing.';
+        return;
+      }
+      status.textContent = 'Finding your location...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(5);
+          const lng = pos.coords.longitude.toFixed(5);
+          highlight(null);
+          showMap('https://www.google.com/maps?q=' + lat + ',' + lng + '&z=14&output=embed', 'Your current location');
+          status.textContent = '';
+        },
+        () => {
+          status.textContent = 'We could not get your location. Please allow location access in your browser and try again.';
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+      );
+    });
+  })();
+
+  // Simple form handling (no backend; message is shown only on this page)
+  function handleSubmit(event) {
+    event.preventDefault();
+    const status = document.getElementById('form-status');
+    status.textContent = 'Thanks! Your message has been noted. We will get back to you soon.';
+    event.target.reset();
+  }
 </script>
+
 </body>
 </html>
