@@ -3,12 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Sindoor | IAM & Security Architecture</title>
+<title>isecureone | IAM & Security Architecture</title>
 <style>
   :root {
-    --red: #b91c1c;
-    --red-light: #fdf2f2;
-    --dark: #1f2937;
+    --brand: #0b6e99;        /* deep cyan-blue from the logo */
+    --brand-navy: #1b2d52;   /* navy from the "isecure" wordmark */
+    --brand-cyan: #1ab7e0;   /* bright cyan from the "one" wordmark */
+    --brand-light: #eef9fc;
+    --brand-border: #c4e8f3;
+    --dark: #1b2d52;
     --grey: #6b7280;
     --border: #e5e7eb;
     --bg: #ffffff;
@@ -42,14 +45,15 @@
     z-index: 100;
     animation: slideDown 0.6s ease both;
   }
-  .logo { font-weight: 800; font-size: 1.5rem; color: var(--red); letter-spacing: 1px; }
+  .logo { display: inline-flex; align-items: center; }
+  .logo img { height: 46px; width: auto; display: block; }
   .nav-brand { display: flex; align-items: center; gap: 28px; }
   .nav-phones { display: flex; gap: 18px; font-size: 0.82rem; color: var(--grey); white-space: nowrap; }
   .nav-phones a { display: inline-flex; align-items: center; gap: 4px; transition: color 0.2s ease; }
-  .nav-phones a strong { color: var(--red); font-weight: 700; }
+  .nav-phones a strong { color: var(--brand); font-weight: 700; }
   .ph-icon { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
   .flag { font-size: 1rem; line-height: 1; }
-  .nav-phones a:hover { color: var(--red); }
+  .nav-phones a:hover { color: var(--brand); }
   nav ul { display: flex; gap: 28px; list-style: none; }
   nav ul a { font-size: 0.95rem; position: relative; }
   nav ul a::after {
@@ -57,26 +61,26 @@
     position: absolute;
     left: 0; bottom: -4px;
     width: 0; height: 2px;
-    background: var(--red);
+    background: var(--brand);
     transition: width 0.3s ease;
   }
   nav ul a:hover::after { width: 100%; }
   .btn-nav {
-    background: var(--red);
+    background: var(--brand);
     color: #fff;
     padding: 10px 20px;
     border-radius: 8px;
     font-weight: 600;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .btn-nav:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(185, 28, 28, 0.3); }
+  .btn-nav:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(11, 110, 153, 0.3); }
 
   /* ---------- Hero ---------- */
   .hero {
     min-height: auto;
     padding: 120px 6% 80px;
     display: block;
-    background: linear-gradient(135deg, var(--red-light), #ffffff 70%);
+    background: linear-gradient(135deg, var(--brand-light), #ffffff 70%);
     position: relative;
     overflow: hidden;
   }
@@ -100,7 +104,7 @@
     margin-bottom: 20px;
     animation: fadeUp 0.9s ease both 0.2s;
   }
-  .hero h1 span { color: var(--red); }
+  .hero h1 span { color: var(--brand); }
   .hero p {
     font-size: 1.15rem;
     color: var(--grey);
@@ -112,15 +116,15 @@
     padding: 14px 28px;
     border-radius: 10px;
     font-weight: 600;
-    border: 2px solid var(--red);
+    border: 2px solid var(--brand);
     transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
     cursor: pointer;
     font-size: 1rem;
   }
-  .btn-primary { background: var(--red); color: #fff; }
-  .btn-outline { background: transparent; color: var(--red); }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-outline { background: transparent; color: var(--brand); }
   .btn:hover { transform: translateY(-3px); }
-  .btn-outline:hover { background: var(--red); color: #fff; }
+  .btn-outline:hover { background: var(--brand); color: #fff; }
 
   .hero-visual {
     width: 420px;
@@ -132,12 +136,12 @@
   .orb {
     position: absolute;
     border-radius: 50%;
-    background: var(--red-light);
-    border: 2px solid #f3d6d6;
+    background: var(--brand-light);
+    border: 2px solid #c4e8f3;
   }
   .orb.one { width: 300px; height: 300px; top: 60px; left: 60px; animation: pulse 4s ease-in-out infinite; }
-  .orb.two { width: 120px; height: 120px; top: 0; right: 20px; background: var(--red); opacity: 0.15; }
-  .orb.three { width: 80px; height: 80px; bottom: 20px; left: 10px; background: var(--red); opacity: 0.25; }
+  .orb.two { width: 120px; height: 120px; top: 0; right: 20px; background: var(--brand); opacity: 0.15; }
+  .orb.three { width: 80px; height: 80px; bottom: 20px; left: 10px; background: var(--brand); opacity: 0.25; }
 
   /* ---------- Sections ---------- */
   section { padding: 100px 6%; }
@@ -172,8 +176,8 @@
   }
   .chip {
     background: #fff;
-    border: 2px solid #f3d6d6;
-    color: var(--red);
+    border: 2px solid #c4e8f3;
+    color: var(--brand);
     padding: 12px 22px;
     border-radius: 999px;
     font-weight: 600;
@@ -184,7 +188,7 @@
     animation: chipIn 0.5s ease forwards;
     animation-delay: calc(var(--i) * 0.06s + 0.2s);
   }
-  .chip:hover { background: var(--red); color: #fff; transform: translateY(-4px) scale(1.03); }
+  .chip:hover { background: var(--brand); color: #fff; transform: translateY(-4px) scale(1.03); }
 
   /* ---------- Services cards ---------- */
   .cards {
@@ -204,13 +208,13 @@
   .card:hover {
     transform: translateY(-8px);
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
-    border-color: #f3d6d6;
+    border-color: #c4e8f3;
   }
   .card .icon {
     width: 56px; height: 56px;
     border-radius: 14px;
-    background: var(--red-light);
-    color: var(--red);
+    background: var(--brand-light);
+    color: var(--brand);
     display: flex; align-items: center; justify-content: center;
     font-size: 1.5rem;
     margin-bottom: 18px;
@@ -232,7 +236,7 @@
     align-items: center;
     gap: 16px;
     background: #fff;
-    border-left: 5px solid var(--red);
+    border-left: 5px solid var(--brand);
     border-radius: 12px;
     padding: 20px 24px;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
@@ -242,7 +246,7 @@
   .position .dot {
     width: 12px; height: 12px;
     border-radius: 50%;
-    background: var(--red);
+    background: var(--brand);
     flex-shrink: 0;
     animation: pulse 2s ease-in-out infinite;
   }
@@ -286,10 +290,10 @@
     opacity: 1;
     margin-top: 10px;
   }
-  .position:focus-visible { outline: 3px solid rgba(185, 28, 28, 0.35); outline-offset: 3px; }
+  .position:focus-visible { outline: 3px solid rgba(11, 110, 153, 0.35); outline-offset: 3px; }
 
   /* Red accent on the right side of each position card, matching the left */
-  .position { border-right: 5px solid var(--red); }
+  .position { border-right: 5px solid var(--brand); }
 
   /* ---------- Contact ---------- */
   .contact { background: var(--dark); color: #fff; }
@@ -314,8 +318,8 @@
   .contact-form input:focus,
   .contact-form textarea:focus {
     outline: none;
-    border-color: var(--red);
-    box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.25);
+    border-color: var(--brand);
+    box-shadow: 0 0 0 4px rgba(11, 110, 153, 0.25);
   }
   .contact-form textarea { min-height: 130px; resize: vertical; }
   .contact-form .btn { justify-self: start; }
@@ -373,7 +377,7 @@
   }
   .map-overlay .map-toolbar { gap: 10px; }
   .map-overlay .map-status:empty { display: none; }
-  .map-frame { position: relative; background: linear-gradient(135deg, #111827, #1f2937); }
+  .map-frame { position: relative; background: linear-gradient(135deg, #111827, #1b2d52); }
   .map-frame::before {
     content: "Loading map...";
     position: absolute;
@@ -388,7 +392,7 @@
   .map-frame iframe { position: relative; z-index: 1; width: 100%; height: 100%; border: 0; display: block; }
   .map-toolbar { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
   .map-label { color: #e5e7eb; font-weight: 600; }
-  .map-btn { font-size: 0.9rem; padding: 10px 18px; color: #fca5a5; border-color: var(--red); }
+  .map-btn { font-size: 0.9rem; padding: 10px 18px; color: #7fdcf2; border-color: var(--brand); }
   .map-status { color: #9ca3af; min-height: 1.4em; font-size: 0.9rem; margin: 0; }
   .office-tabs { display: flex; gap: 10px; }
   .office-tab {
@@ -403,12 +407,12 @@
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
-  .office-tab:hover { border-color: var(--red); color: #fff; }
-  .office-tab.active { background: var(--red); border-color: var(--red); color: #fff; }
+  .office-tab:hover { border-color: var(--brand); color: #fff; }
+  .office-tab.active { background: var(--brand); border-color: var(--brand); color: #fff; }
   .office-list { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .office-list li {
     background: #111827;
-    border: 1px solid #1f2937;
+    border: 1px solid #1b2d52;
     border-radius: 12px;
     padding: 14px;
     display: grid;
@@ -417,7 +421,7 @@
   }
   .office-list strong { color: #fff; font-size: 0.9rem; }
   .office-list span { color: #9ca3af; font-size: 0.85rem; }
-  .office-list a { color: #fca5a5; font-size: 0.85rem; word-break: break-word; }
+  .office-list a { color: #7fdcf2; font-size: 0.85rem; word-break: break-word; }
   .office-list a:hover { color: #fff; }
   @media (max-width: 900px) {
     .contact-layout { grid-template-columns: 1fr; gap: 36px; }
@@ -450,8 +454,8 @@
     transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   }
   .social-link svg { width: 18px; height: 18px; fill: currentColor; }
-  .social-link:hover { background: var(--red); border-color: var(--red); color: #fff; transform: translateY(-3px); }
-  .social-link:focus-visible { outline: 3px solid rgba(185, 28, 28, 0.4); outline-offset: 3px; }
+  .social-link:hover { background: var(--brand); border-color: var(--brand); color: #fff; transform: translateY(-3px); }
+  .social-link:focus-visible { outline: 3px solid rgba(11, 110, 153, 0.4); outline-offset: 3px; }
   .footer-copy { margin: 0; }
   .footer-top {
     display: flex;
@@ -462,7 +466,7 @@
     max-width: 1200px;
     margin: 0 auto 36px;
     padding-bottom: 28px;
-    border-bottom: 1px solid #1f2937;
+    border-bottom: 1px solid #1b2d52;
   }
   .footer-top .footer-logo { margin: 0; justify-content: flex-start; }
   .footer-phones { display: flex; flex-wrap: wrap; gap: 14px 28px; }
@@ -475,9 +479,9 @@
     transition: border-color 0.2s ease, color 0.2s ease;
   }
   .footer-phones a { display: inline-flex; align-items: center; gap: 8px; }
-  .footer-phones .ph-icon { stroke: #fca5a5; }
-  .footer-phones a strong { color: #fca5a5; margin-right: 6px; font-weight: 700; }
-  .footer-phones a:hover { border-color: var(--red); color: #fff; }
+  .footer-phones .ph-icon { stroke: #7fdcf2; }
+  .footer-phones a strong { color: #7fdcf2; margin-right: 6px; font-weight: 700; }
+  .footer-phones a:hover { border-color: var(--brand); color: #fff; }
   .connect-title {
     color: #fff;
     font-size: 0.95rem;
@@ -485,7 +489,7 @@
     text-transform: uppercase;
     margin-bottom: 12px;
     padding-left: 10px;
-    border-left: 3px solid var(--red);
+    border-left: 3px solid var(--brand);
   }
   .footer-grid {
     display: grid;
@@ -505,11 +509,11 @@
     text-transform: uppercase;
     margin-bottom: 8px;
     padding-left: 10px;
-    border-left: 3px solid var(--red);
+    border-left: 3px solid var(--brand);
   }
   .office p { margin-bottom: 6px; line-height: 1.5; padding-left: 13px; }
   .office a { color: #d1d5db; transition: color 0.2s ease; }
-  .office a:hover { color: #fca5a5; }
+  .office a:hover { color: #7fdcf2; }
   @media (max-width: 1000px) {
     .footer-grid { grid-template-columns: repeat(2, 1fr); }
   }
@@ -524,23 +528,21 @@
     .footer-phones { justify-content: center; }
   }
   .footer-logo {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
     margin-bottom: 18px;
-    color: #fff;
-    font-weight: 800;
-    font-size: 1.3rem;
-    letter-spacing: 1px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px 16px;
   }
-  .footer-logo svg { width: 28px; height: 28px; }
+  .footer-logo img { height: 48px; width: auto; display: block; }
 
   /* ---------- Secure shield graphic ---------- */
   .secure-svg { width: 100%; height: 100%; overflow: visible; }
   .secure-svg .ring {
     fill: none;
-    stroke: var(--red);
+    stroke: var(--brand);
     stroke-width: 2;
     stroke-dasharray: 6 10;
     opacity: 0.35;
@@ -549,13 +551,13 @@
   }
   .secure-svg .ring-2 { animation-direction: reverse; animation-duration: 12s; stroke-dasharray: 2 12; }
   .secure-svg .shield-fill {
-    fill: var(--red-light);
+    fill: var(--brand-light);
     opacity: 0;
     animation: fadeIn 0.8s ease 0.6s forwards;
   }
   .secure-svg .shield {
     fill: none;
-    stroke: var(--red);
+    stroke: var(--brand);
     stroke-width: 6;
     stroke-linejoin: round;
     stroke-dasharray: 900;
@@ -571,11 +573,11 @@
     transform-origin: 178px 196px;
     animation: shackleOpen 1.6s ease-in-out 2.6s infinite alternate;
   }
-  .secure-svg .body { fill: var(--red); }
+  .secure-svg .body { fill: var(--brand); }
   .secure-svg .keyhole { fill: #fff; }
   .secure-svg rect.keyhole { fill: #fff; }
   .secure-svg .scan-dot {
-    fill: var(--red);
+    fill: var(--brand);
     opacity: 0.8;
     animation: scan 3.2s ease-in-out 2s infinite;
   }
@@ -601,7 +603,7 @@
     margin-left: calc(50% - 50vw);
     height: 560px;
     overflow: hidden;
-    background: linear-gradient(120deg, #7f1d1d 0%, #1f2937 100%);
+    background: linear-gradient(120deg, #7f1d1d 0%, #1b2d52 100%);
     color: #fff;
   }
   .banner-slide {
@@ -650,8 +652,8 @@
     font-weight: 700;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: #fca5a5;
-    border-left: 3px solid var(--red);
+    color: #7fdcf2;
+    border-left: 3px solid var(--brand);
     padding-left: 12px;
     margin-bottom: 18px;
   }
@@ -684,7 +686,7 @@
     cursor: pointer;
     transition: background 0.2s ease, transform 0.2s ease;
   }
-  .banner-arrow:hover { background: var(--red); border-color: var(--red); }
+  .banner-arrow:hover { background: var(--brand); border-color: var(--brand); }
   .banner-prev { left: 3%; }
   .banner-next { right: 3%; }
   .banner-dots {
@@ -788,8 +790,8 @@
   .c-card .c-icon {
     width: 60px; height: 60px;
     border-radius: 16px;
-    background: var(--red-light);
-    color: var(--red);
+    background: var(--brand-light);
+    color: var(--brand);
     display: flex; align-items: center; justify-content: center;
     font-size: 1.7rem;
     margin-bottom: 18px;
@@ -800,9 +802,9 @@
   .c-tags span {
     font-size: 0.8rem;
     font-weight: 600;
-    color: var(--red);
-    background: var(--red-light);
-    border: 1px solid #f3d6d6;
+    color: var(--brand);
+    background: var(--brand-light);
+    border: 1px solid #c4e8f3;
     padding: 5px 12px;
     border-radius: 999px;
   }
@@ -817,27 +819,27 @@
   .c-btn {
     width: 48px; height: 48px;
     border-radius: 50%;
-    border: 2px solid var(--red);
+    border: 2px solid var(--brand);
     background: #fff;
-    color: var(--red);
+    color: var(--brand);
     font-size: 1.5rem;
     line-height: 1;
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
   }
-  .c-btn:hover { background: var(--red); color: #fff; transform: scale(1.08); }
-  .c-btn:focus-visible, .c-dot:focus-visible { outline: 3px solid rgba(185, 28, 28, 0.35); outline-offset: 3px; }
+  .c-btn:hover { background: var(--brand); color: #fff; transform: scale(1.08); }
+  .c-btn:focus-visible, .c-dot:focus-visible { outline: 3px solid rgba(11, 110, 153, 0.35); outline-offset: 3px; }
   .c-dots { display: flex; gap: 10px; }
   .c-dot {
     width: 10px; height: 10px;
     border-radius: 999px;
     border: none;
-    background: #f3d6d6;
+    background: #c4e8f3;
     cursor: pointer;
     padding: 0;
     transition: width 0.3s ease, background 0.3s ease;
   }
-  .c-dot.active { width: 28px; background: var(--red); }
+  .c-dot.active { width: 28px; background: var(--brand); }
 
   @media (max-width: 800px) {
     .c-card { padding: 28px 22px; min-height: 360px; }
@@ -856,7 +858,7 @@
     align-items: stretch;
     padding: 28px;
     min-height: 380px;
-    background: linear-gradient(135deg, #ffffff 0%, #fdf2f2 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #eef9fc 100%);
     border: none;
     box-shadow: none;
     border-radius: 22px;
@@ -917,10 +919,10 @@
   .deliver-card:hover {
     transform: translateY(-6px);
     box-shadow: 0 16px 36px rgba(0,0,0,0.08);
-    border-color: #f3d6d6;
+    border-color: #c4e8f3;
   }
   .d-thumb {
-    background: linear-gradient(135deg, var(--red-light), #fff);
+    background: linear-gradient(135deg, var(--brand-light), #fff);
     height: 140px;
     display: flex;
     align-items: center;
@@ -985,7 +987,7 @@
 
 <nav>
   <div class="nav-brand">
-    <div class="logo">SINDOOR</div>
+    <a href="#" class="logo" aria-label="isecureone home"><img src="images/isecureone-logo.svg" alt="isecureone - Identity &amp; Access Management" /></a>
     <div class="nav-phones">
       <a href="tel:+442079460123"><strong>UK</strong> +44 20 7946 0123</a>
       <a href="tel:+15550123456"><strong>US</strong> +1 (555) 012-3456</a>
@@ -995,7 +997,6 @@
   <ul>
     <li><a href="#home">Home</a></li>
     <li><a href="#services">Services</a></li>
-    <li><a href="#sailpoint">SailPoint</a></li>
     <li><a href="#expertise">Expertise</a></li>
     <li><a href="#positions">Positions</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -1034,7 +1035,6 @@
 
 <section class="banner" id="banner" aria-roledescription="carousel" aria-label="Corporate highlights">
   <div class="banner-slide active">
-    <img src="images/banner-hr-leader.jpg" alt="Confident HR leader in a corporate meeting" onerror="this.remove()" />
     <div class="banner-content">
       <span class="banner-kicker">Identity &amp; Access Leadership</span>
       <h2>Trusted Partners for<br />Enterprise Identity</h2>
@@ -1049,12 +1049,12 @@
               <stop offset="1" stop-color="#991b1b"/>
             </linearGradient>
           </defs>
-          <circle class="bv-ring" cx="200" cy="180" r="150" fill="none" stroke="#fca5a5" stroke-width="1.5"/>
+          <circle class="bv-ring" cx="200" cy="180" r="150" fill="none" stroke="#7fdcf2" stroke-width="1.5"/>
           <circle class="bv-ring d" cx="200" cy="180" r="112" fill="none" stroke="#f87171" stroke-width="1.5"/>
           <g class="bv-spin-rev">
-            <circle cx="350" cy="180" r="7" fill="#fca5a5"/>
-            <circle cx="125" cy="310" r="7" fill="#fca5a5"/>
-            <circle cx="125" cy="50" r="7" fill="#fca5a5"/>
+            <circle cx="350" cy="180" r="7" fill="#7fdcf2"/>
+            <circle cx="125" cy="310" r="7" fill="#7fdcf2"/>
+            <circle cx="125" cy="50" r="7" fill="#7fdcf2"/>
           </g>
           <g class="bv-float">
             <path d="M200 70 L290 102 V180 C290 240 250 282 200 302 C150 282 110 240 110 180 V102 Z" fill="url(#bvShield)" stroke="#fecaca" stroke-width="2"/>
@@ -1067,37 +1067,34 @@
       </div>
   </div>
   <div class="banner-slide">
-    <img src="images/banner-team-meeting.jpg" alt="Corporate team reviewing access governance dashboards" onerror="this.remove()" />
     <div class="banner-content">
       <span class="banner-kicker">Governance &amp; Compliance</span>
       <h2>Access Governance<br />Built for Audit</h2>
       <p>Certifications, segregation of duties and joiner-mover-leaver automation aligned with NIST, ISO 27001, PCI DSS and SOC 2.</p>
-      <a href="#sailpoint" class="btn btn-outline banner-outline">Explore SailPoint</a>
     </div>
       <div class="banner-visual" aria-hidden="true">
         <svg viewBox="0 0 400 360">
           <rect x="50" y="40" width="300" height="250" rx="18" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
           <rect x="75" y="62" width="120" height="10" rx="5" fill="rgba(255,255,255,0.55)"/>
           <rect x="75" y="80" width="80" height="6" rx="3" fill="rgba(255,255,255,0.25)"/>
-          <rect class="bv-bar" x="80" y="200" width="26" height="70" rx="4" fill="#fca5a5" style="animation-delay:0s"/>
+          <rect class="bv-bar" x="80" y="200" width="26" height="70" rx="4" fill="#7fdcf2" style="animation-delay:0s"/>
           <rect class="bv-bar" x="120" y="160" width="26" height="110" rx="4" fill="#f87171" style="animation-delay:0.3s"/>
           <rect class="bv-bar" x="160" y="180" width="26" height="90" rx="4" fill="#ef4444" style="animation-delay:0.6s"/>
           <rect class="bv-bar" x="200" y="120" width="26" height="150" rx="4" fill="#dc2626" style="animation-delay:0.9s"/>
-          <rect class="bv-bar" x="240" y="145" width="26" height="125" rx="4" fill="#fca5a5" style="animation-delay:1.2s"/>
+          <rect class="bv-bar" x="240" y="145" width="26" height="125" rx="4" fill="#7fdcf2" style="animation-delay:1.2s"/>
           <rect class="bv-scan" x="60" y="50" width="280" height="2" fill="#fecaca"/>
           <circle cx="330" cy="60" r="16" fill="#22c55e"/>
           <path class="bv-check" d="M322 60 L328 66 L339 54" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="50" y="314" width="84" height="28" rx="14" fill="#fdf2f2"/>
-          <text x="92" y="333" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c" font-family="system-ui, sans-serif">NIST</text>
-          <rect x="146" y="314" width="108" height="28" rx="14" fill="#fdf2f2"/>
-          <text x="200" y="333" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c" font-family="system-ui, sans-serif">ISO 27001</text>
-          <rect x="266" y="314" width="84" height="28" rx="14" fill="#fdf2f2"/>
-          <text x="308" y="333" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c" font-family="system-ui, sans-serif">SOC 2</text>
+          <rect x="50" y="314" width="84" height="28" rx="14" fill="#eef9fc"/>
+          <text x="92" y="333" text-anchor="middle" font-size="12" font-weight="700" fill="#0b6e99" font-family="system-ui, sans-serif">NIST</text>
+          <rect x="146" y="314" width="108" height="28" rx="14" fill="#eef9fc"/>
+          <text x="200" y="333" text-anchor="middle" font-size="12" font-weight="700" fill="#0b6e99" font-family="system-ui, sans-serif">ISO 27001</text>
+          <rect x="266" y="314" width="84" height="28" rx="14" fill="#eef9fc"/>
+          <text x="308" y="333" text-anchor="middle" font-size="12" font-weight="700" fill="#0b6e99" font-family="system-ui, sans-serif">SOC 2</text>
         </svg>
       </div>
   </div>
   <div class="banner-slide">
-    <img src="images/banner-hr-partnership.jpg" alt="Women professionals collaborating in a modern office" onerror="this.remove()" />
     <div class="banner-content">
       <span class="banner-kicker">Partnering With HR &amp; IT</span>
       <h2>Secure Onboarding.<br />Seamless Experience.</h2>
@@ -1108,20 +1105,20 @@
         <svg viewBox="0 0 400 360">
           <defs>
             <linearGradient id="bvLock" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#fca5a5"/>
-              <stop offset="1" stop-color="#b91c1c"/>
+              <stop offset="0" stop-color="#7fdcf2"/>
+              <stop offset="1" stop-color="#0b6e99"/>
             </linearGradient>
           </defs>
-          <path class="bv-flow" d="M80 100 Q120 150 165 190" fill="none" stroke="#fca5a5" stroke-width="2" stroke-opacity="0.8"/>
-          <path class="bv-flow" d="M320 100 Q280 150 235 190" fill="none" stroke="#fca5a5" stroke-width="2" stroke-opacity="0.8"/>
-          <circle class="bv-ring" cx="200" cy="222" r="95" fill="none" stroke="#fca5a5" stroke-width="1.5"/>
+          <path class="bv-flow" d="M80 100 Q120 150 165 190" fill="none" stroke="#7fdcf2" stroke-width="2" stroke-opacity="0.8"/>
+          <path class="bv-flow" d="M320 100 Q280 150 235 190" fill="none" stroke="#7fdcf2" stroke-width="2" stroke-opacity="0.8"/>
+          <circle class="bv-ring" cx="200" cy="222" r="95" fill="none" stroke="#7fdcf2" stroke-width="1.5"/>
           <g class="bv-avatar">
-            <circle cx="80" cy="80" r="26" fill="rgba(255,255,255,0.12)" stroke="#fca5a5" stroke-width="2"/>
+            <circle cx="80" cy="80" r="26" fill="rgba(255,255,255,0.12)" stroke="#7fdcf2" stroke-width="2"/>
             <circle cx="80" cy="74" r="8" fill="#fff"/>
             <path d="M66 98 Q80 86 94 98" fill="#fff"/>
           </g>
           <g class="bv-avatar d">
-            <circle cx="320" cy="80" r="26" fill="rgba(255,255,255,0.12)" stroke="#fca5a5" stroke-width="2"/>
+            <circle cx="320" cy="80" r="26" fill="rgba(255,255,255,0.12)" stroke="#7fdcf2" stroke-width="2"/>
             <circle cx="320" cy="74" r="8" fill="#fff"/>
             <path d="M306 98 Q320 86 334 98" fill="#fff"/>
           </g>
@@ -1217,143 +1214,6 @@
   </div>
 </section>
 
-<section id="sailpoint">
-  <h2 class="section-title reveal">SailPoint IIQ &amp; ISC Service Offerings</h2>
-  <p class="section-sub reveal">Consulting, implementation, migration and managed services delivered by an expert SailPoint team.</p>
-
-  <h3 class="reveal" style="text-align:center; margin-bottom:24px; color:var(--red);">Our Service Portfolio</h3>
-  <div class="cards">
-    <div class="card reveal">
-      <div class="icon">🧩</div>
-      <h3>IIQ Services</h3>
-      <p>Assess, implement, integrate, govern and upgrade SailPoint IdentityIQ.</p>
-    </div>
-    <div class="card reveal">
-      <div class="icon">☁️</div>
-      <h3>ISC Services</h3>
-      <p>Implement and operate SailPoint Identity Security Cloud, the SaaS platform.</p>
-    </div>
-    <div class="card reveal">
-      <div class="icon">🔄</div>
-      <h3>Migration</h3>
-      <p>Move legacy IAM to SailPoint, and IIQ to ISC, in managed waves with parallel validation.</p>
-    </div>
-    <div class="card reveal">
-      <div class="icon">🛎️</div>
-      <h3>Managed Services</h3>
-      <p>L1 to L3 support, platform administration and continuous improvement after go-live.</p>
-    </div>
-    <div class="card reveal">
-      <div class="icon">🧠</div>
-      <h3>Advanced Expertise</h3>
-      <p>Custom development, enterprise architecture and security consulting.</p>
-    </div>
-  </div>
-
-  <h3 class="reveal" style="text-align:center; margin:60px 0 24px; color:var(--red);">IIQ vs ISC</h3>
-  <div class="cards" style="max-width:900px;">
-    <div class="card reveal">
-      <h3>SailPoint IIQ</h3>
-      <p>Self-hosted on-premise or private cloud. Deep customization with rules, BeanShell, plugins and custom connectors. Best for complex, highly tailored and regulated estates.</p>
-    </div>
-    <div class="card reveal">
-      <h3>SailPoint ISC</h3>
-      <p>SaaS tenant managed by SailPoint with continuous releases, configuration-led setup and APIs. Best for fast time-to-value and cloud-first strategies.</p>
-    </div>
-  </div>
-
-  <h3 class="reveal" style="text-align:center; margin:60px 0 24px; color:var(--red);">Governance &amp; Lifecycle Capabilities</h3>
-  <div class="chips">
-    <span class="chip" style="--i:0">Joiner-Mover-Leaver Automation</span>
-    <span class="chip" style="--i:1">Birthright Access</span>
-    <span class="chip" style="--i:2">Role-Based Access Control</span>
-    <span class="chip" style="--i:3">Access Certifications</span>
-    <span class="chip" style="--i:4">Segregation of Duties (SoD)</span>
-    <span class="chip" style="--i:5">Role Mining</span>
-    <span class="chip" style="--i:6">Emergency &amp; Privileged Access Workflows</span>
-    <span class="chip" style="--i:7">Audit &amp; Compliance Reporting</span>
-    <span class="chip" style="--i:8">Least Privilege Enforcement</span>
-    <span class="chip" style="--i:9">Custom Connectors (REST, SOAP, JDBC)</span>
-  </div>
-
-  <h3 class="reveal" style="text-align:center; margin:60px 0 24px; color:var(--red);">Migration Paths</h3>
-  <div class="chips">
-    <span class="chip" style="--i:0">IBM Security Identity Manager</span>
-    <span class="chip" style="--i:1">Oracle OIM</span>
-    <span class="chip" style="--i:2">CA Identity Manager</span>
-    <span class="chip" style="--i:3">NetIQ</span>
-    <span class="chip" style="--i:4">Microsoft Identity Manager</span>
-    <span class="chip" style="--i:5">Saviynt</span>
-    <span class="chip" style="--i:6">Homegrown IAM</span>
-    <span class="chip" style="--i:7">IIQ to ISC</span>
-  </div>
-
-  <h3 class="reveal" style="text-align:center; margin:60px 0 24px; color:var(--red);">How We Deliver</h3>
-  <div class="deliver-grid">
-    <article class="deliver-card reveal">
-      <div class="d-thumb"><svg viewBox="0 0 120 80" aria-hidden="true"><circle cx="52" cy="36" r="18" fill="#fff" stroke="#b91c1c" stroke-width="4"/><line x1="65" y1="49" x2="82" y2="66" stroke="#1f2937" stroke-width="7" stroke-linecap="round"/><line x1="44" y1="36" x2="60" y2="36" stroke="#f3d6d6" stroke-width="4" stroke-linecap="round"/></svg></div>
-      <div class="d-head"><svg class="d-avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fdf2f2"/><circle cx="20" cy="16" r="6" fill="#f3d6d6"/><path d="M9 34c2-7 6-10 11-10s9 3 11 10c-4 3-7 4-11 4s-7-1-11-4z" fill="#b91c1c"/></svg><h3>1. Assess</h3></div>
-      <div class="d-body"><p>Maturity, gaps, roadmap</p></div>
-      <div class="d-foot"><span>Step 1 of 6</span></div>
-    </article>
-    <article class="deliver-card reveal">
-      <div class="d-thumb"><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="30" y="16" width="60" height="48" rx="6" fill="#fff" stroke="#b91c1c" stroke-width="3"/><line x1="40" y1="30" x2="80" y2="30" stroke="#f3d6d6" stroke-width="4" stroke-linecap="round"/><line x1="40" y1="42" x2="70" y2="42" stroke="#f3d6d6" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="54" r="4" fill="#b91c1c"/><circle cx="60" cy="54" r="4" fill="#1f2937"/><circle cx="80" cy="54" r="4" fill="#b91c1c"/></svg></div>
-      <div class="d-head"><svg class="d-avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#f3f4f6"/><circle cx="20" cy="16" r="6" fill="#f3d6d6"/><path d="M9 34c2-7 6-10 11-10s9 3 11 10c-4 3-7 4-11 4s-7-1-11-4z" fill="#1f2937"/></svg><h3>2. Design</h3></div>
-      <div class="d-body"><p>Architecture, access model, data flows</p></div>
-      <div class="d-foot"><span>Step 2 of 6</span></div>
-    </article>
-    <article class="deliver-card reveal">
-      <div class="d-thumb"><svg viewBox="0 0 120 80" aria-hidden="true"><circle cx="60" cy="40" r="22" fill="none" stroke="#b91c1c" stroke-width="8" stroke-dasharray="6 6"/><circle cx="60" cy="40" r="13" fill="#1f2937"/><circle cx="60" cy="40" r="5" fill="#fff"/></svg></div>
-      <div class="d-head"><svg class="d-avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fdf2f2"/><circle cx="20" cy="16" r="6" fill="#f3d6d6"/><path d="M9 34c2-7 6-10 11-10s9 3 11 10c-4 3-7 4-11 4s-7-1-11-4z" fill="#b91c1c"/></svg><h3>3. Build</h3></div>
-      <div class="d-body"><p>Configure, integrate, develop</p></div>
-      <div class="d-foot"><span>Step 3 of 6</span></div>
-    </article>
-    <article class="deliver-card reveal">
-      <div class="d-thumb"><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="36" y="14" width="48" height="56" rx="6" fill="#fff" stroke="#b91c1c" stroke-width="3"/><rect x="50" y="10" width="20" height="8" rx="3" fill="#1f2937"/><path d="M48 44 L56 52 L72 34" fill="none" stroke="#1f2937" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="d-head"><svg class="d-avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#f3f4f6"/><circle cx="20" cy="16" r="6" fill="#f3d6d6"/><path d="M9 34c2-7 6-10 11-10s9 3 11 10c-4 3-7 4-11 4s-7-1-11-4z" fill="#6b7280"/></svg><h3>4. Test</h3></div>
-      <div class="d-body"><p>SIT, UAT, performance, security</p></div>
-      <div class="d-foot"><span>Step 4 of 6</span></div>
-    </article>
-    <article class="deliver-card reveal">
-      <div class="d-thumb"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M60 12 L82 40 H70 V68 H50 V40 H38 Z" fill="#b91c1c"/><rect x="48" y="66" width="24" height="4" rx="2" fill="#1f2937"/></svg></div>
-      <div class="d-head"><svg class="d-avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fdf2f2"/><circle cx="20" cy="16" r="6" fill="#f3d6d6"/><path d="M9 34c2-7 6-10 11-10s9 3 11 10c-4 3-7 4-11 4s-7-1-11-4z" fill="#1f2937"/></svg><h3>5. Deploy</h3></div>
-      <div class="d-body"><p>Cutover from DEV to PROD</p></div>
-      <div class="d-foot"><span>Step 5 of 6</span></div>
-    </article>
-    <article class="deliver-card reveal">
-      <div class="d-thumb"><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="26" y="16" width="68" height="44" rx="6" fill="#fff" stroke="#b91c1c" stroke-width="3"/><polyline points="36,40 48,40 54,28 62,52 68,36 84,36" fill="none" stroke="#b91c1c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="54" y="64" width="12" height="6" fill="#1f2937"/><rect x="42" y="70" width="36" height="3" rx="1.5" fill="#1f2937"/></svg></div>
-      <div class="d-head"><svg class="d-avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#f3f4f6"/><circle cx="20" cy="16" r="6" fill="#f3d6d6"/><path d="M9 34c2-7 6-10 11-10s9 3 11 10c-4 3-7 4-11 4s-7-1-11-4z" fill="#b91c1c"/></svg><h3>6. Operate</h3></div>
-      <div class="d-body"><p>Support and optimize</p></div>
-      <div class="d-foot"><span>Step 6 of 6</span></div>
-    </article>
-  </div>
-
-  <h3 class="reveal" style="text-align:center; margin:60px 0 24px; color:var(--red);">Industries We Serve</h3>
-  <div class="chips">
-    <span class="chip" style="--i:0">Banking &amp; Financial Services</span>
-    <span class="chip" style="--i:1">Healthcare &amp; Pharma</span>
-    <span class="chip" style="--i:2">IT &amp; Software</span>
-    <span class="chip" style="--i:3">Manufacturing &amp; Automotive</span>
-    <span class="chip" style="--i:4">Telecommunications</span>
-    <span class="chip" style="--i:5">Retail &amp; E-Commerce</span>
-    <span class="chip" style="--i:6">Energy &amp; Utilities</span>
-    <span class="chip" style="--i:7">Government &amp; Public Sector</span>
-    <span class="chip" style="--i:8">Education &amp; Universities</span>
-  </div>
-
-  <h3 class="reveal" style="text-align:center; margin:60px 0 24px; color:var(--red);">Why Choose Us</h3>
-  <div class="positions">
-    <div class="position reveal" tabindex="0"><div class="dot"></div><div class="pos-text"><span>Certified SailPoint experts</span><div class="pos-detail"><p>Our consultants hold current SailPoint certifications and bring vendor best practice to every IIQ and ISC engagement, from design through go-live.</p></div></div></div>
-    <div class="position reveal" tabindex="0"><div class="dot"></div><div class="pos-text"><span>End-to-end IAM delivery</span><div class="pos-detail"><p>We run identity programmes end to end: current-state assessment, roadmap, build, testing, onboarding and handover, with clear milestones at each stage.</p></div></div></div>
-    <div class="position reveal" tabindex="0"><div class="dot"></div><div class="pos-text"><span>IIQ and ISC implementation specialists</span><div class="pos-detail"><p>Our specialists implement IIQ and ISC for joiner, mover and leaver processes, connectors, certifications and access requests, tuned to your policies.</p></div></div></div>
-    <div class="position reveal" tabindex="0"><div class="dot"></div><div class="pos-text"><span>Complex application integrations</span><div class="pos-detail"><p>We connect HR sources, directories, databases and business applications to your identity platform, including custom connectors and complex entitlement models.</p></div></div></div>
-    <div class="position reveal" tabindex="0"><div class="dot"></div><div class="pos-text"><span>Cloud and on-premise IAM experience</span><div class="pos-detail"><p>We design and run identity across on-premise and cloud estates, covering hybrid directories, SaaS applications and cloud platform access roles.</p></div></div></div>
-    <div class="position reveal" tabindex="0"><div class="dot"></div><div class="pos-text"><span>Migration and upgrade expertise</span><div class="pos-detail"><p>We move existing IAM deployments to newer versions and platforms with minimal disruption, preserving rules, workflows and audit history.</p></div></div></div>
-    <div class="position reveal" tabindex="0"><div class="dot"></div><div class="pos-text"><span>Managed services and production support</span><div class="pos-detail"><p>After go-live we run your identity platform day to day: monitoring, incident response, change requests, patching and continuous improvement.</p></div></div></div>
-    <div class="position reveal" tabindex="0"><div class="dot"></div><div class="pos-text"><span>Audit, compliance and governance specialists</span><div class="pos-detail"><p>We help you evidence compliance with NIST, ISO 27001, PCI DSS and SOC 2 through access reviews, segregation of duties and audit-ready reporting.</p></div></div></div>
-  </div>
-</section>
-
 <section class="expertise" id="expertise">
   <h2 class="section-title reveal">Expertise &amp; Technologies</h2>
   <p class="section-sub reveal">The platforms and standards behind every engagement.</p>
@@ -1390,10 +1250,10 @@
       </div>
       <div class="c-visual">
         <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" rx="18" fill="#fff"/>
-  <circle class="bv-ring" style="transform-origin:180px 150px" cx="180" cy="150" r="108" fill="none" stroke="#fca5a5" stroke-width="1.5"/>
+  <circle class="bv-ring" style="transform-origin:180px 150px" cx="180" cy="150" r="108" fill="none" stroke="#7fdcf2" stroke-width="1.5"/>
   <circle class="bv-ring d" style="transform-origin:180px 150px" cx="180" cy="150" r="80" fill="none" stroke="#f87171" stroke-width="1.5"/>
   <g class="bv-float">
-    <path d="M180 62 L250 88 V150 C250 200 220 232 180 248 C140 232 110 200 110 150 V88 Z" fill="#b91c1c"/>
+    <path d="M180 62 L250 88 V150 C250 200 220 232 180 248 C140 232 110 200 110 150 V88 Z" fill="#0b6e99"/>
     <circle cx="180" cy="126" r="16" fill="#fff"/>
     <path d="M150 190 Q180 160 210 190 V196 H150 Z" fill="#fff"/>
   </g>
@@ -1412,13 +1272,13 @@
         <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" rx="18" fill="#fff"/>
   <path class="bv-flow" d="M130 110 H230 M180 140 V176" fill="none" stroke="#f87171" stroke-width="3"/>
   <g class="bv-float">
-    <rect x="62" y="78" width="108" height="66" rx="14" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
-    <rect x="80" y="96" width="56" height="8" rx="4" fill="#fca5a5"/>
+    <rect x="62" y="78" width="108" height="66" rx="14" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
+    <rect x="80" y="96" width="56" height="8" rx="4" fill="#7fdcf2"/>
     <rect x="80" y="112" width="38" height="8" rx="4" fill="#fecaca"/>
-    <rect x="190" y="78" width="108" height="66" rx="14" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
-    <rect x="208" y="96" width="56" height="8" rx="4" fill="#fca5a5"/>
+    <rect x="190" y="78" width="108" height="66" rx="14" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
+    <rect x="208" y="96" width="56" height="8" rx="4" fill="#7fdcf2"/>
     <rect x="208" y="112" width="38" height="8" rx="4" fill="#fecaca"/>
-    <rect x="120" y="180" width="120" height="70" rx="14" fill="#b91c1c"/>
+    <rect x="120" y="180" width="120" height="70" rx="14" fill="#0b6e99"/>
     <rect x="140" y="200" width="80" height="8" rx="4" fill="#fecaca"/>
     <rect x="140" y="216" width="50" height="8" rx="4" fill="#f87171"/>
   </g>
@@ -1436,8 +1296,8 @@
       <div class="c-visual">
         <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" rx="18" fill="#fff"/>
   <g class="bv-float">
-    <rect x="92" y="64" width="176" height="176" rx="18" fill="#b91c1c"/>
-    <rect x="106" y="78" width="148" height="148" rx="12" fill="none" stroke="#fca5a5" stroke-width="2"/>
+    <rect x="92" y="64" width="176" height="176" rx="18" fill="#0b6e99"/>
+    <rect x="106" y="78" width="148" height="148" rx="12" fill="none" stroke="#7fdcf2" stroke-width="2"/>
     <circle cx="180" cy="152" r="40" fill="none" stroke="#fecaca" stroke-width="6"/>
     <circle cx="180" cy="152" r="10" fill="#fff"/>
     <rect x="176" y="158" width="8" height="18" rx="3" fill="#fff"/>
@@ -1459,11 +1319,11 @@
         <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" rx="18" fill="#fff"/>
   <path class="bv-flow" d="M120 150 H146 M214 150 H240 M180 96 V116 M180 184 V204" fill="none" stroke="#f87171" stroke-width="2.5"/>
   <g class="bv-float">
-    <rect x="46" y="112" width="74" height="76" rx="14" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
-    <rect x="240" y="112" width="74" height="76" rx="14" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
-    <rect x="143" y="40" width="74" height="56" rx="12" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
-    <rect x="143" y="204" width="74" height="56" rx="12" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
-    <circle cx="180" cy="150" r="32" fill="#b91c1c"/>
+    <rect x="46" y="112" width="74" height="76" rx="14" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
+    <rect x="240" y="112" width="74" height="76" rx="14" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
+    <rect x="143" y="40" width="74" height="56" rx="12" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
+    <rect x="143" y="204" width="74" height="56" rx="12" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
+    <circle cx="180" cy="150" r="32" fill="#0b6e99"/>
     <circle cx="172" cy="146" r="8" fill="none" stroke="#fff" stroke-width="4"/>
     <rect x="178" y="145" width="18" height="5" rx="2" fill="#fff"/>
   </g>
@@ -1480,18 +1340,18 @@
       </div>
       <div class="c-visual">
         <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" rx="18" fill="#fff"/>
-  <circle class="bv-ring" style="transform-origin:180px 150px" cx="180" cy="150" r="110" fill="none" stroke="#fca5a5" stroke-width="1.5"/>
-  <path class="bv-flow" d="M180 150 L180 58 M180 150 L282 150 M180 150 L180 242 M180 150 L78 150" fill="none" stroke="#fca5a5" stroke-width="2"/>
-  <circle cx="180" cy="58" r="22" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
-  <circle cx="282" cy="150" r="22" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
-  <circle cx="180" cy="242" r="22" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
-  <circle cx="78" cy="150" r="22" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
-  <circle cx="180" cy="58" r="7" fill="#b91c1c"/>
-  <circle cx="282" cy="150" r="7" fill="#b91c1c"/>
-  <circle cx="180" cy="242" r="7" fill="#b91c1c"/>
-  <circle cx="78" cy="150" r="7" fill="#b91c1c"/>
+  <circle class="bv-ring" style="transform-origin:180px 150px" cx="180" cy="150" r="110" fill="none" stroke="#7fdcf2" stroke-width="1.5"/>
+  <path class="bv-flow" d="M180 150 L180 58 M180 150 L282 150 M180 150 L180 242 M180 150 L78 150" fill="none" stroke="#7fdcf2" stroke-width="2"/>
+  <circle cx="180" cy="58" r="22" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
+  <circle cx="282" cy="150" r="22" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
+  <circle cx="180" cy="242" r="22" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
+  <circle cx="78" cy="150" r="22" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
+  <circle cx="180" cy="58" r="7" fill="#0b6e99"/>
+  <circle cx="282" cy="150" r="7" fill="#0b6e99"/>
+  <circle cx="180" cy="242" r="7" fill="#0b6e99"/>
+  <circle cx="78" cy="150" r="7" fill="#0b6e99"/>
   <g class="bv-float">
-    <path d="M180 118 L212 130 V158 C212 180 198 195 180 202 C162 195 148 180 148 158 V130 Z" fill="#b91c1c"/>
+    <path d="M180 118 L212 130 V158 C212 180 198 195 180 202 C162 195 148 180 148 158 V130 Z" fill="#0b6e99"/>
     <path d="M166 158 L177 169 L196 146" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>
@@ -1507,14 +1367,14 @@
       </div>
       <div class="c-visual">
         <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" rx="18" fill="#fff"/>
-  <circle class="bv-ring" style="transform-origin:180px 150px" cx="180" cy="150" r="112" fill="none" stroke="#fca5a5" stroke-width="1.5"/>
+  <circle class="bv-ring" style="transform-origin:180px 150px" cx="180" cy="150" r="112" fill="none" stroke="#7fdcf2" stroke-width="1.5"/>
   <g class="bv-float">
-    <circle cx="140" cy="150" r="40" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
-    <circle cx="200" cy="122" r="50" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
-    <circle cx="256" cy="152" r="36" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
+    <circle cx="140" cy="150" r="40" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
+    <circle cx="200" cy="122" r="50" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
+    <circle cx="256" cy="152" r="36" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
     <rect x="104" y="148" width="188" height="50" rx="25" fill="#fff"/>
-    <rect x="104" y="148" width="188" height="50" rx="25" fill="none" stroke="#fca5a5" stroke-width="2"/>
-    <path d="M200 160 L218 167 V182 C218 192 210 198 200 202 C190 198 182 192 182 182 V167 Z" fill="#b91c1c"/>
+    <rect x="104" y="148" width="188" height="50" rx="25" fill="none" stroke="#7fdcf2" stroke-width="2"/>
+    <path d="M200 160 L218 167 V182 C218 192 210 198 200 202 C190 198 182 192 182 182 V167 Z" fill="#0b6e99"/>
   </g>
 </svg>
       </div>
@@ -1561,12 +1421,12 @@
       <p class="section-sub reveal">Pick an office or show your current location on the map.</p>
 
       <div class="map-frame reveal">
-        <iframe id="contactMap" title="Map of your location or Sindoor office"
+        <iframe id="contactMap" title="Map of your location or isecureone office"
           loading="lazy" referrerpolicy="no-referrer-when-downgrade"
           src="https://www.google.com/maps?q=London%2C%20United%20Kingdom&amp;z=11&amp;output=embed"></iframe>
         <div class="map-overlay">
         <div class="map-toolbar reveal">
-          <span id="mapLabel" class="map-label">Sindoor UK, London</span>
+          <span id="mapLabel" class="map-label">isecureone UK, London</span>
           <button type="button" id="useLocation" class="btn btn-outline map-btn">Use my current location</button>
         </div>
         <p id="mapStatus" class="map-status" aria-live="polite"></p>
@@ -1588,9 +1448,8 @@
 
 <footer>
   <div class="footer-top">
-    <div class="footer-logo" aria-label="Sindoor">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L20 5 V11.5 C20 16.5 16.5 20.5 12 22 C7.5 20.5 4 16.5 4 11.5 V5 Z" fill="#b91c1c"/><rect x="9" y="11" width="6" height="5" rx="1" fill="#fff"/><path d="M10 11 V9.5 a2 2 0 0 1 4 0 V11" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
-      <span>SINDOOR</span>
+    <div class="footer-logo" aria-label="isecureone">
+      <img src="images/isecureone-logo.svg" alt="isecureone" />
     </div>
     <div class="footer-phones">
       <a href="tel:+442079460123"><strong>UK</strong> +44 20 7946 0123</a>
@@ -1635,7 +1494,7 @@
   </div>
     </div>
   </div>
-  <p class="footer-copy">© Sindoor. All rights reserved.</p>
+  <p class="footer-copy">© isecureone. All rights reserved.</p>
 </footer>
 
 <script>
@@ -1776,9 +1635,9 @@
     const cards = Array.from(document.querySelectorAll('.office-list li'));
 
     const offices = {
-      uk: { query: 'London, United Kingdom', label: 'Sindoor UK, London' },
-      us: { query: 'New York, NY, USA', label: 'Sindoor US, New York' },
-      in: { query: 'Hyderabad, Telangana, India', label: 'Sindoor India, Hyderabad' }
+      uk: { query: 'London, United Kingdom', label: 'isecureone UK, London' },
+      us: { query: 'New York, NY, USA', label: 'isecureone US, New York' },
+      in: { query: 'Hyderabad, Telangana, India', label: 'isecureone India, Hyderabad' }
     };
 
     function showMap(src, text) {
