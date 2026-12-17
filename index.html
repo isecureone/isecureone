@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iSecureOne | Global Outsourcing Resources</title>
+<meta name="claude:search" content="Landing page for iSecureOne, a global outsourcing provider of pre-screened technology professionals for short-term and long-term engagements, including C2C contracts. Covers identity and access management, cloud (AWS, Azure, GCP), front-end and back-end development, data, databases, QA, and ServiceNow and Salesforce platforms. Animated, responsive, with contact details. Also known as a technical staffing and outsourcing brochure.">
+<style>
+  :root {
+    --blue: #0078D4;
+    --dark: #2B579A;
+    --navy: #1F3A5F;
+    --sky: #DEECF9;
+    --grey: #F3F2F1;
+    --line: #E1DFDD;
+    --text: #201F1E;
+    --muted: #605E5C;
+    --white: #FFFFFF;
+    --shadow: 0 10px 30px rgba(31, 58, 95, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body {
+    font-family: "Segoe UI", Calibri, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--dark); text-decoration: none; }
+
+  /* ---------- Reveal animation ---------- */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .delay-1 { transition-delay: .1s; }
+  .delay-2 { transition-delay: .2s; }
+  .delay-3 { transition-delay: .3s; }
+  .delay-4 { transition-delay: .4s; }
+
+  /* ---------- Navigation ---------- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    padding-top: env(safe-area-inset-top, 0px);
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    transition: box-shadow .3s ease;
+  }
+  nav.scrolled { box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+  .nav-inner {
+    max-width: 1140px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy); font-size: 1.1rem; }
+  .logo {
+    width: 36px; height: 36px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--blue), var(--dark));
+    display: flex; align-items: center; justify-content: center; gap: 3px; color: #fff; font-weight: 800; font-size: 1rem;
+    box-shadow: 0 4px 10px rgba(0,120,212,.35);
+  }
+  .logo .eye { width: 15px; height: 15px; flex: none; }
+  .nav-links { display: flex; gap: 22px; list-style: none; }
+  .nav-links a { color: var(--muted); font-size: .95rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta {
+    background: var(--blue); color: #fff !important; padding: 9px 18px; border-radius: 6px;
+    transition: background .2s, transform .2s;
+  }
+  .nav-cta:hover { background: var(--dark); transform: translateY(-1px); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    min-height: 100vh; padding: 140px 24px 90px;
+    display: flex; align-items: center;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--dark) 55%, var(--blue) 100%);
+    color: #fff;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px);
+    background-size: 26px 26px; opacity: .5;
+    animation: drift 30s linear infinite;
+  }
+  @keyframes drift { to { background-position: 260px 260px; } }
+
+  .orb { position: absolute; border-radius: 50%; filter: blur(2px); opacity: .25; animation: float 12s ease-in-out infinite; }
+  .orb.a { width: 340px; height: 340px; background: #50E6FF; top: -80px; right: -60px; }
+  .orb.b { width: 220px; height: 220px; background: #FFB900; bottom: 40px; left: -60px; animation-duration: 16s; opacity: .18; }
+  .orb.c { width: 140px; height: 140px; background: #7FBA00; top: 40%; left: 45%; animation-duration: 10s; opacity: .15; }
+  @keyframes float {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(20px,-30px) scale(1.06); }
+  }
+
+  .hero-inner { position: relative; max-width: 1140px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
+    padding: 6px 14px; border-radius: 999px; font-size: .85rem; letter-spacing: .04em;
+  }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: #7FBA00; box-shadow: 0 0 0 0 rgba(127,186,0,.7); animation: pulse 2s infinite; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(127,186,0,.7); }
+    70% { box-shadow: 0 0 0 10px rgba(127,186,0,0); }
+    100% { box-shadow: 0 0 0 0 rgba(127,186,0,0); }
+  }
+  h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.12; margin: 20px 0 18px; font-weight: 800; }
+  .hero p.lead { font-size: 1.15rem; color: #DEECF9; max-width: 560px; }
+  .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 26px; border-radius: 8px; font-weight: 600; font-size: 1rem;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .btn-primary { background: #fff; color: var(--navy); box-shadow: 0 8px 22px rgba(0,0,0,.18); }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+  .btn-ghost { border: 1.5px solid rgba(255,255,255,.6); color: #fff; }
+  .btn-ghost:hover { background: rgba(255,255,255,.12); transform: translateY(-3px); }
+
+  /* Globe */
+  .globe-wrap { position: relative; width: 100%; aspect-ratio: 1; max-width: 460px; justify-self: center; }
+  .globe {
+    position: absolute; inset: 8%; border-radius: 50%;
+    background:
+      radial-gradient(circle at 32% 30%, rgba(255,255,255,.35), transparent 42%),
+      radial-gradient(circle at 60% 70%, rgba(0,0,0,.25), transparent 55%),
+      linear-gradient(160deg, #1f6fb8, #0b3d70);
+    box-shadow: inset -20px -24px 60px rgba(0,0,0,.35), 0 30px 60px rgba(0,0,0,.35);
+    overflow: hidden;
+    animation: spin 40s linear infinite;
+  }
+  .globe::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 46px, rgba(255,255,255,.14) 46px 48px),
+      repeating-linear-gradient(0deg, transparent 0 46px, rgba(255,255,255,.14) 46px 48px);
+    border-radius: 50%;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .ring {
+    position: absolute; inset: 0; border-radius: 50%;
+    border: 1.5px dashed rgba(255,255,255,.35);
+    animation: spin 24s linear infinite reverse;
+  }
+  .ring.r2 { inset: -10%; border-style: solid; border-color: rgba(80,230,255,.25); animation-duration: 34s; }
+  .node {
+    position: absolute; width: 14px; height: 14px; border-radius: 50%;
+    background: #50E6FF; box-shadow: 0 0 0 4px rgba(80,230,255,.25);
+    animation: blink 2.4s ease-in-out infinite;
+  }
+  .node:nth-child(odd) { animation-delay: .6s; }
+  .node.n1 { top: 22%; left: 28%; }
+  .node.n2 { top: 60%; left: 70%; background: #FFB900; box-shadow: 0 0 0 4px rgba(255,185,0,.25); }
+  .node.n3 { top: 72%; left: 22%; background: #7FBA00; box-shadow: 0 0 0 4px rgba(127,186,0,.25); }
+  .node.n4 { top: 36%; left: 78%; }
+  @keyframes blink { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: .6; } }
+
+  /* ---------- Sections ---------- */
+  section { padding: 96px 24px; }
+  .container { max-width: 1140px; margin: 0 auto; }
+  .section-head { text-align: center; max-width: 700px; margin: 0 auto 56px; }
+  .tag { color: var(--blue); font-weight: 700; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
+  h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); color: var(--navy); margin: 10px 0 14px; line-height: 1.2; }
+  .section-head p { color: var(--muted); font-size: 1.05rem; }
+
+  /* Stats */
+  .stats { background: var(--grey); padding: 0 24px; }
+  .stats-grid {
+    max-width: 1140px; margin: -60px auto 0; position: relative; z-index: 2;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .stat {
+    background: #fff; border-radius: 14px; padding: 28px 22px; text-align: center;
+    box-shadow: var(--shadow); border-top: 4px solid var(--blue);
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .stat:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(31,58,95,.18); }
+  .stat .num { font-size: 2.4rem; font-weight: 800; color: var(--dark); }
+  .stat .label { color: var(--muted); font-size: .95rem; margin-top: 4px; }
+  .stats-spacer { height: 60px; background: var(--grey); }
+
+  /* Models */
+  .models { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .model {
+    border-radius: 18px; padding: 40px 36px; color: #fff; position: relative; overflow: hidden;
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  .model:hover { transform: translateY(-8px); box-shadow: 0 24px 50px rgba(31,58,95,.25); }
+  .model.short { background: linear-gradient(135deg, var(--blue), #2E8BE0); }
+  .model.long { background: linear-gradient(135deg, var(--dark), var(--navy)); }
+  .model::after {
+    content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%;
+    background: rgba(255,255,255,.08); right: -70px; top: -70px;
+    transition: transform .6s ease;
+  }
+  .model:hover::after { transform: scale(1.4); }
+  .model h3 { font-size: 1.5rem; margin-bottom: 14px; }
+  .model ul { list-style: none; display: grid; gap: 10px; }
+  .model li { padding-left: 28px; position: relative; color: #EAF3FC; }
+  .model li::before {
+    content: "✓"; position: absolute; left: 0; top: 0;
+    width: 20px; height: 20px; border-radius: 50%; background: rgba(255,255,255,.2);
+    font-size: .75rem; display: grid; place-items: center; font-weight: 700;
+  }
+  .model .badge { display: inline-block; font-size: .8rem; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,.18); margin-bottom: 16px; }
+
+  /* Global coverage */
+  .regions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .region {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 32px 28px;
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+  }
+  .region:hover { transform: translateY(-6px); border-color: var(--blue); box-shadow: var(--shadow); }
+  .region .icon {
+    width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center;
+    background: var(--sky); color: var(--dark); font-size: 1.6rem; margin-bottom: 18px;
+    transition: transform .4s ease;
+  }
+  .region:hover .icon { transform: rotate(-8deg) scale(1.08); }
+  .region h3 { color: var(--navy); margin-bottom: 8px; }
+  .region p { color: var(--muted); font-size: .97rem; }
+  .coverage-note {
+    margin-top: 36px; text-align: center; color: var(--muted); font-size: .98rem;
+    background: var(--grey); padding: 18px 24px; border-radius: 12px;
+  }
+
+  /* Practice grid */
+  .practice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 20px;
+    position: relative; overflow: hidden;
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .card::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--blue);
+    transform: scaleY(0); transform-origin: top; transition: transform .35s ease;
+  }
+  .card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: transparent; }
+  .card:hover::before { transform: scaleY(1); }
+  .card .no { font-size: .8rem; color: var(--blue); font-weight: 700; letter-spacing: .08em; }
+  .card h4 { color: var(--navy); font-size: 1.08rem; margin: 6px 0 8px; }
+  .card p { color: var(--muted); font-size: .92rem; line-height: 1.5; }
+
+  /* Why */
+  .why { background: linear-gradient(180deg, #fff, var(--grey)); }
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .why-item { text-align: center; padding: 10px; }
+  .why-item .circle {
+    width: 74px; height: 74px; margin: 0 auto 16px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--dark)); color: #fff;
+    display: grid; place-items: center; font-size: 1.6rem; box-shadow: 0 10px 22px rgba(0,120,212,.3);
+    transition: transform .4s ease;
+  }
+  .why-item:hover .circle { transform: translateY(-6px) rotate(6deg); }
+  .why-item h4 { color: var(--navy); margin-bottom: 6px; }
+  .why-item p { color: var(--muted); font-size: .94rem; }
+
+  /* Contact */
+  .contact {
+    background: linear-gradient(135deg, var(--navy), var(--dark));
+    color: #fff; position: relative; overflow: hidden;
+  }
+  .contact::before {
+    content: ""; position: absolute; width: 480px; height: 480px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(80,230,255,.25), transparent 65%);
+    top: -160px; right: -120px; animation: float 14s ease-in-out infinite;
+  }
+  .contact-grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .contact h2 { color: #fff; }
+  .contact p.lead { color: #DEECF9; margin-bottom: 26px; }
+  .contact-cards { display: grid; gap: 16px; }
+  .contact-item {
+    display: flex; align-items: center; gap: 16px;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+    border-radius: 14px; padding: 18px 20px; color: #fff;
+    transition: background .25s ease, transform .25s ease;
+  }
+  .contact-item:hover { background: rgba(255,255,255,.18); transform: translateX(8px); }
+  .contact-item .ic {
+    width: 46px; height: 46px; border-radius: 12px; background: #fff; color: var(--dark);
+    display: grid; place-items: center; font-size: 1.2rem; flex-shrink: 0;
+  }
+  .contact-item small { display: block; color: #9CC9F0; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+  .contact-item span { font-weight: 600; font-size: 1.05rem; word-break: break-word; }
+
+  footer { background: #0F1F33; color: #9FB3C8; padding: 28px 24px; text-align: center; font-size: .9rem; }
+  footer strong { color: #fff; }
+
+  /* ---------- Testing team ---------- */
+  .testing { background: var(--grey); }
+  .trend-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .trend {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px 24px;
+    position: relative; overflow: hidden;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .trend::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+    background: linear-gradient(90deg, var(--blue), #50E6FF);
+    transform: scaleX(0); transform-origin: left; transition: transform .45s ease;
+  }
+  .trend:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .trend:hover::after { transform: scaleX(1); }
+  .trend .ti {
+    width: 52px; height: 52px; border-radius: 13px; margin-bottom: 16px;
+    background: linear-gradient(135deg, var(--blue), var(--dark)); color: #fff;
+    display: grid; place-items: center; font-size: 1.35rem;
+    box-shadow: 0 8px 18px rgba(0,120,212,.28);
+    transition: transform .4s ease;
+  }
+  .trend:hover .ti { transform: rotate(-6deg) scale(1.08); }
+  .trend h3 { color: var(--navy); font-size: 1.12rem; margin-bottom: 8px; }
+  .trend p { color: var(--muted); font-size: .94rem; line-height: 1.55; }
+  .testing-sub { text-align: center; font-weight: 700; color: var(--navy); margin: 52px 0 18px; font-size: 1.1rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .chip {
+    background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px;
+    font-size: .9rem; font-weight: 600; color: var(--dark);
+    transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
+  }
+  .chip:hover { background: var(--blue); color: #fff; border-color: var(--blue); transform: translateY(-3px); }
+  @media (max-width: 960px) { .trend-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .trend-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .hero-inner, .contact-grid { grid-template-columns: 1fr; }
+    .globe-wrap { max-width: 340px; margin-top: 30px; }
+    .stats-grid, .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .regions { grid-template-columns: 1fr 1fr; }
+    .nav-links li:not(:last-child) { display: none; }
+  }
+  @media (max-width: 640px) {
+    .models, .regions { grid-template-columns: 1fr; }
+    .stats-grid, .why-grid { grid-template-columns: 1fr 1fr; }
+    .hero { padding-top: 120px; }
+    section { padding: 72px 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="brand"><div class="logo"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>iSecureOne</div>
+    <ul class="nav-links">
+      <li><a href="#global">Global</a></li>
+      <li><a href="#models">Engagements</a></li>
+      <li><a href="#practices">Practice Areas</a></li>
+      <li><a href="#testing">Testing</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a class="nav-cta" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="orb a"></div>
+  <div class="orb b"></div>
+  <div class="orb c"></div>
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow reveal"><span class="pulse"></span> Available worldwide</span>
+      <h1 class="reveal delay-1">Global Outsourcing Resources for Short &amp; Long-Term Needs</h1>
+      <p class="lead reveal delay-2">Pre-screened technology professionals with 3 to 10+ years of experience, ready to support your projects across every region and time zone.</p>
+      <div class="hero-actions reveal delay-3">
+        <a class="btn btn-primary" href="#contact">Request Resources →</a>
+        <a class="btn btn-ghost" href="#practices">Explore Practice Areas</a>
+      </div>
+    </div>
+    <div class="globe-wrap reveal delay-2" aria-hidden="true">
+      <div class="ring r2"></div>
+      <div class="globe"></div>
+      <div class="ring"></div>
+      <div class="node n1"></div>
+      <div class="node n2"></div>
+      <div class="node n3"></div>
+      <div class="node n4"></div>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stats-grid">
+    <div class="stat reveal"><div class="num" data-count="22">0</div><div class="label">Technology Practice Areas</div></div>
+    <div class="stat reveal delay-1"><div class="num" data-count="10" data-suffix="+">0</div><div class="label">Maximum Years of Experience</div></div>
+    <div class="stat reveal delay-2"><div class="num" data-count="3">0</div><div class="label">Regions Covered Worldwide</div></div>
+    <div class="stat reveal delay-3"><div class="num" data-count="24" data-suffix="/7">0</div><div class="label">Responsive Coordination</div></div>
+  </div>
+</div>
+<div class="stats-spacer"></div>
+
+<section id="models">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="tag">Engagement Models</div>
+      <h2>Flexible outsourcing for every timeline</h2>
+      <p>Choose the model that fits your scope, budget, and duration.</p>
+    </div>
+    <div class="models">
+      <div class="model short reveal">
+        <span class="badge">Short-Term</span>
+        <h3>Project &amp; Urgent Staffing</h3>
+        <ul>
+          <li>Project-based and urgent staffing needs</li>
+          <li>Defined scope with flexible duration</li>
+          <li>Rapid onboarding of pre-screened resources</li>
+          <li>Ideal for peak workloads and specialized tasks</li>
+        </ul>
+      </div>
+      <div class="model long reveal delay-2">
+        <span class="badge">Long-Term</span>
+        <h3>Dedicated &amp; C2C Partnership</h3>
+        <ul>
+          <li>Dedicated resources for ongoing initiatives</li>
+          <li>Contract-to-Contract (C2C) arrangements</li>
+          <li>Continuity of knowledge and team stability</li>
+          <li>Ideal for product development and platform support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="global" style="background: var(--grey);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="tag">Global Coverage</div>
+      <h2>Outsourcing resources across the world</h2>
+      <p>Support for clients in the Americas, Europe, the Middle East, Africa, and Asia-Pacific, with delivery that fits your time zone.</p>
+    </div>
+    <div class="regions">
+      <div class="region reveal">
+        <div class="icon">🌎</div>
+        <h3>Americas</h3>
+        <p>Resources aligned with North, Central, and South American business hours for close collaboration and real-time support.</p>
+      </div>
+      <div class="region reveal delay-1">
+        <div class="icon">🌍</div>
+        <h3>Europe, Middle East &amp; Africa</h3>
+        <p>Cross-border delivery for enterprises across EMEA, with support for regional compliance and multi-language teams.</p>
+      </div>
+      <div class="region reveal delay-2">
+        <div class="icon">🌏</div>
+        <h3>Asia-Pacific</h3>
+        <p>Cost-effective, round-the-clock capacity with strong talent pools in India and the wider Asia-Pacific region.</p>
+      </div>
+    </div>
+    <div class="coverage-note reveal">Hybrid, remote, and onsite engagements are available worldwide, with around-the-clock coordination for time-critical projects.</div>
+  </div>
+</section>
+
+<section id="practices">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="tag">Practice Areas</div>
+      <h2>22 technology specializations</h2>
+      <p>Hands-on professionals across identity, cloud, development, data, and quality.</p>
+    </div>
+    <div class="practice-grid">
+      <div class="card reveal"><div class="no">01</div><h4>Identity &amp; Access Management (IAM)</h4><p>SailPoint IIQ and ISC, Okta, Ping Identity, and Saviynt for governance, SSO, and MFA.</p></div>
+      <div class="card reveal delay-1"><div class="no">02</div><h4>AI / ML</h4><p>Machine learning model development, deployment, and MLOps.</p></div>
+      <div class="card reveal delay-2"><div class="no">03</div><h4>Azure AI</h4><p>Azure AI Services, Azure Machine Learning, and Cognitive Services.</p></div>
+      <div class="card reveal delay-3"><div class="no">04</div><h4>Amazon Web Services (AWS)</h4><p>EC2, S3, Lambda, EKS, RDS, VPC, CloudFormation, and related services.</p></div>
+      <div class="card reveal"><div class="no">05</div><h4>Microsoft Azure</h4><p>Virtual Machines, AKS, App Service, Functions, Cosmos DB, Entra ID, and DevOps.</p></div>
+      <div class="card reveal delay-1"><div class="no">06</div><h4>Google Cloud Platform (GCP)</h4><p>Compute Engine, GKE, Cloud Run, BigQuery, Pub/Sub, and Vertex AI.</p></div>
+      <div class="card reveal delay-2"><div class="no">07</div><h4>Python / Django</h4><p>Python automation, backend services, and Django and Django REST Framework apps.</p></div>
+      <div class="card reveal delay-3"><div class="no">08</div><h4>Java</h4><p>Core Java, Spring and Spring Boot, and enterprise application development.</p></div>
+      <div class="card reveal"><div class="no">09</div><h4>Ruby on Rails (ROR)</h4><p>Ruby on Rails web application development and maintenance.</p></div>
+      <div class="card reveal delay-1"><div class="no">10</div><h4>React</h4><p>React.js front-end development, Redux, and component design.</p></div>
+      <div class="card reveal delay-2"><div class="no">11</div><h4>Angular</h4><p>Angular single-page applications, RxJS, and enterprise front ends.</p></div>
+      <div class="card reveal delay-3"><div class="no">12</div><h4>Vue.js</h4><p>Vue.js front-end development with Vuex or Pinia state management.</p></div>
+      <div class="card reveal"><div class="no">13</div><h4>TypeScript</h4><p>Strongly typed development for front-end and Node.js back-end applications.</p></div>
+      <div class="card reveal delay-1"><div class="no">14</div><h4>.NET</h4><p>C#, ASP.NET, and .NET Core enterprise applications.</p></div>
+      <div class="card reveal delay-2"><div class="no">15</div><h4>Salesforce</h4><p>Salesforce platform development, configuration, and administration.</p></div>
+      <div class="card reveal delay-3"><div class="no">16</div><h4>ServiceNow</h4><p>ServiceNow platform development and ITSM and ITOM modules.</p></div>
+      <div class="card reveal"><div class="no">17</div><h4>Data Engineering</h4><p>ETL and ELT pipelines, data warehousing, and big data platforms.</p></div>
+      <div class="card reveal delay-1"><div class="no">18</div><h4>Oracle</h4><p>Oracle database development, PL/SQL, and administration.</p></div>
+      <div class="card reveal delay-2"><div class="no">19</div><h4>MySQL</h4><p>Database design, query optimization, replication, and administration.</p></div>
+      <div class="card reveal delay-3"><div class="no">20</div><h4>SQL (SQL Server / T-SQL)</h4><p>Stored procedures, query tuning, and database administration.</p></div>
+      <div class="card reveal"><div class="no">21</div><h4>QA / Testing</h4><p>Manual and automation testing, AI-assisted test generation, self-healing automation, and performance testing.</p></div>
+      <div class="card reveal delay-1"><div class="no">22</div><h4>Microservices</h4><p>Microservices architecture, API design, and containerized deployment.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="testing" class="testing">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="tag">Testing &amp; QA Team</div>
+      <h2>Modern quality engineering, from manual to AI-driven</h2>
+      <p>Our QA professionals work across the latest testing practices, with 3 to 10+ years of experience in automation, API, performance, and security testing.</p>
+    </div>
+    <div class="trend-grid">
+      <div class="trend reveal"><div class="ti">🤖</div><h3>Agentic &amp; AI-Assisted Testing</h3><p>AI agents that help generate, run, and refine test cases, with human review to keep quality high.</p></div>
+      <div class="trend reveal delay-1"><div class="ti">🩹</div><h3>Self-Healing Automation</h3><p>Automated tests that adapt to UI and locator changes, reducing maintenance effort.</p></div>
+      <div class="trend reveal delay-2"><div class="ti">↔</div><h3>Shift-Left &amp; Shift-Right Quality</h3><p>Testing early in design and continuously in production, backed by monitoring and observability.</p></div>
+      <div class="trend reveal"><div class="ti">🔗</div><h3>API &amp; Microservices Testing</h3><p>Contract, integration, and service-level testing for distributed and cloud-native architectures.</p></div>
+      <div class="trend reveal delay-1"><div class="ti">📱</div><h3>Cross-Platform &amp; Real-Device Testing</h3><p>Consistent coverage across web, mobile, and cloud device labs.</p></div>
+      <div class="trend reveal delay-2"><div class="ti">🛡</div><h3>Security &amp; Performance Testing</h3><p>Security checks in CI/CD pipelines, load and stress testing, and validation of AI-generated output.</p></div>
+    </div>
+    <div class="testing-sub reveal">Tools &amp; Platforms</div>
+    <div class="chips reveal">
+      <span class="chip">Selenium</span><span class="chip">Playwright</span><span class="chip">Cypress</span><span class="chip">Appium</span><span class="chip">Katalon</span><span class="chip">Tricentis</span><span class="chip">Postman</span><span class="chip">JMeter</span><span class="chip">k6</span><span class="chip">TestRail</span><span class="chip">Jira &amp; Xray</span><span class="chip">GitHub Actions</span><span class="chip">Jenkins</span><span class="chip">Azure DevOps</span>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="why">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="tag">Why Partner With Us</div>
+      <h2>Trusted talent, delivered with confidence</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item reveal"><div class="circle">✔</div><h4>Pre-Qualified Talent</h4><p>Every resource is screened for technical skill and experience before submission.</p></div>
+      <div class="why-item reveal delay-1"><div class="circle">⟳</div><h4>Flexible Engagement</h4><p>Short-term and long-term models, including C2C, built around your staffing needs.</p></div>
+      <div class="why-item reveal delay-2"><div class="circle">⌖</div><h4>Global Reach</h4><p>Coverage across regions and time zones for around-the-clock delivery.</p></div>
+      <div class="why-item reveal delay-3"><div class="circle">☎</div><h4>Responsive Support</h4><p>Dedicated coordination from first request through placement and beyond.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="tag" style="color:#9CC9F0">Get In Touch</div>
+        <h2>Need resources? Let’s talk.</h2>
+        <p class="lead">Share your requirement and timeline. We will respond with matching, pre-screened professionals.</p>
+      </div>
+      <div class="contact-cards">
+        <a class="contact-item reveal delay-1" href="mailto:hr@isecureone.com">
+          <div class="ic">✉</div>
+          <div><small>Email</small><span>hr@isecureone.com</span></div>
+        </a>
+        <a class="contact-item reveal delay-2" href="tel:+918105777500">
+          <div class="ic">☎</div>
+          <div><small>Phone</small><span>+91 8105777500</span></div>
+        </a>
+        <a class="contact-item reveal delay-3" href="https://www.isecureone.com" target="_blank" rel="noopener">
+          <div class="ic">🌐</div>
+          <div><small>Website</small><span>www.isecureone.com</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>iSecureOne</strong> &nbsp;|&nbsp; Global Outsourcing Resources &nbsp;|&nbsp; © <span id="year"></span> All rights reserved.
+</footer>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => io.observe(el));
+
+  // Count-up numbers
+  const counters = document.querySelectorAll('[data-count]');
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.count, 10);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1400;
+      const start = performance.now();
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      countObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => countObserver.observe(el));
+
+  // Navbar shadow on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+</script>
+</body>
+</html>
