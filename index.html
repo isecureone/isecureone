@@ -3,25 +3,53 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>isecureone | IAM & Security Architecture</title>
+<title>isecureone | IAM &amp; Security Architecture</title>
 <link href="css/style.css" type="text/css" rel="stylesheet"/>
+<style>
+  /* ===== About iSecureOne (self-contained) ===== */
+  .about { --about-ink:#1e2a4a; --about-muted:#4b5563; --about-brand:#0b6e99; --about-accent:#7fdcf2; --about-alert:#f87171;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--about-ink);
+    background: linear-gradient(180deg,#ffffff 0%,#f4f8fb 100%); padding: 88px 6vw; line-height: 1.65; }
+  .about-inner { max-width: 1160px; margin: 0 auto; }
+  .about-eyebrow { display:inline-block; font-size:.8rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--about-brand); margin-bottom:.6rem; }
+  .about h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height:1.2; margin:0 0 1rem; color:var(--about-ink); }
+  .about h3 { font-size:1.08rem; margin:0 0 .4rem; color:var(--about-ink); }
+  .about p { margin:0 0 1rem; color:var(--about-muted); }
+  .about-intro { display:grid; grid-template-columns: 1.1fr 1fr; gap:3rem; align-items:start; padding-bottom:3rem; border-bottom:1px solid #d7e3ea; margin-bottom:3rem; }
+  .about-lead { font-size:1.15rem; color:var(--about-ink); }
+  .about-sub { font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; font-size:clamp(1.5rem, 2.6vw, 2rem); font-weight:600; line-height:1.2; letter-spacing:0; text-transform:none; color:#2b2b2b; margin:0 0 1.25rem; padding-bottom:.8rem; position:relative; }
+  .about-sub::after { content:''; position:absolute; left:0; bottom:0; width:100px; height:4px; border-radius:2px; background:#2b2b2b; }
+  .about-steps { display:grid; grid-template-columns: repeat(3, 1fr); gap:1.25rem; list-style:none; padding:0; margin:0 0 3.5rem; }
+  .about-steps li { background:#fff; border:1px solid #d7e3ea; border-top:4px solid var(--about-brand); border-radius:12px; padding:1.6rem 1.4rem; box-shadow:0 6px 18px rgba(11,110,153,.07); }
+  .about-steps p { font-size:.95rem; margin:0; }
+  .about-regions { display:flex; flex-wrap:wrap; gap:.75rem; list-style:none; padding:0; margin:0 0 3.5rem; }
+  .about-regions li { background:#eef9fc; color:var(--about-brand); border:1px solid #bfe9f6; font-weight:700; padding:.55rem 1.1rem; border-radius:999px; font-size:.95rem; }
+  .about-exp { display:grid; grid-template-columns: repeat(3, 1fr); gap:1.25rem; list-style:none; padding:0; margin:0 0 3.5rem; }
+  .about-exp li { background:#fff; border-radius:12px; padding:1.3rem 1.4rem 1.3rem 1.5rem; border-left:4px solid var(--about-alert); box-shadow:0 6px 18px rgba(30,42,74,.06); }
+  .about-exp p { font-size:.95rem; margin:0; }
+  .about-why { background: linear-gradient(135deg,#0b6e99 0%,#1e2a4a 100%); color:#fff; border-radius:16px; padding:2.6rem 2.6rem; }
+  .about-why h2 { color:#fff; }
+  .about-why p { color:#e6f6fb; font-size:1.05rem; margin:0; max-width:820px; }
+  @media (max-width: 860px) { .about-intro { grid-template-columns:1fr; gap:1.5rem; } .about { padding:64px 5vw; } .about-why { padding:2rem 1.5rem; } .about-steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 860px) { .about-exp { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .about-steps, .about-exp { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
-
 <nav>
   <div class="nav-brand">
-    <a href="#" class="logo" aria-label="isecureone home"><img src="images/isecureone-logo.svg" alt="isecureone - Identity &amp; Access Management" /></a>
+    <a href="index.html" class="logo" aria-label="isecureone home"><img src="images/isecureone-logo.svg" alt="isecureone - Identity &amp; Access Management" /></a>
     <div class="nav-phones">
       <a href="tel:+918105777500"><strong>IN</strong> +91 81057 77500</a>
       <a href="tel:+19452677042"><strong>US</strong> +1 945-267-7042</a>
     </div>
   </div>
   <ul>
-    <li><a href="#home">Home</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#expertise">Expertise</a></li>
-    <li><a href="#positions">Positions</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="index.html" aria-current="page">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="expertise.html">Expertise</a></li>
+    <li><a href="positions.html">Positions</a></li>
+    <li><a href="contact.html">Contact</a></li>
   </ul>
 </nav>
 
@@ -31,8 +59,8 @@
     <h1>Securing Identity.<br /><span>Protecting Access.</span></h1>
     <p>Enterprise identity, access and security architecture built for scale, compliance and Zero Trust.</p>
     <div class="hero-buttons">
-      <a href="#services" class="btn btn-primary">Explore Services</a>
-      <a href="#contact" class="btn btn-outline">Contact Us</a>
+      <a href="services.html" class="btn btn-primary">Explore Services</a>
+      <a href="contact.html" class="btn btn-outline">Contact Us</a>
     </div>
   </div>
   <div class="hero-visual" aria-hidden="true">
@@ -61,7 +89,7 @@
       <span class="banner-kicker">Identity &amp; Access Leadership</span>
       <h2>Trusted Partners for<br />Enterprise Identity</h2>
       <p>Certified SailPoint and CyberArk specialists helping HR and IT leaders secure every user, every role and every access request.</p>
-      <a href="#contact" class="btn btn-primary">Talk to Our Experts</a>
+      <a href="contact.html" class="btn btn-primary">Talk to Our Experts</a>
     </div>
       <div class="banner-visual" aria-hidden="true">
         <svg viewBox="0 0 400 360">
@@ -121,7 +149,7 @@
       <span class="banner-kicker">Partnering With HR &amp; IT</span>
       <h2>Secure Onboarding.<br />Seamless Experience.</h2>
       <p>We help HR and IT teams deliver fast, secure joiners and leavers with least-privilege access from day one.</p>
-      <a href="#contact" class="btn btn-primary">Start a Conversation</a>
+      <a href="contact.html" class="btn btn-primary">Start a Conversation</a>
     </div>
       <div class="banner-visual" aria-hidden="true">
         <svg viewBox="0 0 400 360">
@@ -163,307 +191,64 @@
   <div class="banner-dots" id="bannerDots"></div>
 </section>
 
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="about-inner">
 
-<section id="services">
-  <h2 class="section-title reveal">Our Services</h2>
-  <p class="section-sub reveal">Architecture, governance and privileged access solutions for modern enterprises.</p>
-  <div class="cards">
-    <div class="card reveal">
-      <div class="icon">🛡️</div>
-      <h3>IAM / CIAM Architecture</h3>
-      <p>Workforce and customer identity designed for security, scale and user experience.</p>
-    </div>
-    <div class="card reveal">
-      <div class="icon">📋</div>
-      <h3>Identity Governance &amp; Administration (IGA)</h3>
-      <p>Access certification, lifecycle management and SailPoint IIQ implementation.</p>
-    </div>
-    <div class="card reveal">
-      <div class="icon">🔐</div>
-      <h3>Privileged Access Management (PAM)</h3>
-      <p>Vaulting, session control and least-privilege access with CyberArk.</p>
-    </div>
-    <div class="card reveal">
-      <div class="icon">🌐</div>
-      <h3>Identity Federation &amp; SSO</h3>
-      <p>SAML, OAuth 2.0, OIDC and MFA across cloud and on-premises applications.</p>
-    </div>
-    <div class="card reveal">
-      <div class="icon">🧭</div>
-      <h3>Zero Trust &amp; RBAC</h3>
-      <p>Role-based access models and Zero Trust controls that verify every request.</p>
-    </div>
-    <div class="card reveal">
-      <div class="icon">📡</div>
-      <h3>SIEM / SOAR &amp; Endpoint Security</h3>
-      <p>Splunk SIEM and SOAR with CrowdStrike for detection and automated response.</p>
-    </div>
-    <div class="card reveal">
-      <div class="icon">☁️</div>
-      <h3>Cloud Security</h3>
-      <p>AWS and Azure identity and security architecture for hybrid environments.</p>
-    </div>
-    <div class="card reveal">
-      <div class="icon">✅</div>
-      <h3>Compliance</h3>
-      <p>Alignment with NIST, ISO 27001, PCI DSS and SOC 2 requirements.</p>
-    </div>
-    <div class="card reveal">
-      <div class="icon">🤝</div>
-      <h3>Direct Clients</h3>
-      <p>Working directly with enterprise clients on identity and security programs.</p>
-    </div>
-    <div class="card reveal">
-      <div class="icon">🏢</div>
-      <h3>Tier 1 Vendors</h3>
-      <p>Engagement as a Tier 1 vendor for large organizations and their programs.</p>
-    </div>
-    <div class="card reveal">
-      <div class="icon">⭐</div>
-      <h3>Prime Vendors</h3>
-      <p>Serving as prime vendor, managing delivery and accountability end to end.</p>
-    </div>
-    <div class="card reveal">
-      <div class="icon">🛠️</div>
-      <h3>Implementation Partners</h3>
-      <p>Partnering with teams to implement and integrate identity and security solutions.</p>
-    </div>
-    <div class="card reveal">
-      <div class="icon">👥</div>
-      <h3>IT Staffing Companies</h3>
-      <p>Supplying skilled identity and security professionals for staffing needs.</p>
-    </div>
-  </div>
-</section>
+    <header class="about-intro">
+      <div>
+        <span class="about-eyebrow">About iSecureOne</span>
+        <h2 id="about-title">Identity security, made simple.</h2>
+      </div>
+      <div>
+        <p class="about-lead">iSecureOne is a global specialist in Identity and Access Management (IAM). We help businesses, institutions, and governments control who can access what, and keep their systems, data, and people secure.</p>
+      </div>
+    </header>
 
-<section class="expertise" id="expertise">
-  <h2 class="section-title reveal">Expertise &amp; Technologies</h2>
-  <p class="section-sub reveal">The platforms and standards behind every engagement.</p>
-  <div class="chips">
-    <span class="chip" style="--i:0">SailPoint IIQ</span>
-    <span class="chip" style="--i:1">IAM / CIAM Architecture</span>
-    <span class="chip" style="--i:2">Identity Governance &amp; Administration (IGA)</span>
-    <span class="chip" style="--i:3">Privileged Access Management (PAM)</span>
-    <span class="chip" style="--i:4">CyberArk</span>
-    <span class="chip" style="--i:5">PingFederate / PingID</span>
-    <span class="chip" style="--i:6">Okta / Keycloak</span>
-    <span class="chip" style="--i:7">SSO | SAML | OAuth 2.0 | OIDC | MFA</span>
-    <span class="chip" style="--i:8">RBAC | Zero Trust | Identity Federation</span>
-    <span class="chip" style="--i:9">Splunk SIEM / SOAR</span>
-    <span class="chip" style="--i:10">CrowdStrike</span>
-    <span class="chip" style="--i:11">AWS / Azure Cloud Security</span>
-    <span class="chip" style="--i:12">NIST | ISO 27001 | PCI DSS | SOC 2</span>
-  </div>
-</section>
-
-<section class="carousel-section" id="skill-carousel">
-  <h2 class="section-title reveal">Core Skill Highlights</h2>
-  <p class="section-sub reveal">A closer look at the domains behind our engagements.</p>
-  <div class="carousel3d reveal" aria-roledescription="carousel" aria-label="Core skill highlights">
-    <div class="carousel-stage" id="carouselStage" tabindex="0">
-      <div class="c-track" id="carouselTrack">
-      <article class="c-card">
-      <div class="c-body">
-          <div class="c-icon">🛡️</div>
-          <h3>IAM / CIAM Architecture</h3>
-          <p>Workforce and customer identity designed for security, scale and user experience.</p>
-          <div class="c-tags"><span>Workforce IAM</span><span>CIAM</span><span>Scale</span></div>
-      
-      </div>
-      <div class="c-visual">
-        <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" rx="18" fill="#fff"/>
-  <circle class="bv-ring" style="transform-origin:180px 150px" cx="180" cy="150" r="108" fill="none" stroke="#7fdcf2" stroke-width="1.5"/>
-  <circle class="bv-ring d" style="transform-origin:180px 150px" cx="180" cy="150" r="80" fill="none" stroke="#f87171" stroke-width="1.5"/>
-  <g class="bv-float">
-    <path d="M180 62 L250 88 V150 C250 200 220 232 180 248 C140 232 110 200 110 150 V88 Z" fill="#0b6e99"/>
-    <circle cx="180" cy="126" r="16" fill="#fff"/>
-    <path d="M150 190 Q180 160 210 190 V196 H150 Z" fill="#fff"/>
-  </g>
-</svg>
-      </div>
-    </article>
-      <article class="c-card">
-      <div class="c-body">
-          <div class="c-icon">🧩</div>
-          <h3>SailPoint IIQ</h3>
-          <p>Assessment, implementation, integration and governance on self-hosted estates.</p>
-          <div class="c-tags"><span>Rules</span><span>Connectors</span><span>Governance</span></div>
-      
-      </div>
-      <div class="c-visual">
-        <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" rx="18" fill="#fff"/>
-  <path class="bv-flow" d="M130 110 H230 M180 140 V176" fill="none" stroke="#f87171" stroke-width="3"/>
-  <g class="bv-float">
-    <rect x="62" y="78" width="108" height="66" rx="14" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
-    <rect x="80" y="96" width="56" height="8" rx="4" fill="#7fdcf2"/>
-    <rect x="80" y="112" width="38" height="8" rx="4" fill="#fecaca"/>
-    <rect x="190" y="78" width="108" height="66" rx="14" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
-    <rect x="208" y="96" width="56" height="8" rx="4" fill="#7fdcf2"/>
-    <rect x="208" y="112" width="38" height="8" rx="4" fill="#fecaca"/>
-    <rect x="120" y="180" width="120" height="70" rx="14" fill="#0b6e99"/>
-    <rect x="140" y="200" width="80" height="8" rx="4" fill="#fecaca"/>
-    <rect x="140" y="216" width="50" height="8" rx="4" fill="#f87171"/>
-  </g>
-</svg>
-      </div>
-    </article>
-      <article class="c-card">
-      <div class="c-body">
-          <div class="c-icon">🔐</div>
-          <h3>CyberArk PAM</h3>
-          <p>Vaulting, session control and least-privilege access for privileged accounts.</p>
-          <div class="c-tags"><span>Vault</span><span>Sessions</span><span>Least Privilege</span></div>
-      
-      </div>
-      <div class="c-visual">
-        <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" rx="18" fill="#fff"/>
-  <g class="bv-float">
-    <rect x="92" y="64" width="176" height="176" rx="18" fill="#0b6e99"/>
-    <rect x="106" y="78" width="148" height="148" rx="12" fill="none" stroke="#7fdcf2" stroke-width="2"/>
-    <circle cx="180" cy="152" r="40" fill="none" stroke="#fecaca" stroke-width="6"/>
-    <circle cx="180" cy="152" r="10" fill="#fff"/>
-    <rect x="176" y="158" width="8" height="18" rx="3" fill="#fff"/>
-    <rect x="82" y="100" width="14" height="30" rx="5" fill="#7f1d1d"/>
-    <rect x="82" y="180" width="14" height="30" rx="5" fill="#7f1d1d"/>
-  </g>
-</svg>
-      </div>
-    </article>
-      <article class="c-card">
-      <div class="c-body">
-          <div class="c-icon">🌐</div>
-          <h3>Federation &amp; SSO</h3>
-          <p>SAML, OAuth 2.0, OIDC and MFA across cloud and on-premises applications.</p>
-          <div class="c-tags"><span>SAML</span><span>OIDC</span><span>MFA</span></div>
-      
-      </div>
-      <div class="c-visual">
-        <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" rx="18" fill="#fff"/>
-  <path class="bv-flow" d="M120 150 H146 M214 150 H240 M180 96 V116 M180 184 V204" fill="none" stroke="#f87171" stroke-width="2.5"/>
-  <g class="bv-float">
-    <rect x="46" y="112" width="74" height="76" rx="14" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
-    <rect x="240" y="112" width="74" height="76" rx="14" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
-    <rect x="143" y="40" width="74" height="56" rx="12" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
-    <rect x="143" y="204" width="74" height="56" rx="12" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
-    <circle cx="180" cy="150" r="32" fill="#0b6e99"/>
-    <circle cx="172" cy="146" r="8" fill="none" stroke="#fff" stroke-width="4"/>
-    <rect x="178" y="145" width="18" height="5" rx="2" fill="#fff"/>
-  </g>
-</svg>
-      </div>
-    </article>
-      <article class="c-card">
-      <div class="c-body">
-          <div class="c-icon">🧭</div>
-          <h3>Zero Trust &amp; RBAC</h3>
-          <p>Role-based access models and controls that verify every single request.</p>
-          <div class="c-tags"><span>Zero Trust</span><span>RBAC</span></div>
-      
-      </div>
-      <div class="c-visual">
-        <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" rx="18" fill="#fff"/>
-  <circle class="bv-ring" style="transform-origin:180px 150px" cx="180" cy="150" r="110" fill="none" stroke="#7fdcf2" stroke-width="1.5"/>
-  <path class="bv-flow" d="M180 150 L180 58 M180 150 L282 150 M180 150 L180 242 M180 150 L78 150" fill="none" stroke="#7fdcf2" stroke-width="2"/>
-  <circle cx="180" cy="58" r="22" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
-  <circle cx="282" cy="150" r="22" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
-  <circle cx="180" cy="242" r="22" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
-  <circle cx="78" cy="150" r="22" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
-  <circle cx="180" cy="58" r="7" fill="#0b6e99"/>
-  <circle cx="282" cy="150" r="7" fill="#0b6e99"/>
-  <circle cx="180" cy="242" r="7" fill="#0b6e99"/>
-  <circle cx="78" cy="150" r="7" fill="#0b6e99"/>
-  <g class="bv-float">
-    <path d="M180 118 L212 130 V158 C212 180 198 195 180 202 C162 195 148 180 148 158 V130 Z" fill="#0b6e99"/>
-    <path d="M166 158 L177 169 L196 146" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
-</svg>
-      </div>
-    </article>
-      <article class="c-card">
-      <div class="c-body">
-          <div class="c-icon">☁️</div>
-          <h3>Cloud Security</h3>
-          <p>AWS and Azure identity and security architecture for hybrid environments.</p>
-          <div class="c-tags"><span>AWS</span><span>Azure</span><span>Hybrid</span></div>
-      
-      </div>
-      <div class="c-visual">
-        <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" rx="18" fill="#fff"/>
-  <circle class="bv-ring" style="transform-origin:180px 150px" cx="180" cy="150" r="112" fill="none" stroke="#7fdcf2" stroke-width="1.5"/>
-  <g class="bv-float">
-    <circle cx="140" cy="150" r="40" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
-    <circle cx="200" cy="122" r="50" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
-    <circle cx="256" cy="152" r="36" fill="#fff" stroke="#7fdcf2" stroke-width="2"/>
-    <rect x="104" y="148" width="188" height="50" rx="25" fill="#fff"/>
-    <rect x="104" y="148" width="188" height="50" rx="25" fill="none" stroke="#7fdcf2" stroke-width="2"/>
-    <path d="M200 160 L218 167 V182 C218 192 210 198 200 202 C190 198 182 192 182 182 V167 Z" fill="#0b6e99"/>
-  </g>
-</svg>
-      </div>
-    </article>
-      </div>
-    </div>
-    <div class="carousel-controls">
-      <button class="c-btn" id="carouselPrev" aria-label="Previous skill">&#8249;</button>
-      <div class="c-dots" id="carouselDots"></div>
-      <button class="c-btn" id="carouselNext" aria-label="Next skill">&#8250;</button>
-    </div>
-  </div>
-</section>
-
-<section id="positions">
-  <h2 class="section-title reveal">Target Positions</h2>
-  <p class="section-sub reveal">Roles we are focused on.</p>
-  <div class="positions">
-    <div class="position reveal"><div class="dot"></div><span>Senior IAM Architect</span></div>
-    <div class="position reveal"><div class="dot"></div><span>IAM Security Architect</span></div>
-    <div class="position reveal"><div class="dot"></div><span>PAM / CyberArk Architect</span></div>
-    <div class="position reveal"><div class="dot"></div><span>Identity Governance Architect</span></div>
-    <div class="position reveal"><div class="dot"></div><span>Enterprise Security Architect</span></div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="contact-layout">
-
-    <div class="contact-col">
-      <h2 class="section-title reveal">Contact Us</h2>
-      <p class="section-sub reveal">Tell us about your identity and security goals.</p>
-      <form class="contact-form reveal" onsubmit="handleSubmit(event)">
-        <input type="text" placeholder="Your name" required />
-        <input type="email" placeholder="Your email" required />
-        <textarea placeholder="Your message" required></textarea>
-        <button type="submit" class="btn btn-primary">Send Message</button>
-        <p id="form-status" style="color:#9ca3af; min-height:1.5em;"></p>
-      </form>
+    <div class="about-block">
+      <h3 class="about-sub">What we do</h3>
+      <p>We are a fast-growing, technology-versatile firm. We combine proven technologies, practical techniques, and tested global delivery methods to solve all kinds of identity challenges, whether big or small, simple or complex.</p>
     </div>
 
-    <div class="contact-col contact-map">
-      <h2 class="section-title reveal">Find Our Offices</h2>
-      <p class="section-sub reveal">Pick an office or show your current location on the map.</p>
-
-      <div class="map-frame reveal">
-        <iframe id="contactMap" title="Map of your location or isecureone office"
-          loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=London%2C%20United%20Kingdom&amp;z=11&amp;output=embed"></iframe>
-        <div class="map-overlay">
-        <div class="map-toolbar reveal">
-          <span id="mapLabel" class="map-label">isecureone UK, London</span>
-          <button type="button" id="useLocation" class="btn btn-outline map-btn">Use my current location</button>
-        </div>
-        <p id="mapStatus" class="map-status" aria-live="polite"></p>
-
-        <div class="office-tabs" role="group" aria-label="Show an office on the map">
-          <button type="button" class="office-tab active" data-office="uk">UK</button>
-          <button type="button" class="office-tab" data-office="us">US</button>
-          <button type="button" class="office-tab" data-office="in">India</button>
-        </div>
-
-        </div>
-      </div>
-
-      
+    <div class="about-block">
+      <h3 class="about-sub">How we help</h3>
+      <p>We support you at every stage of your identity journey:</p>
+      <ol class="about-steps">
+        <li><h3>IAM Plan and Design</h3><p>We help you map out a clear, practical identity strategy.</p></li>
+        <li><h3>IAM Build and Deploy</h3><p>We build and launch your identity solutions.</p></li>
+        <li><h3>Rapid IAM System Integration</h3><p>We connect identity tools with your existing systems quickly.</p></li>
+        <li><h3>IAM Migrations and Modernization</h3><p>We move you from legacy systems to modern, secure platforms.</p></li>
+        <li><h3>IAM Managed Services</h3><p>We run and maintain your identity environment, so your team can focus on what matters most.</p></li>
+        <li><h3>IAM Customization</h3><p>We tailor identity solutions to fit your unique workflows, policies, and business needs.</p></li>
+      </ol>
     </div>
+
+    <div class="about-block">
+      <h3 class="about-sub">Where we work</h3>
+      <p>We work across North America, Asia-Pacific (APAC), and Europe, the Middle East, and Africa (EMEA). Wherever your organization is, our teams are ready to help.</p>
+      <ul class="about-regions" aria-label="Regions we serve">
+        <li>North America</li>
+        <li>Asia-Pacific (APAC)</li>
+        <li>Europe, Middle East &amp; Africa (EMEA)</li>
+      </ul>
+    </div>
+
+    <div class="about-block">
+      <h3 class="about-sub">Our experience</h3>
+      <p>We have helped launch and strengthen hundreds of identity-first security programs, including:</p>
+      <ul class="about-exp">
+        <li><h3>Identity Governance</h3><p>Making sure access is granted, reviewed, and removed appropriately.</p></li>
+        <li><h3>Access Controls</h3><p>Protecting resources by verifying who is allowed in.</p></li>
+        <li><h3>Privileged Access Management</h3><p>Guarding the most sensitive accounts and systems.</p></li>
+        <li><h3>Consumer IAM</h3><p>Giving your customers secure, smooth sign-in experiences.</p></li>
+        <li><h3>Zero Trust Access</h3><p>Verifying every user and device, every time.</p></li>
+        <li><h3>Role-Based Access</h3><p>Granting access by job role, so people get what they need and nothing more.</p></li>
+      </ul>
+    </div>
+
+    <aside class="about-why" aria-labelledby="why-title">
+      <h2 id="why-title">Why Choose iSecureOne</h2>
+      <p>Identity is the foundation of modern security. We make it easier to understand, easier to manage, and easier to trust. Our approach is practical, our teams are global, and our focus is always on your success.</p>
+    </aside>
 
   </div>
 </section>
