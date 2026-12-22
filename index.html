@@ -1,10 +1,14 @@
+---
+permalink: /
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>isecureone | IAM &amp; Security Architecture</title>
-<link href="css/style.css" type="text/css" rel="stylesheet"/>
+<title>iSecureOne Techonologies</title>
+<link href="/css/style.css" type="text/css" rel="stylesheet"/>
+<link href="/css/mega-menu.css" type="text/css" rel="stylesheet"/>
 <style>
   /* ===== About iSecureOne (self-contained) ===== */
   .about { --about-ink:#1e2a4a; --about-muted:#4b5563; --about-brand:#0b6e99; --about-accent:#7fdcf2; --about-alert:#f87171;
@@ -14,11 +18,12 @@
   .about-eyebrow { display:inline-block; font-size:.8rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--about-brand); margin-bottom:.6rem; }
   .about h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height:1.2; margin:0 0 1rem; color:var(--about-ink); }
   .about h3 { font-size:1.08rem; margin:0 0 .4rem; color:var(--about-ink); }
+  .about h4 { font-size:1rem; line-height:1.35; margin:0 0 .45rem; color:var(--about-ink); }
   .about p { margin:0 0 1rem; color:var(--about-muted); }
   .about-intro { display:grid; grid-template-columns: 1.1fr 1fr; gap:3rem; align-items:start; padding-bottom:3rem; border-bottom:1px solid #d7e3ea; margin-bottom:3rem; }
   .about-lead { font-size:1.15rem; color:var(--about-ink); }
-  .about-sub { font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; font-size:clamp(1.5rem, 2.6vw, 2rem); font-weight:600; line-height:1.2; letter-spacing:0; text-transform:none; color:#2b2b2b; margin:0 0 1.25rem; padding-bottom:.8rem; position:relative; }
-  .about-sub::after { content:''; position:absolute; left:0; bottom:0; width:100px; height:4px; border-radius:2px; background:#2b2b2b; }
+  .about-block { margin-bottom:2.5rem; }
+  .about .about-sub { font-size:clamp(1.35rem, 2.2vw, 1.75rem); font-weight:700; line-height:1.25; letter-spacing:-.02em; color:var(--about-ink); margin:0 0 .75rem; }
   .about-steps { display:grid; grid-template-columns: repeat(3, 1fr); gap:1.25rem; list-style:none; padding:0; margin:0 0 3.5rem; }
   .about-steps li { background:#fff; border:1px solid #d7e3ea; border-top:4px solid var(--about-brand); border-radius:12px; padding:1.6rem 1.4rem; box-shadow:0 6px 18px rgba(11,110,153,.07); }
   .about-steps p { font-size:.95rem; margin:0; }
@@ -34,126 +39,24 @@
   @media (max-width: 860px) { .about-exp { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 560px) { .about-steps, .about-exp { grid-template-columns: 1fr; } }
 
-  /* ===== Services mega menu ===== */
-  nav { position: relative; }
-  .has-mega { position: static; }
-  .has-mega > a { display: inline-flex; align-items: center; gap: .35rem; }
-  .has-mega > a::after { content: ''; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor; margin-left: .15rem; transition: transform .2s ease; }
-  .has-mega.open > a::after { transform: rotate(180deg); }
-  .mega { position: absolute; left: 0; right: 0; top: 100%; background: #ffffff; border-top: 3px solid #0b6e99;
-    box-shadow: 0 24px 48px rgba(30,42,74,.18); z-index: 1000; opacity: 0; visibility: hidden; transform: translateY(8px);
-    transition: opacity .2s ease, transform .2s ease, visibility .2s; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-  .mega::before { content: ''; position: absolute; left: 0; right: 0; top: -18px; height: 18px; }
-  .mega-inner { max-width: 1200px; margin: 0 auto; padding: 2.2rem 2.5rem 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.6rem; }
-  .mega-col h3 { font-size: .92rem; font-weight: 700; color: #1e2a4a; margin: 0 0 .9rem; padding-bottom: .6rem; border-bottom: 2px solid #7fdcf2; letter-spacing: .01em; }
-  .mega-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .1rem; }
-  .mega li { margin: 0; padding: 0; display: block; }
-  .mega-col a { display: block; padding: .42rem .6rem; margin: 0 -.6rem; border-radius: 6px; color: #4b5563; font-size: .9rem; line-height: 1.35; text-decoration: none; transition: background .15s ease, color .15s ease, padding-left .15s ease; }
-  .mega-col a:hover, .mega-col a:focus-visible { background: #eef9fc; color: #0b6e99; padding-left: .85rem; outline: none; }
-  .mega-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 0 -2.5rem; padding: 1rem 2.5rem; background: linear-gradient(90deg, #eef9fc 0%, #f7fbfd 100%); border-top: 1px solid #e3ecf2; }
-  .mega-foot span { font-size: .9rem; color: #4b5563; }
-  .mega-all { display: inline-block; background: #0b6e99; color: #ffffff !important; font-weight: 700; font-size: .9rem; padding: .55rem 1.1rem; border-radius: 999px; text-decoration: none; transition: background .15s ease; }
-  .mega-all:hover { background: #1e2a4a; }
-  @media (min-width: 861px) {
-    .has-mega:hover .mega, .has-mega:focus-within .mega, .has-mega.open .mega { opacity: 1; visibility: visible; transform: none; }
-  }
-  @media (max-width: 1100px) { .mega-inner { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 860px) {
-    .mega { position: static; box-shadow: none; border-top: 0; opacity: 1; visibility: visible; transform: none; transition: none; display: none; background: transparent; }
-    .mega::before { display: none; }
-    .has-mega.open .mega { display: block; }
-    .mega-inner { grid-template-columns: 1fr 1fr; padding: .5rem 0 1rem; gap: 1.2rem; }
-    .mega-foot { margin: 0; padding: 1rem 0 0; background: none; border-top: 1px solid #e3ecf2; }
-  }
-  @media (max-width: 560px) { .mega-inner { grid-template-columns: 1fr; } }
 </style>
+<script src="/js/mega-menu.js" defer></script>
 </head>
 <body>
 <nav>
   <div class="nav-brand">
-    <a href="index.html" class="logo" aria-label="isecureone home"><img src="images/isecureone-logo.svg" alt="isecureone - Identity &amp; Access Management" /></a>
+    <a href="/" class="logo" aria-label="isecureone home"><img src="/images/isecureone-logo.svg" alt="isecureone - Identity &amp; Access Management" /></a>
     <div class="nav-phones">
       <a href="tel:+918105777500"><strong>IN</strong> +91 81057 77500</a>
       <a href="tel:+19452677042"><strong>US</strong> +1 945-267-7042</a>
     </div>
   </div>
   <ul>
-    <li><a href="index.html" aria-current="page">Home</a></li>
-    <li class="has-mega">
-      <a href="services.html" class="mega-toggle" aria-haspopup="true" aria-expanded="false">Services</a>
-      <div class="mega" aria-label="Services">
-        <div class="mega-inner">
-        <div class="mega-col">
-          <h3>Plan &amp; Design</h3>
-          <ul>
-          <li><a href="services.html#actionable-advisory-assessments">Actionable Advisory Assessments</a></li>
-          <li><a href="services.html#iam-strategic-roadmap">IAM Strategic Roadmap</a></li>
-          <li><a href="services.html#iam-maturity-assessment">IAM Maturity Assessment</a></li>
-          <li><a href="services.html#iam-tech-selection">IAM Tech Selection</a></li>
-          <li><a href="services.html#active-directory-identity-assessment">Active Directory Identity Assessment</a></li>
-          <li><a href="services.html#iam-compliance-alignment">IAM Compliance Alignment</a></li>
-          </ul>
-        </div>
-        <div class="mega-col">
-          <h3>Build &amp; Deploy</h3>
-          <ul>
-          <li><a href="services.html#fast-track-iga-deployment">Identity Governance Fast Track IGA Deployment</a></li>
-          <li><a href="services.html#iga-tech-migration">IGA Tech Migration</a></li>
-          <li><a href="services.html#jml-automation">JML Automation</a></li>
-          <li><a href="services.html#access-governance">Access Governance</a></li>
-          <li><a href="services.html#cloud-identity-entitlement-management">Cloud Identity &amp; Entitlement Management</a></li>
-          <li><a href="services.html#role-based-access-control">Role-Based Access Control</a></li>
-          </ul>
-        </div>
-        <div class="mega-col">
-          <h3>Access Control</h3>
-          <ul>
-          <li><a href="services.html#fast-track-sso-mfa">Fast Track SSO &amp; MFA</a></li>
-          <li><a href="services.html#product-migrations">Product Migrations</a></li>
-          <li><a href="services.html#app-integration-protection">App Integration &amp; Protection</a></li>
-          <li><a href="services.html#zero-trust">Zero Trust</a></li>
-          </ul>
-        </div>
-        <div class="mega-col">
-          <h3>Privileged IAM</h3>
-          <ul>
-          <li><a href="services.html#service-account-management">Service Account Management</a></li>
-          <li><a href="services.html#key-and-secrets-management">Key and Secrets Management</a></li>
-          <li><a href="services.html#pam-quick-start">PAM Quick Start</a></li>
-          <li><a href="services.html#pam-system-integration">PAM System Integration</a></li>
-          </ul>
-        </div>
-        <div class="mega-col">
-          <h3>Consumer IAM</h3>
-          <ul>
-          <li><a href="services.html#ciam-framework-design">CIAM Framework Design</a></li>
-          <li><a href="services.html#idp-design-and-deploy">IdP Design and Deploy</a></li>
-          <li><a href="services.html#app-and-sp-integration">App and SP Integration</a></li>
-          <li><a href="services.html#social-login-progressive-profiling">Social Login &amp; Progressive Profiling</a></li>
-          <li><a href="services.html#b2c-and-b2b-federation">B2C and B2B Federation</a></li>
-          </ul>
-        </div>
-        <div class="mega-col">
-          <h3>Managed IAM</h3>
-          <ul>
-          <li><a href="services.html#managed-iam-service">24×7 Managed IAM Service</a></li>
-          <li><a href="services.html#iam-enhancements">IAM Enhancements</a></li>
-          <li><a href="services.html#iam-product-support-desk">IAM Product Support Desk</a></li>
-          <li><a href="services.html#iam-talent-augmentation">IAM Talent Augmentation</a></li>
-          <li><a href="services.html#access-certification-as-a-service">Access Certification as a Service</a></li>
-          <li><a href="services.html#iam-digital-cockpit">IAM Digital Cockpit</a></li>
-          </ul>
-        </div>
-          <div class="mega-foot">
-            <span>Not sure where to start? Our architects will scope the right IAM program for you.</span>
-            <a href="services.html" class="mega-all">View all services &rarr;</a>
-          </div>
-        </div>
-      </div>
-    </li>
-    <li><a href="expertise.html">Expertise</a></li>
-    <li><a href="positions.html">Positions</a></li>
-    <li><a href="contact.html">Contact</a></li>
+    <li><a href="/" aria-current="page">Home</a></li>
+    <li><a href="/services/">Services</a></li>
+    <li><a href="/expertise/">Expertise</a></li>
+    <li><a href="/positions/">Careers</a></li>
+    <li><a href="/contact/">Contact</a></li>
   </ul>
 </nav>
 
@@ -163,8 +66,8 @@
     <h1>Securing Identity.<br /><span>Protecting Access.</span></h1>
     <p>Enterprise identity, access and security architecture built for scale, compliance and Zero Trust.</p>
     <div class="hero-buttons">
-      <a href="services.html" class="btn btn-primary">Explore Services</a>
-      <a href="contact.html" class="btn btn-outline">Contact Us</a>
+      <a href="/services/" class="btn btn-primary">Explore Services</a>
+      <a href="/contact/" class="btn btn-outline">Contact Us</a>
     </div>
   </div>
   <div class="hero-visual" aria-hidden="true">
@@ -193,7 +96,7 @@
       <span class="banner-kicker">Identity &amp; Access Leadership</span>
       <h2>Trusted Partners for<br />Enterprise Identity</h2>
       <p>Certified SailPoint and CyberArk specialists helping HR and IT leaders secure every user, every role and every access request.</p>
-      <a href="contact.html" class="btn btn-primary">Talk to Our Experts</a>
+      <a href="/contact/" class="btn btn-primary">Talk to Our Experts</a>
     </div>
       <div class="banner-visual" aria-hidden="true">
         <svg viewBox="0 0 400 360">
@@ -253,7 +156,7 @@
       <span class="banner-kicker">Partnering With HR &amp; IT</span>
       <h2>Secure Onboarding.<br />Seamless Experience.</h2>
       <p>We help HR and IT teams deliver fast, secure joiners and leavers with least-privilege access from day one.</p>
-      <a href="contact.html" class="btn btn-primary">Start a Conversation</a>
+      <a href="/contact/" class="btn btn-primary">Start a Conversation</a>
     </div>
       <div class="banner-visual" aria-hidden="true">
         <svg viewBox="0 0 400 360">
@@ -317,12 +220,12 @@
       <h3 class="about-sub">How we help</h3>
       <p>We support you at every stage of your identity journey:</p>
       <ol class="about-steps">
-        <li><h3>IAM Plan and Design</h3><p>We help you map out a clear, practical identity strategy.</p></li>
-        <li><h3>IAM Build and Deploy</h3><p>We build and launch your identity solutions.</p></li>
-        <li><h3>Rapid IAM System Integration</h3><p>We connect identity tools with your existing systems quickly.</p></li>
-        <li><h3>IAM Migrations and Modernization</h3><p>We move you from legacy systems to modern, secure platforms.</p></li>
-        <li><h3>IAM Managed Services</h3><p>We run and maintain your identity environment, so your team can focus on what matters most.</p></li>
-        <li><h3>IAM Customization</h3><p>We tailor identity solutions to fit your unique workflows, policies, and business needs.</p></li>
+        <li><h4>IAM Plan and Design</h4><p>We help you map out a clear, practical identity strategy.</p></li>
+        <li><h4>IAM Build and Deploy</h4><p>We build and launch your identity solutions.</p></li>
+        <li><h4>Rapid IAM System Integration</h4><p>We connect identity tools with your existing systems quickly.</p></li>
+        <li><h4>IAM Migrations and Modernization</h4><p>We move you from legacy systems to modern, secure platforms.</p></li>
+        <li><h4>IAM Managed Services</h4><p>We run and maintain your identity environment, so your team can focus on what matters most.</p></li>
+        <li><h4>IAM Customization</h4><p>We tailor identity solutions to fit your unique workflows, policies, and business needs.</p></li>
       </ol>
     </div>
 
@@ -340,12 +243,12 @@
       <h3 class="about-sub">Our experience</h3>
       <p>We have helped launch and strengthen hundreds of identity-first security programs, including:</p>
       <ul class="about-exp">
-        <li><h3>Identity Governance</h3><p>Making sure access is granted, reviewed, and removed appropriately.</p></li>
-        <li><h3>Access Controls</h3><p>Protecting resources by verifying who is allowed in.</p></li>
-        <li><h3>Privileged Access Management</h3><p>Guarding the most sensitive accounts and systems.</p></li>
-        <li><h3>Consumer IAM</h3><p>Giving your customers secure, smooth sign-in experiences.</p></li>
-        <li><h3>Zero Trust Access</h3><p>Verifying every user and device, every time.</p></li>
-        <li><h3>Role-Based Access</h3><p>Granting access by job role, so people get what they need and nothing more.</p></li>
+        <li><h4>Identity Governance</h4><p>Making sure access is granted, reviewed, and removed appropriately.</p></li>
+        <li><h4>Access Controls</h4><p>Protecting resources by verifying who is allowed in.</p></li>
+        <li><h4>Privileged Access Management</h4><p>Guarding the most sensitive accounts and systems.</p></li>
+        <li><h4>Consumer IAM</h4><p>Giving your customers secure, smooth sign-in experiences.</p></li>
+        <li><h4>Zero Trust Access</h4><p>Verifying every user and device, every time.</p></li>
+        <li><h4>Role-Based Access</h4><p>Granting access by job role, so people get what they need and nothing more.</p></li>
       </ul>
     </div>
 
@@ -360,7 +263,7 @@
 <footer>
   <div class="footer-top">
     <div class="footer-logo" aria-label="isecureone">
-      <img src="images/isecureone-logo.svg" alt="isecureone" />
+      <img src="/images/isecureone-logo.svg" alt="isecureone" />
     </div>
     <div class="footer-phones">
       <a href="tel:+918105777500"><strong>IN</strong> +91 81057 77500</a>
@@ -605,35 +508,5 @@
 </script>
 
 
-<script>
-  // Services mega menu: tap to open on touch/narrow screens, Escape closes, click outside closes
-  (function () {
-    const items = Array.from(document.querySelectorAll('.has-mega'));
-    const isSmall = () => window.matchMedia('(max-width: 860px)').matches;
-    items.forEach((li) => {
-      const toggle = li.querySelector('.mega-toggle');
-      toggle.addEventListener('click', (e) => {
-        if (!isSmall()) return;
-        e.preventDefault();
-        const open = li.classList.toggle('open');
-        toggle.setAttribute('aria-expanded', String(open));
-      });
-      li.addEventListener('mouseenter', () => { if (!isSmall()) toggle.setAttribute('aria-expanded', 'true'); });
-      li.addEventListener('mouseleave', () => { if (!isSmall()) toggle.setAttribute('aria-expanded', 'false'); });
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') return;
-      items.forEach((li) => { li.classList.remove('open'); li.querySelector('.mega-toggle').setAttribute('aria-expanded', 'false'); });
-    });
-    document.addEventListener('click', (e) => {
-      items.forEach((li) => {
-        if (li.classList.contains('open') && !li.contains(e.target)) {
-          li.classList.remove('open');
-          li.querySelector('.mega-toggle').setAttribute('aria-expanded', 'false');
-        }
-      });
-    });
-  })();
-</script>
 </body>
 </html>
