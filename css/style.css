@@ -39,7 +39,7 @@
     animation: slideDown 0.6s ease both;
   }
   .logo { display: inline-flex; align-items: center; }
-  .logo img { height: 46px; width: auto; display: block; }
+  .logo img { height: 60px; width: auto; display: block; }
   .nav-brand { display: flex; align-items: center; gap: 28px; }
   .nav-phones { display: flex; gap: 18px; font-size: 0.82rem; color: var(--grey); white-space: nowrap; }
   .nav-phones a { display: inline-flex; align-items: center; gap: 4px; transition: color 0.2s ease; }
@@ -967,6 +967,68 @@
     .hero-buttons { justify-content: center; }
     .hero-visual { width: 280px; height: 280px; }
     .orb.one { width: 200px; height: 200px; }
+  }
+
+  /* ---------- Service directory and detail pages ---------- */
+  .service-directory { background: #f9fafb; }
+  .service-directory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .service-directory-group {
+    padding: 24px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .service-directory-group h3 {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--brand-cyan);
+  }
+  .service-directory-group ul { list-style: none; }
+  .service-directory-group li + li { margin-top: 8px; }
+  .service-directory-group a { color: var(--grey); }
+  .service-directory-group a:hover,
+  .service-directory-group a:focus-visible { color: var(--brand); text-decoration: underline; }
+  .service-detail {
+    min-height: 75vh;
+    padding: 145px 6% 80px;
+    background: linear-gradient(135deg, var(--brand-light), #fff 70%);
+  }
+  .service-detail-inner { max-width: 1000px; margin: 0 auto; }
+  .service-breadcrumb { margin-bottom: 28px; color: var(--grey); font-size: .9rem; }
+  .service-breadcrumb a { color: var(--brand); font-weight: 600; }
+  .service-eyebrow {
+    margin-bottom: 10px;
+    color: var(--brand);
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .service-detail h1 { max-width: 850px; margin-bottom: 18px; font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.15; }
+  .service-lead { max-width: 780px; color: var(--grey); font-size: 1.15rem; }
+  .service-detail-content {
+    margin-top: 42px;
+    padding: 30px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--brand);
+    border-radius: 12px;
+  }
+  .service-detail-content h2 { margin-bottom: 14px; font-size: 1.35rem; }
+  .service-detail-content ul { padding-left: 22px; color: var(--grey); }
+  .service-detail-content li + li { margin-top: 8px; }
+  .service-detail-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+  .service-detail-actions .btn { display: inline-block; }
+  .service-footer { padding: 22px 6%; background: var(--dark); color: #fff; text-align: center; }
+  @media (max-width: 560px) {
+    .service-detail { padding-top: 125px; }
+    .service-detail-content { padding: 22px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
