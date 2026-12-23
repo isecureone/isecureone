@@ -1,1 +1,4 @@
 permalink: /:title/
+
+exclude:
+  - worker
