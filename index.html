@@ -39,6 +39,103 @@ permalink: /
   @media (max-width: 860px) { .about-exp { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 560px) { .about-steps, .about-exp { grid-template-columns: 1fr; } }
 
+  /* Homepage FAQ chatbot */
+  .chatbot-toggle {
+    position: fixed; right: 24px; bottom: 24px; z-index: 1000;
+    display: grid; place-items: center; width: 60px; height: 60px;
+    border: 0; border-radius: 50%; color: #fff; background: #0b6e99;
+    box-shadow: 0 8px 24px rgba(27, 45, 82, .28); cursor: pointer;
+  }
+  .chatbot-toggle:hover { background: #085879; }
+  .chatbot-toggle svg { width: 27px; height: 27px; }
+  .chatbot-panel {
+    position: fixed; right: 24px; bottom: 96px; z-index: 1000; margin: 0; padding: 0;
+    display: flex; flex-direction: column; width: min(380px, calc(100vw - 32px));
+    height: min(540px, calc(100vh - 124px)); min-height: 360px;
+    overflow: hidden; border: 1px solid #d7e3ea; border-radius: 16px;
+    background: #fff; box-shadow: 0 16px 48px rgba(27, 45, 82, .22);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  .chatbot-panel[hidden], .chatbot-panel [hidden] { display: none !important; }
+  .chatbot-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 16px 10px; color: #fff; background: #1b2d52;
+  }
+  .chatbot-header h2 { margin: 0; font-size: 1rem; }
+  .chatbot-header p { margin: 2px 0 0; color: #dcecf3; font-size: .8rem; }
+  .chatbot-close {
+    display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto;
+    border: 0; border-radius: 50%; color: #fff; background: transparent;
+    font-size: 1.5rem; cursor: pointer;
+  }
+  .chatbot-close:hover { background: rgba(255, 255, 255, .14); }
+  .chatbot-messages {
+    display: flex; flex: 1; flex-direction: column; gap: 12px;
+    overflow-y: auto; padding: 16px 10px; background: #f6fafc;
+  }
+  .chatbot-message {
+    max-width: 88%; padding: 10px 12px; border-radius: 14px;
+    color: #1b2d52; background: #fff; box-shadow: 0 1px 3px rgba(27, 45, 82, .1);
+    font-size: .9rem; line-height: 1.5; overflow-wrap: anywhere;
+  }
+  .chatbot-message.user {
+    align-self: flex-end; color: #fff; background: #0b6e99;
+  }
+  .chatbot-message a { color: #0b6e99; font-weight: 700; text-decoration: underline; }
+  .chatbot-message.user a { color: #fff; }
+  .chatbot-suggestions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 10px 14px; background: #f6fafc; }
+  .chatbot-suggestions button {
+    padding: 7px 10px; border: 1px solid #bfe2ee; border-radius: 999px;
+    color: #0b6e99; background: #fff; font: inherit; font-size: .78rem; cursor: pointer;
+  }
+  .chatbot-suggestions button:hover { background: #eef9fc; }
+  .chatbot-form {
+    display: flex; gap: 8px; padding: 10px; border-top: 1px solid #e5e7eb; background: #fff;
+  }
+  .chatbot-form input {
+    min-width: 0; flex: 1; padding: 10px 12px; border: 1px solid #cbd5e1;
+    border-radius: 9px; color: #1b2d52; font: inherit; font-size: .9rem;
+  }
+  .chatbot-form input:focus { outline: 2px solid #0b6e99; outline-offset: 1px; }
+  .chatbot-panel .visually-hidden {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .chatbot-form button {
+    padding: 0 14px; border: 0; border-radius: 9px; color: #fff;
+    background: #0b6e99; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .chatbot-form button:hover { background: #085879; }
+  .chatbot-details {
+    display: grid; gap: 12px; overflow-y: auto; padding: 16px 10px;
+  }
+  .chatbot-details > p { color: #4b5563; font-size: .85rem; line-height: 1.5; }
+  .chatbot-details label { display: block; color: #1b2d52; font-size: .85rem; font-weight: 600; }
+  .chatbot-details input:not([type="checkbox"]) {
+    width: 100%; margin-top: 4px; padding: 10px 12px; border: 1px solid #cbd5e1;
+    border-radius: 9px; color: #1b2d52; font: inherit; font-size: .9rem;
+  }
+  .chatbot-details input:focus { outline: 2px solid #0b6e99; outline-offset: 1px; }
+  .chatbot-consent { display: flex !important; align-items: flex-start; gap: 8px; }
+  .chatbot-consent input { margin-top: 4px; flex: 0 0 auto; }
+  .chatbot-details button {
+    min-height: 42px; padding: 9px 14px; border: 0; border-radius: 9px;
+    color: #fff; background: #0b6e99; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .chatbot-details button:hover { background: #085879; }
+  .chatbot-details button:disabled { cursor: wait; opacity: .7; }
+  .chatbot-details-status { min-height: 1.25em; color: #9b1c1c !important; }
+  .chatbot-conversation { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+  .chatbot-toggle:focus-visible, .chatbot-close:focus-visible,
+  .chatbot-suggestions button:focus-visible, .chatbot-form button:focus-visible,
+  .chatbot-details button:focus-visible {
+    outline: 3px solid #7fdcf2; outline-offset: 2px;
+  }
+  @media (max-width: 600px) {
+    .chatbot-toggle { right: 16px; bottom: 16px; }
+    .chatbot-panel { left: 10px; right: 10px; bottom: 88px; width: auto; height: min(540px, calc(100vh - 104px)); }
+  }
+
 </style>
 <script src="/js/mega-menu.js" defer></script>
 </head>
@@ -257,6 +354,57 @@ permalink: /
       <p>Identity is the foundation of modern security. We make it easier to understand, easier to manage, and easier to trust. Our approach is practical, our teams are global, and our focus is always on your success.</p>
     </aside>
 
+  </div>
+</section>
+
+<button class="chatbot-toggle" id="chatbotToggle" type="button" aria-label="Open chat with iSecureOne" aria-expanded="false" aria-controls="chatbotPanel">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+  </svg>
+</button>
+<section class="chatbot-panel" id="chatbotPanel" role="dialog" aria-labelledby="chatbotTitle" aria-modal="false" hidden>
+  <header class="chatbot-header">
+    <div>
+      <h2 id="chatbotTitle">iSecureOne Assistant</h2>
+      <p id="chatbotSubtitle">Share your details to start chatting</p>
+    </div>
+    <button class="chatbot-close" id="chatbotClose" type="button" aria-label="Close chat">&times;</button>
+  </header>
+  <form class="chatbot-details" id="chatbotDetails">
+    <p>Please share your contact details before starting. They will be sent to iSecureOne through our contact form service so our team can follow up.</p>
+    <label for="chatbotName">Name
+      <input id="chatbotName" name="name" type="text" maxlength="100" autocomplete="name" required />
+    </label>
+    <label for="chatbotEmail">Email
+      <input id="chatbotEmail" name="email" type="email" maxlength="254" autocomplete="email" required />
+    </label>
+    <label for="chatbotPhone">Phone number
+      <input id="chatbotPhone" name="phone" type="tel" maxlength="30" autocomplete="tel" pattern="[0-9+(). -]{7,30}" title="Enter a phone number using digits, spaces, or + ( ) . -" required />
+    </label>
+    <label class="chatbot-consent">
+      <input name="consent" type="checkbox" value="yes" required />
+      <span>I agree to share these details with iSecureOne so the team can contact me.</span>
+    </label>
+    <input type="hidden" name="_subject" value="New homepage chatbot visitor" />
+    <input type="hidden" name="source" value="Homepage chatbot" />
+    <p class="chatbot-details-status" id="chatbotDetailsStatus" role="status" aria-live="polite"></p>
+    <button type="submit">Continue to chat</button>
+  </form>
+  <div class="chatbot-conversation" id="chatbotConversation" hidden>
+    <div class="chatbot-messages" id="chatbotMessages" aria-live="polite" aria-relevant="additions">
+      <div class="chatbot-message">Hi! I can help with our services, expertise, regions, and contact details. Choose a question or type your own.</div>
+    </div>
+    <div class="chatbot-suggestions" aria-label="Suggested questions">
+      <button type="button">What services do you offer?</button>
+      <button type="button">What IAM expertise do you have?</button>
+      <button type="button">Which regions do you serve?</button>
+      <button type="button">How can I contact you?</button>
+    </div>
+    <form class="chatbot-form" id="chatbotForm">
+      <label for="chatbotInput" class="visually-hidden">Type your question</label>
+      <input id="chatbotInput" name="question" type="text" placeholder="Type your question..." autocomplete="off" required />
+      <button type="submit">Send</button>
+    </form>
   </div>
 </section>
 
@@ -497,6 +645,154 @@ permalink: /
       );
     });
   })();
+
+    // Homepage FAQ chatbot
+    (function () {
+      const toggle = document.getElementById('chatbotToggle');
+      const panel = document.getElementById('chatbotPanel');
+      const close = document.getElementById('chatbotClose');
+      const detailsForm = document.getElementById('chatbotDetails');
+      const detailsName = document.getElementById('chatbotName');
+      const detailsStatus = document.getElementById('chatbotDetailsStatus');
+      const detailsSubmit = detailsForm.querySelector('button[type="submit"]');
+      const conversation = document.getElementById('chatbotConversation');
+      const subtitle = document.getElementById('chatbotSubtitle');
+      const form = document.getElementById('chatbotForm');
+      const input = document.getElementById('chatbotInput');
+      const messages = document.getElementById('chatbotMessages');
+      const suggestions = Array.from(document.querySelectorAll('.chatbot-suggestions button'));
+      let detailsSubmitted = false;
+      const answers = [
+        {
+          keywords: ['service', 'services', 'offer', 'offering', 'help', 'consulting', 'migration', 'managed'],
+          text: 'We provide IAM planning and design, build and deployment, system integration, migrations and modernization, managed services, and customization.',
+          link: '/services/'
+        },
+        {
+          keywords: ['expertise', 'identity governance', 'governance', 'access control', 'privileged', 'pam', 'consumer iam', 'zero trust', 'role based', 'sailpoint', 'cyberark'],
+          text: 'Our expertise includes identity governance, access controls, privileged access management, consumer IAM, Zero Trust, and role-based access. Our specialists also work with SailPoint and CyberArk.',
+          link: '/expertise/'
+        },
+        {
+          keywords: ['region', 'regions', 'where', 'location', 'country', 'countries', 'global'],
+          text: 'We serve North America, Asia-Pacific (APAC), and Europe, the Middle East, and Africa (EMEA).'
+        },
+        {
+          keywords: ['contact', 'phone', 'email', 'call', 'talk', 'reach', 'number'],
+          text: 'You can reach us at +91 81057 77500 (India) or +1 945-267-7042 (US), or use our contact page.',
+          link: '/contact/'
+        },
+        {
+          keywords: ['compliance', 'audit', 'nist', 'iso', 'pci', 'soc'],
+          text: 'We support governance and compliance programs aligned with NIST, ISO 27001, PCI DSS, and SOC 2.',
+          link: '/services/'
+        },
+        {
+          keywords: ['career', 'careers', 'job', 'jobs', 'position', 'positions'],
+          text: 'See current opportunities on our Careers page.',
+          link: '/positions/'
+        }
+      ];
+
+      function setOpen(open) {
+        panel.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close chat with iSecureOne' : 'Open chat with iSecureOne');
+        if (open) (detailsSubmitted ? input : detailsName).focus();
+        else toggle.focus();
+      }
+
+      detailsForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!detailsForm.reportValidity()) return;
+
+        detailsSubmit.disabled = true;
+        detailsStatus.textContent = 'Submitting your details...';
+        try {
+          const response = await fetch('https://formspree.io/f/xoewyvyv', {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: new FormData(detailsForm)
+          });
+          if (!response.ok) {
+            detailsStatus.textContent = 'We could not submit your details (error ' + response.status + '). Please try again or use our contact page.';
+            return;
+          }
+
+          detailsSubmitted = true;
+          detailsForm.hidden = true;
+          conversation.hidden = false;
+          subtitle.textContent = 'Ask about our IAM services';
+          detailsForm.reset();
+          input.focus();
+        } catch {
+          detailsStatus.textContent = 'We could not reach the contact service. Check your connection and try again.';
+        } finally {
+          detailsSubmit.disabled = false;
+        }
+      });
+
+      function addMessage(text, isUser, link) {
+        const message = document.createElement('div');
+        message.className = 'chatbot-message' + (isUser ? ' user' : '');
+        message.textContent = text + (link ? ' ' : '');
+        if (link) {
+          const anchor = document.createElement('a');
+          anchor.href = link;
+          anchor.textContent = link === '/contact/' ? 'Contact us' : 'Learn more';
+          message.appendChild(anchor);
+        }
+        messages.appendChild(message);
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      function answerQuestion(question) {
+        const normalized = question.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+        const words = new Set(normalized.split(' ').filter(Boolean));
+        let bestMatch = null;
+        let bestScore = 0;
+
+        answers.forEach((item) => {
+          const score = item.keywords.reduce((total, keyword) => {
+            const normalizedKeyword = keyword.toLowerCase();
+            return total + (normalized.includes(normalizedKeyword) || words.has(normalizedKeyword) ? 1 : 0);
+          }, 0);
+          if (score > bestScore) {
+            bestMatch = item;
+            bestScore = score;
+          }
+        });
+
+        if (bestMatch) {
+          addMessage(bestMatch.text, false, bestMatch.link);
+        } else {
+          addMessage('I do not have an answer for that yet. Try asking about our services, expertise, regions, compliance, or careers, or visit our contact page.', false, '/contact/');
+        }
+      }
+
+      function submitQuestion(question) {
+        const trimmed = question.trim();
+        if (!trimmed) return;
+        addMessage(trimmed, true);
+        answerQuestion(trimmed);
+      }
+
+      toggle.addEventListener('click', () => setOpen(panel.hidden));
+      close.addEventListener('click', () => setOpen(false));
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        submitQuestion(input.value);
+        form.reset();
+        input.focus();
+      });
+      suggestions.forEach((button) => button.addEventListener('click', () => {
+        submitQuestion(button.textContent);
+        input.focus();
+      }));
+      panel.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setOpen(false);
+      });
+    })();
 
   // Simple form handling (no backend; message is shown only on this page)
   function handleSubmit(event) {
