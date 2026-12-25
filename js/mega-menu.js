@@ -187,9 +187,15 @@
 
   function initializeLanguageSwitcher() {
     const languages = [
-      { code: 'en', googleCode: '', label: 'English' },
-      { code: 'ar', googleCode: 'ar', label: 'العربية' },
-      { code: 'fr-FR', googleCode: 'fr', label: 'Français (France)' }
+      { code: 'en', googleCode: '', label: 'English (United Kingdom)', flag: 'gb' },
+      { code: 'ar', googleCode: 'ar', label: 'العربية (السعودية)', flag: 'sa' },
+      { code: 'fr-FR', googleCode: 'fr', label: 'Français (France)', flag: 'fr' },
+      { code: 'es', googleCode: 'es', label: 'Español (España)', flag: 'es' },
+      { code: 'de', googleCode: 'de', label: 'Deutsch (Deutschland)', flag: 'de' },
+      { code: 'zh-CN', googleCode: 'zh-CN', label: '中文（中国）', flag: 'cn' },
+      { code: 'ru', googleCode: 'ru', label: 'Русский (Россия)', flag: 'ru' },
+      { code: 'pt', googleCode: 'pt', label: 'Português (Portugal)', flag: 'pt' },
+      { code: 'hi', googleCode: 'hi', label: 'हिन्दी (भारत)', flag: 'in' }
     ];
     const storageKey = 'isecureone-language';
     const languageCodes = languages.map((language) => language.code);
@@ -205,10 +211,34 @@
       'fr-FR': {
         unavailable: 'La traduction n’a pas pu être appliquée. Vérifiez votre connexion et réessayez.',
         preference: 'Votre navigateur n’a pas pu enregistrer cette langue pour les autres pages.'
+      },
+      es: {
+        unavailable: 'No se pudo aplicar la traducción. Comprueba tu conexión e inténtalo de nuevo.',
+        preference: 'El navegador no pudo guardar este idioma para las demás páginas.'
+      },
+      de: {
+        unavailable: 'Die Übersetzung konnte nicht angewendet werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.',
+        preference: 'Der Browser konnte diese Sprache nicht für andere Seiten speichern.'
+      },
+      'zh-CN': {
+        unavailable: '无法应用翻译。请检查网络连接后重试。',
+        preference: '浏览器无法为其他页面保存此语言设置。'
+      },
+      ru: {
+        unavailable: 'Не удалось применить перевод. Проверьте подключение и попробуйте снова.',
+        preference: 'Браузер не смог сохранить этот язык для других страниц.'
+      },
+      pt: {
+        unavailable: 'Não foi possível aplicar a tradução. Verifique sua conexão e tente novamente.',
+        preference: 'O navegador não conseguiu salvar este idioma para outras páginas.'
+      },
+      hi: {
+        unavailable: 'अनुवाद लागू नहीं हो सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
+        preference: 'ब्राउज़र अन्य पृष्ठों के लिए इस भाषा को सहेज नहीं सका।'
       }
     };
     let activeLanguage = readSavedLanguage();
-    const languageSelects = [];
+    const languageControls = [];
     const statusElements = [];
     let googleTranslateReady = false;
     let googleTranslateObserver = null;
@@ -316,7 +346,123 @@
     }
 
     function updateControls() {
-      languageSelects.forEach((select) => { select.value = activeLanguage; });
+      languageControls.forEach((control) => {
+        const selectedLanguage = languages.find((language) => language.code === activeLanguage) || languages[0];
+        control.flag.replaceChildren(createFlag(selectedLanguage.flag));
+        control.label.textContent = selectedLanguage.label;
+        control.toggle.setAttribute('aria-label', 'Choose language: ' + selectedLanguage.label);
+        control.options.forEach(({ element, language }) => {
+          element.setAttribute('aria-selected', String(language.code === activeLanguage));
+        });
+      });
+    }
+
+    function createFlag(code) {
+      const svgNamespace = 'http://www.w3.org/2000/svg';
+      const createNode = (name, attributes) => {
+        const element = document.createElementNS(svgNamespace, name);
+        Object.entries(attributes).forEach(([attribute, value]) => {
+          element.setAttribute(attribute, String(value));
+        });
+        return element;
+      };
+      const svg = createNode('svg', {
+        viewBox: '0 0 30 20',
+        class: 'site-language-flag',
+        'aria-hidden': 'true',
+        focusable: 'false'
+      });
+      const rect = (x, y, width, height, fill) => {
+        svg.appendChild(createNode('rect', { x, y, width, height, fill }));
+      };
+      const path = (d, attributes) => {
+        svg.appendChild(createNode('path', { d, ...attributes }));
+      };
+      const star = (cx, cy, outerRadius, innerRadius) => {
+        const points = Array.from({ length: 10 }, (_, index) => {
+          const angle = (Math.PI * index / 5) - (Math.PI / 2);
+          const radius = index % 2 === 0 ? outerRadius : innerRadius;
+          return (cx + Math.cos(angle) * radius).toFixed(2) + ','
+            + (cy + Math.sin(angle) * radius).toFixed(2);
+        }).join(' ');
+        svg.appendChild(createNode('polygon', { points, fill: '#ffde00' }));
+      };
+
+      if (code === 'gb') {
+        rect(0, 0, 30, 20, '#012169');
+        path('M 0 0 L 30 20 M 30 0 L 0 20', { fill: 'none', stroke: '#fff', 'stroke-width': 6 });
+        path('M 0 0 L 30 20 M 30 0 L 0 20', { fill: 'none', stroke: '#c8102e', 'stroke-width': 2.5 });
+        rect(0, 7, 30, 6, '#fff');
+        rect(12, 0, 6, 20, '#fff');
+        rect(0, 9, 30, 2, '#c8102e');
+        rect(14, 0, 2, 20, '#c8102e');
+      } else if (code === 'sa') {
+        rect(0, 0, 30, 20, '#006c35');
+        const declaration = createNode('text', {
+          x: 15, y: 7, fill: '#fff', 'font-size': 2.5, 'font-family': 'Arial, sans-serif',
+          'text-anchor': 'middle', direction: 'rtl', 'textLength': 26, 'lengthAdjust': 'spacingAndGlyphs'
+        });
+        declaration.textContent = 'لا إله إلا الله محمد رسول الله';
+        svg.appendChild(declaration);
+        path('M 6 14 L 23 13.5 L 24 14.5 L 6 15', { fill: '#fff' });
+        path('M 6 14 L 4.5 13', { fill: 'none', stroke: '#fff', 'stroke-width': 0.6 });
+      } else if (code === 'fr') {
+        ['#0055a4', '#fff', '#ef4135'].forEach((color, index) => rect(index * 10, 0, 10, 20, color));
+      } else if (code === 'ru') {
+        ['#fff', '#0039a6', '#d52b1e'].forEach((color, index) => rect(0, index * 6.67, 30, index === 1 ? 6.66 : 6.67, color));
+      } else if (code === 'es') {
+        rect(0, 0, 30, 5, '#aa151b');
+        rect(0, 5, 30, 10, '#f1bf00');
+        rect(0, 15, 30, 5, '#aa151b');
+      } else if (code === 'de') {
+        rect(0, 0, 30, 6.67, '#000');
+        rect(0, 6.67, 30, 6.66, '#dd0000');
+        rect(0, 13.33, 30, 6.67, '#ffce00');
+      } else if (code === 'cn') {
+        rect(0, 0, 30, 20, '#de2910');
+        star(7, 6, 3, 1.25);
+        star(13, 3, 1.1, 0.45);
+        star(15, 6, 1.1, 0.45);
+        star(15, 9, 1.1, 0.45);
+        star(13, 12, 1.1, 0.45);
+      } else if (code === 'pt') {
+        rect(0, 0, 12, 20, '#006600');
+        rect(12, 0, 18, 20, '#ff0000');
+        svg.appendChild(createNode('circle', { cx: 12, cy: 10, r: 3.2, fill: '#ffcc00' }));
+        svg.appendChild(createNode('circle', { cx: 12, cy: 10, r: 1.5, fill: '#fff' }));
+      } else if (code === 'in') {
+        rect(0, 0, 30, 6.67, '#ff9933');
+        rect(0, 6.67, 30, 6.66, '#fff');
+        rect(0, 13.33, 30, 6.67, '#138808');
+        svg.appendChild(createNode('circle', { cx: 15, cy: 10, r: 3.1, fill: 'none', stroke: '#000080', 'stroke-width': 0.6 }));
+        svg.appendChild(createNode('circle', { cx: 15, cy: 10, r: 0.55, fill: '#000080' }));
+        Array.from({ length: 12 }, (_, index) => {
+          const angle = (Math.PI * index) / 6;
+          path(
+            'M 15 10 L ' + (15 + Math.cos(angle) * 2.6).toFixed(2) + ' '
+              + (10 + Math.sin(angle) * 2.6).toFixed(2),
+            { fill: 'none', stroke: '#000080', 'stroke-width': 0.3 }
+          );
+        });
+      }
+
+      return svg;
+    }
+
+    function openLanguageMenu(control, focusLast) {
+      control.menu.hidden = false;
+      control.toggle.setAttribute('aria-expanded', 'true');
+      const selected = control.options.find(({ language }) => language.code === activeLanguage);
+      const target = focusLast
+        ? control.options[control.options.length - 1]
+        : selected || control.options[0];
+      if (target) target.element.focus();
+    }
+
+    function closeLanguageMenu(control, restoreFocus) {
+      control.menu.hidden = true;
+      control.toggle.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) control.toggle.focus();
     }
 
     function dispatchLanguageChange() {
@@ -354,19 +500,95 @@
       const languageItem = document.createElement('li');
       languageItem.className = 'site-language-item';
 
-      const switcher = document.createElement('select');
+      const switcher = document.createElement('div');
       switcher.className = 'site-language-switcher';
-      switcher.setAttribute('aria-label', 'Choose language');
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'site-language-toggle';
+      toggle.setAttribute('aria-haspopup', 'listbox');
+      toggle.setAttribute('aria-expanded', 'false');
+
+      const selectedFlag = document.createElement('span');
+      selectedFlag.className = 'site-language-selected-flag';
+      const selectedLabel = document.createElement('span');
+      selectedLabel.className = 'site-language-selected-label';
+      toggle.append(selectedFlag, selectedLabel);
+
+      const menu = document.createElement('ul');
+      menu.className = 'site-language-menu';
+      menu.id = 'site-language-options-' + languageControls.length;
+      menu.setAttribute('role', 'listbox');
+      menu.setAttribute('aria-label', 'Choose language');
+      menu.hidden = true;
+      toggle.setAttribute('aria-controls', menu.id);
+
+      const control = {
+        toggle,
+        menu,
+        flag: selectedFlag,
+        label: selectedLabel,
+        options: []
+      };
 
       languages.forEach((language) => {
-        const option = document.createElement('option');
-        option.value = language.code;
-        option.textContent = language.label;
-        switcher.appendChild(option);
+        const option = document.createElement('li');
+        option.className = 'site-language-option';
+        option.setAttribute('role', 'option');
+        option.setAttribute('tabindex', '-1');
+        option.append(createFlag(language.flag));
+
+        const optionLabel = document.createElement('span');
+        optionLabel.textContent = language.label;
+        option.appendChild(optionLabel);
+        option.addEventListener('click', () => {
+          closeLanguageMenu(control, true);
+          selectLanguage(language.code);
+        });
+        option.addEventListener('keydown', (event) => {
+          const currentIndex = control.options.findIndex((item) => item.element === option);
+          let nextIndex = currentIndex;
+          if (event.key === 'ArrowDown') nextIndex = (currentIndex + 1) % control.options.length;
+          else if (event.key === 'ArrowUp') nextIndex = (currentIndex - 1 + control.options.length) % control.options.length;
+          else if (event.key === 'Home') nextIndex = 0;
+          else if (event.key === 'End') nextIndex = control.options.length - 1;
+          else if (event.key === 'Escape') {
+            event.preventDefault();
+            closeLanguageMenu(control, true);
+            return;
+          } else if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            closeLanguageMenu(control, true);
+            selectLanguage(language.code);
+            return;
+          } else if (event.key === 'Tab') {
+            closeLanguageMenu(control, false);
+            return;
+          } else {
+            return;
+          }
+
+          event.preventDefault();
+          control.options[nextIndex].element.focus();
+        });
+        control.options.push({ element: option, language });
+        menu.appendChild(option);
       });
-      switcher.addEventListener('change', () => selectLanguage(switcher.value));
-      languageSelects.push(switcher);
+      toggle.addEventListener('click', () => {
+        if (menu.hidden) openLanguageMenu(control, false);
+        else closeLanguageMenu(control, false);
+      });
+      toggle.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+        event.preventDefault();
+        openLanguageMenu(control, event.key === 'ArrowUp');
+      });
+      document.addEventListener('click', (event) => {
+        if (!languageItem.contains(event.target)) closeLanguageMenu(control, false);
+      });
+
+      switcher.append(toggle, menu);
       languageItem.appendChild(switcher);
+      languageControls.push(control);
 
       const status = document.createElement('span');
       status.className = 'site-language-status';
@@ -399,7 +621,7 @@
 
         new window.google.translate.TranslateElement({
           pageLanguage: 'en',
-          includedLanguages: 'ar,fr',
+          includedLanguages: 'ar,fr,es,de,zh-CN,ru,pt,hi',
           autoDisplay: false,
           layout: window.google.translate.TranslateElement.InlineLayout.HORIZONTAL
         }, 'google_translate_element');
