@@ -187,9 +187,9 @@
 
   function initializeLanguageSwitcher() {
     const languages = [
-      { code: 'en', googleCode: '', flag: '/images/flag-gb.svg', label: 'English' },
-      { code: 'ar', googleCode: 'ar', flag: '/images/flag-sa.svg', label: 'العربية' },
-      { code: 'fr-FR', googleCode: 'fr', flag: '/images/flag-fr.svg', label: 'Français (France)' }
+      { code: 'en', googleCode: '', label: 'English' },
+      { code: 'ar', googleCode: 'ar', label: 'العربية' },
+      { code: 'fr-FR', googleCode: 'fr', label: 'Français (France)' }
     ];
     const storageKey = 'isecureone-language';
     const languageCodes = languages.map((language) => language.code);
@@ -208,7 +208,7 @@
       }
     };
     let activeLanguage = readSavedLanguage();
-    const buttons = [];
+    const languageSelects = [];
     const statusElements = [];
 
     function isSupportedLanguage(language) {
@@ -275,10 +275,7 @@
     }
 
     function updateControls() {
-      buttons.forEach((button) => {
-        const selected = button.dataset.language === activeLanguage;
-        button.setAttribute('aria-pressed', String(selected));
-      });
+      languageSelects.forEach((select) => { select.value = activeLanguage; });
     }
 
     function dispatchLanguageChange() {
@@ -309,46 +306,35 @@
 
     document.querySelectorAll('nav').forEach((nav) => {
       if (nav.querySelector('.site-language-switcher')) return;
-      const switcher = document.createElement('div');
+      const navList = nav.querySelector(':scope > ul');
+      if (!navList) return;
+
+      const languageItem = document.createElement('li');
+      languageItem.className = 'site-language-item';
+
+      const switcher = document.createElement('select');
       switcher.className = 'site-language-switcher';
-      switcher.setAttribute('role', 'group');
       switcher.setAttribute('aria-label', 'Choose language');
 
       languages.forEach((language) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'site-language-button';
-        button.dataset.language = language.code;
-        button.setAttribute('aria-label', language.label);
-        button.setAttribute('aria-pressed', 'false');
-        const flag = document.createElement('img');
-        flag.className = 'site-language-flag';
-        flag.src = language.flag;
-        flag.alt = '';
-        flag.setAttribute('aria-hidden', 'true');
-        button.appendChild(flag);
-        button.addEventListener('click', () => selectLanguage(language.code));
-        buttons.push(button);
-        switcher.appendChild(button);
+        const option = document.createElement('option');
+        option.value = language.code;
+        option.textContent = language.label;
+        switcher.appendChild(option);
       });
-
-      const credit = document.createElement('span');
-      credit.className = 'site-language-credit';
-      const creditLink = document.createElement('a');
-      creditLink.href = 'https://translate.google.com/';
-      creditLink.target = '_blank';
-      creditLink.rel = 'noopener noreferrer';
-      creditLink.textContent = 'Google Translate';
-      credit.appendChild(creditLink);
-      switcher.appendChild(credit);
+      switcher.addEventListener('change', () => selectLanguage(switcher.value));
+      languageSelects.push(switcher);
+      languageItem.appendChild(switcher);
 
       const status = document.createElement('span');
       status.className = 'site-language-status';
       status.setAttribute('role', 'status');
       status.setAttribute('aria-live', 'polite');
-      switcher.appendChild(status);
+      languageItem.appendChild(status);
       statusElements.push(status);
-      nav.appendChild(switcher);
+
+      const contactLink = navList.querySelector(':scope > li > a[href="/contact/"]');
+      navList.insertBefore(languageItem, contactLink ? contactLink.parentElement.nextSibling : null);
     });
 
     const translateElement = document.createElement('div');
