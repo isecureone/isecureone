@@ -379,7 +379,7 @@ permalink: /
       <input id="chatbotEmail" name="email" type="email" maxlength="254" autocomplete="email" required />
     </label>
     <label for="chatbotPhone">Phone number
-      <input id="chatbotPhone" name="phone" type="tel" maxlength="30" autocomplete="tel" pattern="[0-9+(). -]{7,30}" title="Enter a phone number using digits, spaces, or + ( ) . -" required />
+      <input id="chatbotPhone" name="phone" type="tel" maxlength="30" autocomplete="tel" pattern="[0-9+ .\-]{7,30}" title="Enter 7 to 30 digits, spaces, + signs, hyphens, or periods." required />
     </label>
     <label class="chatbot-consent">
       <input name="consent" type="checkbox" value="yes" required />
@@ -394,12 +394,7 @@ permalink: /
     <div class="chatbot-messages" id="chatbotMessages" aria-live="polite" aria-relevant="additions">
       <div class="chatbot-message">Hi! I can help with our services, expertise, regions, and contact details. Choose a question or type your own.</div>
     </div>
-    <div class="chatbot-suggestions" aria-label="Suggested questions">
-      <button type="button">What services do you offer?</button>
-      <button type="button">What IAM expertise do you have?</button>
-      <button type="button">Which regions do you serve?</button>
-      <button type="button">How can I contact you?</button>
-    </div>
+    <div class="chatbot-suggestions" id="chatbotSuggestions" aria-label="Suggested questions"></div>
     <form class="chatbot-form" id="chatbotForm">
       <label for="chatbotInput" class="visually-hidden">Type your question</label>
       <input id="chatbotInput" name="question" type="text" placeholder="Type your question..." autocomplete="off" required />
@@ -660,16 +655,49 @@ permalink: /
       const form = document.getElementById('chatbotForm');
       const input = document.getElementById('chatbotInput');
       const messages = document.getElementById('chatbotMessages');
-      const suggestions = Array.from(document.querySelectorAll('.chatbot-suggestions button'));
+      const suggestions = document.getElementById('chatbotSuggestions');
       let detailsSubmitted = false;
+      let suggestionSetIndex = 0;
+      const suggestionSets = [
+        [
+          'What services do you offer?',
+          'What IAM expertise do you have?',
+          'Which regions do you serve?',
+          'How can I contact you?'
+        ],
+        [
+          'Can you help plan our IAM strategy?',
+          'Do you provide IAM implementation?',
+          'Can you integrate with our existing systems?',
+          'Can you migrate a legacy identity platform?'
+        ],
+        [
+          'Do you support SailPoint?',
+          'Can you help with CyberArk or PAM?',
+          'Do you advise on Zero Trust access?',
+          'Can you help with access reviews?'
+        ],
+        [
+          'Which compliance standards do you support?',
+          'Do you provide managed IAM support?',
+          'Can you help automate joiner-mover-leaver processes?',
+          'What regions do you serve?'
+        ],
+        [
+          'How can I speak with an IAM expert?',
+          'Where can I find career openings?',
+          'How do I start a project conversation?',
+          'What should I do if I need more information?'
+        ]
+      ];
       const answers = [
         {
-          keywords: ['service', 'services', 'offer', 'offering', 'help', 'consulting', 'migration', 'managed'],
-          text: 'We provide IAM planning and design, build and deployment, system integration, migrations and modernization, managed services, and customization.',
+          keywords: ['service', 'services', 'offer', 'offering', 'help', 'consulting', 'migration', 'managed', 'strategy', 'plan', 'design', 'implementation', 'implement', 'integration', 'integrate', 'modernization', 'modernize', 'onboarding', 'offboarding', 'joiner', 'mover', 'leaver'],
+          text: 'We provide IAM planning and design, build and deployment, system integration, migrations and modernization, managed services, and customization, including joiner-mover-leaver automation.',
           link: '/services/'
         },
         {
-          keywords: ['expertise', 'identity governance', 'governance', 'access control', 'privileged', 'pam', 'consumer iam', 'zero trust', 'role based', 'sailpoint', 'cyberark'],
+          keywords: ['expertise', 'identity governance', 'governance', 'access control', 'privileged', 'pam', 'consumer iam', 'zero trust', 'role based', 'sailpoint', 'cyberark', 'access review', 'reviews', 'review'],
           text: 'Our expertise includes identity governance, access controls, privileged access management, consumer IAM, Zero Trust, and role-based access. Our specialists also work with SailPoint and CyberArk.',
           link: '/expertise/'
         },
@@ -678,17 +706,17 @@ permalink: /
           text: 'We serve North America, Asia-Pacific (APAC), and Europe, the Middle East, and Africa (EMEA).'
         },
         {
-          keywords: ['contact', 'phone', 'email', 'call', 'talk', 'reach', 'number'],
+          keywords: ['contact', 'phone', 'email', 'call', 'talk', 'reach', 'number', 'speak', 'expert', 'conversation', 'project', 'information'],
           text: 'You can reach us at +91 81057 77500 (India) or +1 945-267-7042 (US), or use our contact page.',
           link: '/contact/'
         },
         {
-          keywords: ['compliance', 'audit', 'nist', 'iso', 'pci', 'soc'],
+          keywords: ['compliance', 'audit', 'nist', 'iso', 'pci', 'soc', 'standard', 'standards'],
           text: 'We support governance and compliance programs aligned with NIST, ISO 27001, PCI DSS, and SOC 2.',
           link: '/services/'
         },
         {
-          keywords: ['career', 'careers', 'job', 'jobs', 'position', 'positions'],
+          keywords: ['career', 'careers', 'job', 'jobs', 'position', 'positions', 'opening', 'openings'],
           text: 'See current opportunities on our Careers page.',
           link: '/positions/'
         }
@@ -724,7 +752,7 @@ permalink: /
           conversation.hidden = false;
           subtitle.textContent = 'Ask about our IAM services';
           detailsForm.reset();
-          input.focus();
+          if (!panel.hidden) input.focus();
         } catch {
           detailsStatus.textContent = 'We could not reach the contact service. Check your connection and try again.';
         } finally {
@@ -775,6 +803,22 @@ permalink: /
         if (!trimmed) return;
         addMessage(trimmed, true);
         answerQuestion(trimmed);
+        suggestionSetIndex = (suggestionSetIndex + 1) % suggestionSets.length;
+        renderSuggestions();
+      }
+
+      function renderSuggestions() {
+        suggestions.replaceChildren();
+        suggestionSets[suggestionSetIndex].forEach((question) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = question;
+          button.addEventListener('click', () => {
+            submitQuestion(question);
+            input.focus();
+          });
+          suggestions.appendChild(button);
+        });
       }
 
       toggle.addEventListener('click', () => setOpen(panel.hidden));
@@ -785,13 +829,10 @@ permalink: /
         form.reset();
         input.focus();
       });
-      suggestions.forEach((button) => button.addEventListener('click', () => {
-        submitQuestion(button.textContent);
-        input.focus();
-      }));
       panel.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') setOpen(false);
       });
+      renderSuggestions();
     })();
 
   // Simple form handling (no backend; message is shown only on this page)
