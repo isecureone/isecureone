@@ -208,7 +208,7 @@
       }
     };
     let activeLanguage = readSavedLanguage();
-    const languageButtons = [];
+    const buttons = [];
     const statusElements = [];
 
     function isSupportedLanguage(language) {
@@ -275,8 +275,9 @@
     }
 
     function updateControls() {
-      languageButtons.forEach((button) => {
-        button.setAttribute('aria-pressed', String(button.dataset.language === activeLanguage));
+      buttons.forEach((button) => {
+        const selected = button.dataset.language === activeLanguage;
+        button.setAttribute('aria-pressed', String(selected));
       });
     }
 
@@ -306,45 +307,49 @@
       if (previousLanguage !== language) window.location.reload();
     }
 
-    const languageItem = document.createElement('li');
-    languageItem.className = 'site-language-item';
+    document.querySelectorAll('nav').forEach((nav) => {
+      if (nav.querySelector('.site-language-switcher')) return;
+      const switcher = document.createElement('div');
+      switcher.className = 'site-language-switcher';
+      switcher.setAttribute('role', 'group');
+      switcher.setAttribute('aria-label', 'Choose language');
 
-    const switcher = document.createElement('div');
-    switcher.className = 'site-language-switcher';
-    switcher.setAttribute('role', 'group');
-    switcher.setAttribute('aria-label', 'Choose language');
-    switcher.setAttribute('translate', 'no');
+      languages.forEach((language) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'site-language-button';
+        button.dataset.language = language.code;
+        button.setAttribute('aria-label', language.label);
+        button.setAttribute('aria-pressed', 'false');
+        const flag = document.createElement('img');
+        flag.className = 'site-language-flag';
+        flag.src = language.flag;
+        flag.alt = '';
+        flag.setAttribute('aria-hidden', 'true');
+        button.appendChild(flag);
+        button.addEventListener('click', () => selectLanguage(language.code));
+        buttons.push(button);
+        switcher.appendChild(button);
+      });
 
-    languages.forEach((language) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'site-language-button';
-      button.dataset.language = language.code;
-      button.setAttribute('aria-label', language.label);
-      button.setAttribute('aria-pressed', 'false');
+      const credit = document.createElement('span');
+      credit.className = 'site-language-credit';
+      const creditLink = document.createElement('a');
+      creditLink.href = 'https://translate.google.com/';
+      creditLink.target = '_blank';
+      creditLink.rel = 'noopener noreferrer';
+      creditLink.textContent = 'Google Translate';
+      credit.appendChild(creditLink);
+      switcher.appendChild(credit);
 
-      const flag = document.createElement('img');
-      flag.className = 'site-language-flag';
-      flag.src = language.flag;
-      flag.alt = '';
-      flag.setAttribute('aria-hidden', 'true');
-      button.appendChild(flag);
-      button.addEventListener('click', () => selectLanguage(language.code));
-      languageButtons.push(button);
-      switcher.appendChild(button);
+      const status = document.createElement('span');
+      status.className = 'site-language-status';
+      status.setAttribute('role', 'status');
+      status.setAttribute('aria-live', 'polite');
+      switcher.appendChild(status);
+      statusElements.push(status);
+      nav.appendChild(switcher);
     });
-
-    const status = document.createElement('span');
-    status.className = 'site-language-status';
-    status.setAttribute('role', 'status');
-    status.setAttribute('aria-live', 'polite');
-    languageItem.append(switcher, status);
-    statusElements.push(status);
-    const navList = document.querySelector('nav > ul');
-    if (navList) {
-      const contactLink = navList.querySelector(':scope > li > a[href="/contact/"]');
-      navList.insertBefore(languageItem, contactLink ? contactLink.parentElement.nextSibling : null);
-    }
 
     const translateElement = document.createElement('div');
     translateElement.id = 'google_translate_element';
