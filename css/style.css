@@ -12,6 +12,10 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
+  .skiptranslate {
+    display: none;
+  }
+
   html { scroll-behavior: smooth; }
 
   body {
