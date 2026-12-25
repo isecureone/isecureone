@@ -248,3 +248,7 @@ body { top: 0 !important; }
   nav ul { gap: 14px; }
   .nav-phones { gap: 10px; font-size: .72rem; }
 }
+.skiptranslate {
+  visibility: hidden!important;
+}
+
