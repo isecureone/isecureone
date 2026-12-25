@@ -195,21 +195,24 @@
     const languageCodes = languages.map((language) => language.code);
     const statusMessages = {
       en: {
-        unavailable: 'Translation could not be applied. Check your connection and browser cookie settings.',
+        unavailable: 'Translation could not be applied. Check your connection and try again.',
         preference: 'Your browser could not save this language choice for other pages.'
       },
       ar: {
-        unavailable: 'تعذر تطبيق الترجمة. تحقق من اتصالك وإعدادات ملفات تعريف الارتباط في المتصفح.',
+        unavailable: 'تعذر تطبيق الترجمة. تحقق من اتصالك وحاول مرة أخرى.',
         preference: 'تعذر على المتصفح حفظ اختيار اللغة للصفحات الأخرى.'
       },
       'fr-FR': {
-        unavailable: 'La traduction n’a pas pu être appliquée. Vérifiez votre connexion et les cookies du navigateur.',
+        unavailable: 'La traduction n’a pas pu être appliquée. Vérifiez votre connexion et réessayez.',
         preference: 'Votre navigateur n’a pas pu enregistrer cette langue pour les autres pages.'
       }
     };
     let activeLanguage = readSavedLanguage();
     const languageSelects = [];
     const statusElements = [];
+    let googleTranslateReady = false;
+    let googleTranslateObserver = null;
+    let googleTranslateReadyTimer = null;
 
     function isSupportedLanguage(language) {
       return languageCodes.includes(language);
@@ -233,12 +236,6 @@
       return 'en';
     }
 
-    function readCookie(name) {
-      const cookie = document.cookie.split(';').map((value) => value.trim())
-        .find((value) => value.startsWith(name + '='));
-      return cookie ? decodeURIComponent(cookie.slice(name.length + 1)) : '';
-    }
-
     function saveLanguage(language) {
       let saved = false;
       try {
@@ -257,16 +254,46 @@
       return saved;
     }
 
-    function saveGoogleLanguage(language) {
-      const googleCode = languages.find((item) => item.code === language).googleCode;
-      if (googleCode) {
-        document.cookie = 'googtrans=' + encodeURIComponent('/en/' + googleCode)
-          + '; Max-Age=31536000; Path=/; SameSite=Lax';
-        return readCookie('googtrans') === '/en/' + googleCode;
-      }
+    function readCookie(name) {
+      const cookie = document.cookie.split(';').map((value) => value.trim())
+        .find((value) => value.startsWith(name + '='));
+      return cookie ? decodeURIComponent(cookie.slice(name.length + 1)) : '';
+    }
 
-      document.cookie = 'googtrans=; Max-Age=0; Path=/; SameSite=Lax';
-      return !readCookie('googtrans');
+    function saveGoogleLanguage(language) {
+      try {
+        const googleCode = languages.find((item) => item.code === language).googleCode;
+        if (googleCode) {
+          document.cookie = 'googtrans=/en/' + googleCode
+            + '; Max-Age=31536000; Path=/; SameSite=Lax';
+          return readCookie('googtrans') === '/en/' + googleCode;
+        }
+
+        document.cookie = 'googtrans=; Max-Age=0; Path=/; SameSite=Lax';
+        return !readCookie('googtrans');
+      } catch (error) {
+        console.warn('Google Translate could not save its language cookie; using in-page translation.', error);
+        return false;
+      }
+    }
+
+    function applyGoogleLanguage(language) {
+      const googleSelect = document.querySelector('#google_translate_element .goog-te-combo');
+      if (!googleSelect) return false;
+
+      const googleCode = languages.find((item) => item.code === language).googleCode;
+      googleSelect.value = googleCode;
+      googleSelect.dispatchEvent(new Event('change', { bubbles: true }));
+      return true;
+    }
+
+    function enableGoogleTranslation() {
+      if (googleTranslateReady || !applyGoogleLanguage(activeLanguage)) return;
+
+      googleTranslateReady = true;
+      updateControls();
+      if (googleTranslateObserver) googleTranslateObserver.disconnect();
+      window.clearTimeout(googleTranslateReadyTimer);
     }
 
     function showStatus(key) {
@@ -291,17 +318,18 @@
 
     function selectLanguage(language) {
       if (!isSupportedLanguage(language)) return;
-      const previousLanguage = activeLanguage;
       activeLanguage = language;
       updateControls();
       applyDocumentLanguage();
       dispatchLanguageChange();
       if (!saveLanguage(language)) showStatus('preference');
-      if (!saveGoogleLanguage(language)) {
-        showStatus('unavailable');
+      if (saveGoogleLanguage(language)) {
+        window.location.reload();
         return;
       }
-      if (previousLanguage !== language) window.location.reload();
+      if (googleTranslateReady && !applyGoogleLanguage(language)) {
+        showStatus('unavailable');
+      }
     }
 
     document.querySelectorAll('nav').forEach((nav) => {
@@ -342,17 +370,31 @@
     translateElement.setAttribute('translate', 'no');
     document.body.appendChild(translateElement);
 
-    if (!saveGoogleLanguage(activeLanguage)) showStatus('unavailable');
+    saveGoogleLanguage(activeLanguage);
 
     window.googleTranslateElementInit = function () {
       try {
+        googleTranslateObserver = new MutationObserver(enableGoogleTranslation);
+        googleTranslateObserver.observe(translateElement, { childList: true, subtree: true });
+        googleTranslateReadyTimer = window.setTimeout(() => {
+          if (googleTranslateReady) return;
+          googleTranslateObserver.disconnect();
+          updateControls();
+          showStatus('unavailable');
+        }, 10000);
+
         new window.google.translate.TranslateElement({
           pageLanguage: 'en',
           includedLanguages: 'ar,fr',
           autoDisplay: false,
           layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE
         }, 'google_translate_element');
+        enableGoogleTranslation();
       } catch (error) {
+        googleTranslateReady = false;
+        if (googleTranslateObserver) googleTranslateObserver.disconnect();
+        window.clearTimeout(googleTranslateReadyTimer);
+        updateControls();
         console.error('Google Translate could not be initialized.', error);
         showStatus('unavailable');
       }
@@ -361,7 +403,13 @@
     const googleScript = document.createElement('script');
     googleScript.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
     googleScript.async = true;
-    googleScript.onerror = () => showStatus('unavailable');
+    googleScript.onerror = () => {
+      googleTranslateReady = false;
+      if (googleTranslateObserver) googleTranslateObserver.disconnect();
+      window.clearTimeout(googleTranslateReadyTimer);
+      updateControls();
+      showStatus('unavailable');
+    };
     document.head.appendChild(googleScript);
 
     updateControls();
