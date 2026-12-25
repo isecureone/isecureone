@@ -1,10 +1,14 @@
+---
+permalink: /
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>isecureone | IAM &amp; Security Architecture</title>
-<link href="css/style.css" type="text/css" rel="stylesheet"/>
+<title>iSecureOne Techonologies</title>
+<link href="/css/style.css" type="text/css" rel="stylesheet"/>
+<link href="/css/mega-menu.css" type="text/css" rel="stylesheet"/>
 <style>
   /* ===== About iSecureOne (self-contained) ===== */
   .about { --about-ink:#1e2a4a; --about-muted:#4b5563; --about-brand:#0b6e99; --about-accent:#7fdcf2; --about-alert:#f87171;
@@ -14,11 +18,12 @@
   .about-eyebrow { display:inline-block; font-size:.8rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--about-brand); margin-bottom:.6rem; }
   .about h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height:1.2; margin:0 0 1rem; color:var(--about-ink); }
   .about h3 { font-size:1.08rem; margin:0 0 .4rem; color:var(--about-ink); }
+  .about h4 { font-size:1rem; line-height:1.35; margin:0 0 .45rem; color:var(--about-ink); }
   .about p { margin:0 0 1rem; color:var(--about-muted); }
   .about-intro { display:grid; grid-template-columns: 1.1fr 1fr; gap:3rem; align-items:start; padding-bottom:3rem; border-bottom:1px solid #d7e3ea; margin-bottom:3rem; }
   .about-lead { font-size:1.15rem; color:var(--about-ink); }
-  .about-sub { font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; font-size:clamp(1.5rem, 2.6vw, 2rem); font-weight:600; line-height:1.2; letter-spacing:0; text-transform:none; color:#2b2b2b; margin:0 0 1.25rem; padding-bottom:.8rem; position:relative; }
-  .about-sub::after { content:''; position:absolute; left:0; bottom:0; width:100px; height:4px; border-radius:2px; background:#2b2b2b; }
+  .about-block { margin-bottom:2.5rem; }
+  .about .about-sub { font-size:clamp(1.35rem, 2.2vw, 1.75rem); font-weight:700; line-height:1.25; letter-spacing:-.02em; color:var(--about-ink); margin:0 0 .75rem; }
   .about-steps { display:grid; grid-template-columns: repeat(3, 1fr); gap:1.25rem; list-style:none; padding:0; margin:0 0 3.5rem; }
   .about-steps li { background:#fff; border:1px solid #d7e3ea; border-top:4px solid var(--about-brand); border-radius:12px; padding:1.6rem 1.4rem; box-shadow:0 6px 18px rgba(11,110,153,.07); }
   .about-steps p { font-size:.95rem; margin:0; }
@@ -33,23 +38,122 @@
   @media (max-width: 860px) { .about-intro { grid-template-columns:1fr; gap:1.5rem; } .about { padding:64px 5vw; } .about-why { padding:2rem 1.5rem; } .about-steps { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 860px) { .about-exp { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 560px) { .about-steps, .about-exp { grid-template-columns: 1fr; } }
+
+  /* Homepage FAQ chatbot */
+  .chatbot-toggle {
+    position: fixed; right: 24px; bottom: 24px; z-index: 1000;
+    display: grid; place-items: center; width: 60px; height: 60px;
+    border: 0; border-radius: 50%; color: #fff; background: #0b6e99;
+    box-shadow: 0 8px 24px rgba(27, 45, 82, .28); cursor: pointer;
+  }
+  .chatbot-toggle:hover { background: #085879; }
+  .chatbot-toggle svg { width: 27px; height: 27px; }
+  .chatbot-panel {
+    position: fixed; right: 24px; bottom: 96px; z-index: 1000; margin: 0; padding: 0;
+    display: flex; flex-direction: column; width: min(380px, calc(100vw - 32px));
+    height: min(540px, calc(100vh - 124px)); min-height: 360px;
+    overflow: hidden; border: 1px solid #d7e3ea; border-radius: 16px;
+    background: #fff; box-shadow: 0 16px 48px rgba(27, 45, 82, .22);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  .chatbot-panel[hidden], .chatbot-panel [hidden] { display: none !important; }
+  .chatbot-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 16px 10px; color: #fff; background: #1b2d52;
+  }
+  .chatbot-header h2 { margin: 0; font-size: 1rem; }
+  .chatbot-header p { margin: 2px 0 0; color: #dcecf3; font-size: .8rem; }
+  .chatbot-close {
+    display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto;
+    border: 0; border-radius: 50%; color: #fff; background: transparent;
+    font-size: 1.5rem; cursor: pointer;
+  }
+  .chatbot-close:hover { background: rgba(255, 255, 255, .14); }
+  .chatbot-messages {
+    display: flex; flex: 1; flex-direction: column; gap: 12px;
+    overflow-y: auto; padding: 16px 10px; background: #f6fafc;
+  }
+  .chatbot-message {
+    max-width: 88%; padding: 10px 12px; border-radius: 14px;
+    color: #1b2d52; background: #fff; box-shadow: 0 1px 3px rgba(27, 45, 82, .1);
+    font-size: .9rem; line-height: 1.5; overflow-wrap: anywhere;
+  }
+  .chatbot-message.user {
+    align-self: flex-end; color: #fff; background: #0b6e99;
+  }
+  .chatbot-message a { color: #0b6e99; font-weight: 700; text-decoration: underline; }
+  .chatbot-message.user a { color: #fff; }
+  .chatbot-suggestions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 10px 14px; background: #f6fafc; }
+  .chatbot-suggestions button {
+    padding: 7px 10px; border: 1px solid #bfe2ee; border-radius: 999px;
+    color: #0b6e99; background: #fff; font: inherit; font-size: .78rem; cursor: pointer;
+  }
+  .chatbot-suggestions button:hover { background: #eef9fc; }
+  .chatbot-form {
+    display: flex; gap: 8px; padding: 10px; border-top: 1px solid #e5e7eb; background: #fff;
+  }
+  .chatbot-form input {
+    min-width: 0; flex: 1; padding: 10px 12px; border: 1px solid #cbd5e1;
+    border-radius: 9px; color: #1b2d52; font: inherit; font-size: .9rem;
+  }
+  .chatbot-form input:focus { outline: 2px solid #0b6e99; outline-offset: 1px; }
+  .chatbot-form button {
+    padding: 0 14px; border: 0; border-radius: 9px; color: #fff;
+    background: #0b6e99; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .chatbot-form button:hover { background: #085879; }
+  .chatbot-details {
+    display: grid; gap: 12px; overflow-y: auto; padding: 16px 10px;
+  }
+  .chatbot-details > p { color: #4b5563; font-size: .85rem; line-height: 1.5; }
+  .chatbot-details label { display: block; color: #1b2d52; font-size: .85rem; font-weight: 600; }
+  .chatbot-details input:not([type="checkbox"]) {
+    width: 100%; margin-top: 4px; padding: 10px 12px; border: 1px solid #cbd5e1;
+    border-radius: 9px; color: #1b2d52; font: inherit; font-size: .9rem;
+  }
+  .chatbot-details input:focus { outline: 2px solid #0b6e99; outline-offset: 1px; }
+  .chatbot-consent { display: flex !important; align-items: flex-start; gap: 8px; }
+  .chatbot-consent input { margin-top: 4px; flex: 0 0 auto; }
+  .chatbot-details button {
+    min-height: 42px; padding: 9px 14px; border: 0; border-radius: 9px;
+    color: #fff; background: #0b6e99; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .chatbot-details button:hover { background: #085879; }
+  .chatbot-details button:disabled { cursor: wait; opacity: .7; }
+  .chatbot-details-status { min-height: 1.25em; color: #9b1c1c !important; }
+  .chatbot-conversation { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .chatbot-toggle:focus-visible, .chatbot-close:focus-visible,
+  .chatbot-suggestions button:focus-visible, .chatbot-form button:focus-visible,
+  .chatbot-details button:focus-visible {
+    outline: 3px solid #7fdcf2; outline-offset: 2px;
+  }
+  @media (max-width: 600px) {
+    .chatbot-toggle { right: 16px; bottom: 16px; }
+    .chatbot-panel { left: 10px; right: 10px; bottom: 88px; width: auto; height: min(540px, calc(100vh - 104px)); }
+  }
+
 </style>
+<script src="/js/mega-menu.js" defer></script>
 </head>
 <body>
-<nav>
+<nav id="siteHeader" lang="en" dir="ltr" translate="no">
   <div class="nav-brand">
-    <a href="index.html" class="logo" aria-label="isecureone home"><img src="images/isecureone-logo.svg" alt="isecureone - Identity &amp; Access Management" /></a>
+    <a href="/" class="logo" aria-label="isecureone home"><img src="/images/isecureone-logo.svg" alt="isecureone - Identity &amp; Access Management" /></a>
     <div class="nav-phones">
       <a href="tel:+918105777500"><strong>IN</strong> +91 81057 77500</a>
       <a href="tel:+19452677042"><strong>US</strong> +1 945-267-7042</a>
     </div>
   </div>
   <ul>
-    <li><a href="index.html" aria-current="page">Home</a></li>
-    <li><a href="services.html">Services</a></li>
-    <li><a href="expertise.html">Expertise</a></li>
-    <li><a href="positions.html">Positions</a></li>
-    <li><a href="contact.html">Contact</a></li>
+    <li><a href="/" aria-current="page" data-nav-i18n="home">Home</a></li>
+    <li><a href="/services/" data-nav-i18n="services">Services</a></li>
+    <li><a href="/expertise/" data-nav-i18n="expertise">Expertise</a></li>
+    <li><a href="/positions/" data-nav-i18n="careers">Careers</a></li>
+    <li><a href="/contact/" data-nav-i18n="contact">Contact</a></li>
   </ul>
 </nav>
 
@@ -59,8 +163,8 @@
     <h1>Securing Identity.<br /><span>Protecting Access.</span></h1>
     <p>Enterprise identity, access and security architecture built for scale, compliance and Zero Trust.</p>
     <div class="hero-buttons">
-      <a href="services.html" class="btn btn-primary">Explore Services</a>
-      <a href="contact.html" class="btn btn-outline">Contact Us</a>
+      <a href="/services/" class="btn btn-primary">Explore Services</a>
+      <a href="/contact/" class="btn btn-outline">Contact Us</a>
     </div>
   </div>
   <div class="hero-visual" aria-hidden="true">
@@ -89,7 +193,7 @@
       <span class="banner-kicker">Identity &amp; Access Leadership</span>
       <h2>Trusted Partners for<br />Enterprise Identity</h2>
       <p>Certified SailPoint and CyberArk specialists helping HR and IT leaders secure every user, every role and every access request.</p>
-      <a href="contact.html" class="btn btn-primary">Talk to Our Experts</a>
+      <a href="/contact/" class="btn btn-primary">Talk to Our Experts</a>
     </div>
       <div class="banner-visual" aria-hidden="true">
         <svg viewBox="0 0 400 360">
@@ -149,7 +253,7 @@
       <span class="banner-kicker">Partnering With HR &amp; IT</span>
       <h2>Secure Onboarding.<br />Seamless Experience.</h2>
       <p>We help HR and IT teams deliver fast, secure joiners and leavers with least-privilege access from day one.</p>
-      <a href="contact.html" class="btn btn-primary">Start a Conversation</a>
+      <a href="/contact/" class="btn btn-primary">Start a Conversation</a>
     </div>
       <div class="banner-visual" aria-hidden="true">
         <svg viewBox="0 0 400 360">
@@ -213,12 +317,12 @@
       <h3 class="about-sub">How we help</h3>
       <p>We support you at every stage of your identity journey:</p>
       <ol class="about-steps">
-        <li><h3>IAM Plan and Design</h3><p>We help you map out a clear, practical identity strategy.</p></li>
-        <li><h3>IAM Build and Deploy</h3><p>We build and launch your identity solutions.</p></li>
-        <li><h3>Rapid IAM System Integration</h3><p>We connect identity tools with your existing systems quickly.</p></li>
-        <li><h3>IAM Migrations and Modernization</h3><p>We move you from legacy systems to modern, secure platforms.</p></li>
-        <li><h3>IAM Managed Services</h3><p>We run and maintain your identity environment, so your team can focus on what matters most.</p></li>
-        <li><h3>IAM Customization</h3><p>We tailor identity solutions to fit your unique workflows, policies, and business needs.</p></li>
+        <li><h4>IAM Plan and Design</h4><p>We help you map out a clear, practical identity strategy.</p></li>
+        <li><h4>IAM Build and Deploy</h4><p>We build and launch your identity solutions.</p></li>
+        <li><h4>Rapid IAM System Integration</h4><p>We connect identity tools with your existing systems quickly.</p></li>
+        <li><h4>IAM Migrations and Modernization</h4><p>We move you from legacy systems to modern, secure platforms.</p></li>
+        <li><h4>IAM Managed Services</h4><p>We run and maintain your identity environment, so your team can focus on what matters most.</p></li>
+        <li><h4>IAM Customization</h4><p>We tailor identity solutions to fit your unique workflows, policies, and business needs.</p></li>
       </ol>
     </div>
 
@@ -236,12 +340,12 @@
       <h3 class="about-sub">Our experience</h3>
       <p>We have helped launch and strengthen hundreds of identity-first security programs, including:</p>
       <ul class="about-exp">
-        <li><h3>Identity Governance</h3><p>Making sure access is granted, reviewed, and removed appropriately.</p></li>
-        <li><h3>Access Controls</h3><p>Protecting resources by verifying who is allowed in.</p></li>
-        <li><h3>Privileged Access Management</h3><p>Guarding the most sensitive accounts and systems.</p></li>
-        <li><h3>Consumer IAM</h3><p>Giving your customers secure, smooth sign-in experiences.</p></li>
-        <li><h3>Zero Trust Access</h3><p>Verifying every user and device, every time.</p></li>
-        <li><h3>Role-Based Access</h3><p>Granting access by job role, so people get what they need and nothing more.</p></li>
+        <li><h4>Identity Governance</h4><p>Making sure access is granted, reviewed, and removed appropriately.</p></li>
+        <li><h4>Access Controls</h4><p>Protecting resources by verifying who is allowed in.</p></li>
+        <li><h4>Privileged Access Management</h4><p>Guarding the most sensitive accounts and systems.</p></li>
+        <li><h4>Consumer IAM</h4><p>Giving your customers secure, smooth sign-in experiences.</p></li>
+        <li><h4>Zero Trust Access</h4><p>Verifying every user and device, every time.</p></li>
+        <li><h4>Role-Based Access</h4><p>Granting access by job role, so people get what they need and nothing more.</p></li>
       </ul>
     </div>
 
@@ -253,10 +357,56 @@
   </div>
 </section>
 
+<button class="chatbot-toggle" id="chatbotToggle" type="button" aria-label="Open chat with iSecureOne" aria-expanded="false" aria-controls="chatbotPanel">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+  </svg>
+</button>
+<section class="chatbot-panel" id="chatbotPanel" role="dialog" aria-labelledby="chatbotTitle" aria-modal="false" lang="en" dir="ltr" translate="no" hidden>
+  <header class="chatbot-header">
+    <div>
+      <h2 id="chatbotTitle" data-chat-i18n="title">iSecureOne Assistant</h2>
+      <p id="chatbotSubtitle" data-chat-i18n="subtitleBefore">Share your details to start chatting</p>
+    </div>
+    <button class="chatbot-close" id="chatbotClose" type="button" aria-label="Close chat">&times;</button>
+  </header>
+  <form class="chatbot-details" id="chatbotDetails">
+    <p data-chat-i18n="detailsIntro">Please share your contact details before starting. They will be sent to iSecureOne through our contact form service so our team can follow up.</p>
+    <label for="chatbotName"><span data-chat-i18n="nameLabel">Name</span>
+      <input id="chatbotName" name="name" type="text" maxlength="100" autocomplete="name" required />
+    </label>
+    <label for="chatbotEmail"><span data-chat-i18n="emailLabel">Email</span>
+      <input id="chatbotEmail" name="email" type="email" maxlength="254" autocomplete="email" required />
+    </label>
+    <label for="chatbotPhone"><span data-chat-i18n="phoneLabel">Phone number</span>
+      <input id="chatbotPhone" name="phone" type="tel" maxlength="30" autocomplete="tel" pattern="[0-9+ .\-]{7,30}" title="Enter 7 to 30 digits, spaces, + signs, hyphens, or periods." required />
+    </label>
+    <label class="chatbot-consent">
+      <input name="consent" type="checkbox" value="yes" required />
+      <span data-chat-i18n="consent">I agree to share these details with iSecureOne so the team can contact me.</span>
+    </label>
+    <input type="hidden" name="_subject" value="New homepage chatbot visitor" />
+    <input type="hidden" name="source" value="Homepage chatbot" />
+    <p class="chatbot-details-status" id="chatbotDetailsStatus" role="status" aria-live="polite"></p>
+    <button type="submit" data-chat-i18n="continueButton">Continue to chat</button>
+  </form>
+  <div class="chatbot-conversation" id="chatbotConversation" hidden>
+    <div class="chatbot-messages" id="chatbotMessages" aria-live="polite" aria-relevant="additions">
+      <div class="chatbot-message" data-answer-key="welcome"></div>
+    </div>
+    <div class="chatbot-suggestions" id="chatbotSuggestions" aria-label="Suggested questions"></div>
+    <form class="chatbot-form" id="chatbotForm">
+      <label for="chatbotInput" class="visually-hidden" data-chat-i18n="inputLabel">Type your question</label>
+      <input id="chatbotInput" name="question" type="text" placeholder="Type your question..." autocomplete="off" required />
+      <button type="submit" data-chat-i18n="sendButton">Send</button>
+    </form>
+  </div>
+</section>
+
 <footer>
   <div class="footer-top">
     <div class="footer-logo" aria-label="isecureone">
-      <img src="images/isecureone-logo.svg" alt="isecureone" />
+      <img src="/images/isecureone-logo.svg" alt="isecureone" />
     </div>
     <div class="footer-phones">
       <a href="tel:+918105777500"><strong>IN</strong> +91 81057 77500</a>
@@ -491,6 +641,382 @@
     });
   })();
 
+    // Homepage FAQ chatbot
+    (function () {
+      const toggle = document.getElementById('chatbotToggle');
+      const panel = document.getElementById('chatbotPanel');
+      const close = document.getElementById('chatbotClose');
+      const siteHeader = document.getElementById('siteHeader');
+      const detailsForm = document.getElementById('chatbotDetails');
+      const detailsName = document.getElementById('chatbotName');
+      const detailsPhone = document.getElementById('chatbotPhone');
+      const detailsStatus = document.getElementById('chatbotDetailsStatus');
+      const detailsSubmit = detailsForm.querySelector('button[type="submit"]');
+      const conversation = document.getElementById('chatbotConversation');
+      const subtitle = document.getElementById('chatbotSubtitle');
+      const form = document.getElementById('chatbotForm');
+      const input = document.getElementById('chatbotInput');
+      const messages = document.getElementById('chatbotMessages');
+      const suggestions = document.getElementById('chatbotSuggestions');
+      const answerLinks = {
+        services: '/services/',
+        expertise: '/expertise/',
+        regions: '',
+        contact: '/contact/',
+        compliance: '/services/',
+        careers: '/positions/',
+        fallback: '/contact/'
+      };
+      const questionIntents = [
+        ['services', 'expertise', 'regions', 'contact'],
+        ['services', 'services', 'services', 'services'],
+        ['expertise', 'expertise', 'expertise', 'expertise'],
+        ['compliance', 'services', 'services', 'regions'],
+        ['contact', 'careers', 'contact', 'contact']
+      ];
+      const locales = {
+        en: {
+          nav: { home: 'Home', services: 'Services', expertise: 'Expertise', careers: 'Careers', contact: 'Contact' },
+          ui: {
+            title: 'iSecureOne Assistant',
+            subtitleBefore: 'Share your details to start chatting',
+            subtitleAfter: 'Ask about our IAM services',
+            detailsIntro: 'Please share your contact details before starting. They will be sent to iSecureOne through our contact form service so our team can follow up.',
+            nameLabel: 'Name',
+            emailLabel: 'Email',
+            phoneLabel: 'Phone number',
+            phoneTitle: 'Enter 7 to 30 digits, spaces, + signs, hyphens, or periods.',
+            consent: 'I agree to share these details with iSecureOne so the team can contact me.',
+            continueButton: 'Continue to chat',
+            submitting: 'Submitting your details...',
+            submitFailure: 'We could not submit your details (error {status}). Please try again or use our contact page.',
+            networkFailure: 'We could not reach the contact service. Check your connection and try again.',
+            welcome: 'Hi! I can help with our services, expertise, regions, and contact details. Choose a question or type your own.',
+            inputLabel: 'Type your question',
+            inputPlaceholder: 'Type your question...',
+            sendButton: 'Send',
+            suggestionsLabel: 'Suggested questions',
+            openChat: 'Open chat with iSecureOne',
+            closeChat: 'Close chat with iSecureOne',
+            closeChatButton: 'Close chat',
+            contactLink: 'Contact us',
+            learnMore: 'Learn more',
+            fallback: 'I do not have an answer for that yet. Try asking about our services, expertise, regions, compliance, or careers, or visit our contact page.'
+          },
+          answers: {
+            services: 'We provide IAM planning and design, build and deployment, system integration, migrations and modernization, managed services, and customization, including joiner-mover-leaver automation.',
+            expertise: 'Our expertise includes identity governance, access controls, privileged access management, consumer IAM, Zero Trust, and role-based access. Our specialists also work with SailPoint and CyberArk.',
+            regions: 'We serve North America, Asia-Pacific (APAC), and Europe, the Middle East, and Africa (EMEA).',
+            contact: 'You can reach us at +91 81057 77500 (India) or +1 945-267-7042 (US), or use our contact page.',
+            compliance: 'We support governance and compliance programs aligned with NIST, ISO 27001, PCI DSS, and SOC 2.',
+            careers: 'See current opportunities on our Careers page.'
+          },
+          questions: [
+            ['What services do you offer?', 'What IAM expertise do you have?', 'Which regions do you serve?', 'How can I contact you?'],
+            ['Can you help plan our IAM strategy?', 'Do you provide IAM implementation?', 'Can you integrate with our existing systems?', 'Can you migrate a legacy identity platform?'],
+            ['Do you support SailPoint?', 'Can you help with CyberArk or PAM?', 'Do you advise on Zero Trust access?', 'Can you help with access reviews?'],
+            ['Which compliance standards do you support?', 'Do you provide managed IAM support?', 'Can you help automate joiner-mover-leaver processes?', 'What regions do you serve?'],
+            ['How can I speak with an IAM expert?', 'Where can I find career openings?', 'How do I start a project conversation?', 'What should I do if I need more information?']
+          ],
+          keywords: {
+            services: ['service', 'services', 'offer', 'offering', 'help', 'consulting', 'migration', 'managed', 'strategy', 'plan', 'design', 'implementation', 'implement', 'integration', 'integrate', 'modernization', 'modernize', 'onboarding', 'offboarding', 'joiner', 'mover', 'leaver'],
+            expertise: ['expertise', 'identity governance', 'governance', 'access control', 'privileged', 'pam', 'consumer iam', 'zero trust', 'role based', 'sailpoint', 'cyberark', 'access review', 'reviews', 'review'],
+            regions: ['region', 'regions', 'where', 'location', 'country', 'countries', 'global'],
+            contact: ['contact', 'phone', 'email', 'call', 'talk', 'reach', 'number', 'speak', 'expert', 'conversation', 'project', 'information'],
+            compliance: ['compliance', 'audit', 'nist', 'iso', 'pci', 'soc', 'standard', 'standards'],
+            careers: ['career', 'careers', 'job', 'jobs', 'position', 'positions', 'opening', 'openings']
+          }
+        },
+        ar: {
+          nav: { home: 'الرئيسية', services: 'الخدمات', expertise: 'الخبرات', careers: 'الوظائف', contact: 'اتصل بنا' },
+          ui: {
+            title: 'مساعد iSecureOne',
+            subtitleBefore: 'شارك بيانات الاتصال لبدء المحادثة',
+            subtitleAfter: 'اسأل عن خدمات إدارة الهوية والوصول',
+            detailsIntro: 'يرجى مشاركة بيانات الاتصال قبل البدء. ستُرسل إلى iSecureOne عبر خدمة نماذج الاتصال ليتمكن فريقنا من التواصل معك.',
+            nameLabel: 'الاسم',
+            emailLabel: 'البريد الإلكتروني',
+            phoneLabel: 'رقم الهاتف',
+            phoneTitle: 'أدخل من 7 إلى 30 رقمًا أو مسافة أو علامة + أو شرطة أو نقطة.',
+            consent: 'أوافق على مشاركة هذه البيانات مع iSecureOne ليتمكن الفريق من التواصل معي.',
+            continueButton: 'متابعة إلى المحادثة',
+            submitting: 'جارٍ إرسال بياناتك...',
+            submitFailure: 'تعذر إرسال بياناتك (الخطأ {status}). حاول مرة أخرى أو استخدم صفحة الاتصال.',
+            networkFailure: 'تعذر الاتصال بخدمة النماذج. تحقق من اتصالك وحاول مرة أخرى.',
+            welcome: 'مرحبًا! يمكنني مساعدتك بشأن خدماتنا وخبراتنا ومناطق عملنا وطرق التواصل. اختر سؤالًا أو اكتب سؤالك.',
+            inputLabel: 'اكتب سؤالك',
+            inputPlaceholder: 'اكتب سؤالك...',
+            sendButton: 'إرسال',
+            suggestionsLabel: 'أسئلة مقترحة',
+            openChat: 'افتح محادثة iSecureOne',
+            closeChat: 'أغلق محادثة iSecureOne',
+            closeChatButton: 'إغلاق المحادثة',
+            contactLink: 'اتصل بنا',
+            learnMore: 'اعرف المزيد',
+            fallback: 'لا تتوفر لدي إجابة عن ذلك الآن. اسأل عن خدماتنا أو خبراتنا أو مناطق عملنا أو الامتثال أو الوظائف، أو زر صفحة الاتصال.'
+          },
+          answers: {
+            services: 'نقدم تخطيط وتصميم حلول IAM وتنفيذها ودمج الأنظمة وترحيلها وتحديثها وخدماتها المُدارة وتخصيصها، بما في ذلك أتمتة عمليات انضمام الموظفين وتغيير أدوارهم ومغادرتهم.',
+            expertise: 'تشمل خبراتنا حوكمة الهوية وضوابط الوصول وإدارة الوصول المميز وIAM للمستهلكين والوصول وفق مبدأ انعدام الثقة والوصول القائم على الأدوار. كما يعمل متخصصونا مع SailPoint وCyberArk.',
+            regions: 'نقدم خدماتنا في أمريكا الشمالية وآسيا والمحيط الهادئ وأوروبا والشرق الأوسط وأفريقيا.',
+            contact: 'يمكنك الاتصال بنا على ‎+91 81057 77500 (الهند) أو ‎+1 945-267-7042 (الولايات المتحدة)، أو استخدام صفحة الاتصال.',
+            compliance: 'ندعم برامج الحوكمة والامتثال المتوافقة مع NIST وISO 27001 وPCI DSS وSOC 2.',
+            careers: 'اطّلع على الفرص الحالية في صفحة الوظائف.'
+          },
+          questions: [
+            ['ما الخدمات التي تقدمونها؟', 'ما خبراتكم في إدارة الهوية والوصول؟', 'ما المناطق التي تخدمونها؟', 'كيف يمكنني التواصل معكم؟'],
+            ['هل تساعدون في تخطيط استراتيجية IAM؟', 'هل تقدمون تنفيذ حلول IAM؟', 'هل تدمجون الأنظمة الحالية؟', 'هل ترحّلون منصات الهوية القديمة؟'],
+            ['هل تدعمون SailPoint؟', 'هل تساعدون في CyberArk أو PAM؟', 'هل تقدمون استشارات حول انعدام الثقة؟', 'هل تساعدون في مراجعات الوصول؟'],
+            ['ما معايير الامتثال التي تدعمونها؟', 'هل تقدمون دعم IAM مُدارًا؟', 'هل تؤتمتون عمليات انضمام الموظفين وتغيير أدوارهم ومغادرتهم؟', 'ما المناطق التي تعملون فيها؟'],
+            ['كيف أتحدث مع خبير IAM؟', 'أين أجد الوظائف المتاحة؟', 'كيف أبدأ مناقشة مشروع؟', 'كيف أحصل على مزيد من المعلومات؟']
+          ],
+          keywords: {
+            services: ['خدمات', 'خدمة', 'استراتيجية', 'تخطيط', 'تصميم', 'تنفيذ', 'تكامل', 'دمج', 'ترحيل', 'تحديث', 'إدارة', 'أتمتة', 'انضمام', 'مغادرة'],
+            expertise: ['خبرة', 'خبرات', 'حوكمة', 'وصول', 'مميز', 'pam', 'sailpoint', 'cyberark', 'الثقة', 'مراجعة', 'مراجعات', 'أدوار'],
+            regions: ['مناطق', 'منطقة', 'أين', 'بلدان', 'عالمي', 'تخدمون'],
+            contact: ['اتصال', 'تواصل', 'هاتف', 'رقم', 'بريد', 'أتحدث', 'خبير', 'مشروع', 'معلومات'],
+            compliance: ['امتثال', 'تدقيق', 'معايير', 'nist', 'iso', 'pci', 'soc'],
+            careers: ['وظائف', 'وظيفة', 'مهنة', 'توظيف', 'الفرص']
+          }
+        },
+        'fr-FR': {
+          nav: { home: 'Accueil', services: 'Services', expertise: 'Expertise', careers: 'Carrières', contact: 'Contact' },
+          ui: {
+            title: 'Assistant iSecureOne',
+            subtitleBefore: 'Partagez vos coordonnées pour commencer',
+            subtitleAfter: 'Posez vos questions sur nos services IAM',
+            detailsIntro: 'Veuillez partager vos coordonnées avant de commencer. Elles seront transmises à iSecureOne via notre service de formulaire de contact afin que notre équipe puisse vous recontacter.',
+            nameLabel: 'Nom',
+            emailLabel: 'E-mail',
+            phoneLabel: 'Numéro de téléphone',
+            phoneTitle: 'Saisissez 7 à 30 chiffres, espaces, signes +, tirets ou points.',
+            consent: 'J’accepte de partager ces coordonnées avec iSecureOne afin que l’équipe puisse me contacter.',
+            continueButton: 'Continuer vers le chat',
+            submitting: 'Envoi de vos coordonnées...',
+            submitFailure: 'Impossible d’envoyer vos coordonnées (erreur {status}). Réessayez ou utilisez notre page de contact.',
+            networkFailure: 'Impossible de joindre le service de contact. Vérifiez votre connexion et réessayez.',
+            welcome: 'Bonjour ! Je peux vous renseigner sur nos services, expertises, régions et coordonnées. Choisissez une question ou saisissez la vôtre.',
+            inputLabel: 'Saisissez votre question',
+            inputPlaceholder: 'Saisissez votre question...',
+            sendButton: 'Envoyer',
+            suggestionsLabel: 'Questions suggérées',
+            openChat: 'Ouvrir le chat iSecureOne',
+            closeChat: 'Fermer le chat iSecureOne',
+            closeChatButton: 'Fermer le chat',
+            contactLink: 'Nous contacter',
+            learnMore: 'En savoir plus',
+            fallback: 'Je n’ai pas encore de réponse à cette question. Interrogez-moi sur nos services, expertises, régions, conformité ou carrières, ou consultez notre page de contact.'
+          },
+          answers: {
+            services: 'Nous proposons la stratégie et la conception IAM, la mise en œuvre, l’intégration des systèmes, la migration et la modernisation, les services gérés et la personnalisation, y compris l’automatisation des arrivées, changements de poste et départs.',
+            expertise: 'Nos expertises couvrent la gouvernance des identités, les contrôles d’accès, la gestion des accès à privilèges, le CIAM, le Zero Trust et les accès fondés sur les rôles. Nos spécialistes travaillent également avec SailPoint et CyberArk.',
+            regions: 'Nous intervenons en Amérique du Nord, en Asie-Pacifique, en Europe, au Moyen-Orient et en Afrique.',
+            contact: 'Vous pouvez nous appeler au +91 81057 77500 (Inde) ou au +1 945-267-7042 (États-Unis), ou utiliser notre page de contact.',
+            compliance: 'Nous accompagnons les programmes de gouvernance et de conformité alignés sur NIST, ISO 27001, PCI DSS et SOC 2.',
+            careers: 'Consultez les opportunités actuelles sur notre page Carrières.'
+          },
+          questions: [
+            ['Quels services proposez-vous ?', 'Quelles sont vos expertises IAM ?', 'Dans quelles régions intervenez-vous ?', 'Comment vous contacter ?'],
+            ['Pouvez-vous définir notre stratégie IAM ?', 'Proposez-vous la mise en œuvre de solutions IAM ?', 'Pouvez-vous intégrer nos systèmes existants ?', 'Pouvez-vous migrer une ancienne plateforme IAM ?'],
+            ['Prenez-vous en charge SailPoint ?', 'Pouvez-vous nous aider sur CyberArk ou le PAM ?', 'Conseillez-vous sur le Zero Trust ?', 'Pouvez-vous réaliser des revues d’accès ?'],
+            ['Quelles normes de conformité prenez-vous en charge ?', 'Proposez-vous un support IAM géré ?', 'Pouvez-vous automatiser les arrivées et départs ?', 'Dans quelles régions travaillez-vous ?'],
+            ['Comment parler à un expert IAM ?', 'Où trouver vos offres d’emploi ?', 'Comment démarrer une discussion de projet ?', 'Comment obtenir plus d’informations ?']
+          ],
+          keywords: {
+            services: ['service', 'services', 'proposez', 'offre', 'aider', 'migration', 'migrer', 'géré', 'stratégie', 'définir', 'conception', 'mise en œuvre', 'intégration', 'intégrer', 'modernisation', 'automatiser', 'arrivées', 'départs'],
+            expertise: ['expertise', 'gouvernance', 'contrôle', 'privilèges', 'pam', 'ciam', 'zero trust', 'sailpoint', 'cyberark', 'revue', 'accès', 'rôles'],
+            regions: ['région', 'régions', 'intervenez', 'intervenir', 'où', 'pays', 'zone', 'zones'],
+            contact: ['contact', 'téléphone', 'appeler', 'joindre', 'parler', 'expert', 'projet', 'information'],
+            compliance: ['conformité', 'audit', 'norme', 'normes', 'nist', 'iso', 'pci', 'soc'],
+            careers: ['carrière', 'carrières', 'emploi', 'emplois', 'poste', 'offres', 'recrutement']
+          }
+        }
+      };
+      let currentLanguage = 'en';
+      let currentCopy = locales.en;
+      let detailsSubmitted = false;
+      let detailsStatusKey = '';
+      let detailsStatusCode = 0;
+      let suggestionSetIndex = 0;
+
+      function setOpen(open) {
+        panel.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? currentCopy.ui.closeChat : currentCopy.ui.openChat);
+        if (open) (detailsSubmitted ? input : detailsName).focus();
+        else toggle.focus();
+      }
+
+      function renderDetailsStatus() {
+        if (!detailsStatusKey) {
+          detailsStatus.textContent = '';
+          return;
+        }
+        const message = currentCopy.ui[detailsStatusKey];
+        detailsStatus.textContent = detailsStatusKey === 'submitFailure'
+          ? message.replace('{status}', String(detailsStatusCode))
+          : message;
+      }
+
+      function renderBotMessage(message, answerKey, link) {
+        const text = currentCopy.answers[answerKey] || currentCopy.ui[answerKey] || currentCopy.ui.fallback;
+        message.replaceChildren(document.createTextNode(text));
+        if (!link) return;
+        message.appendChild(document.createTextNode(' '));
+        const anchor = document.createElement('a');
+        anchor.href = link;
+        anchor.textContent = link === '/contact/' ? currentCopy.ui.contactLink : currentCopy.ui.learnMore;
+        message.appendChild(anchor);
+      }
+
+      function renderExistingMessages() {
+        messages.querySelectorAll('.chatbot-message:not(.user)').forEach((message) => {
+          const answerKey = message.dataset.answerKey;
+          if (answerKey) renderBotMessage(message, answerKey, message.dataset.link || '');
+        });
+      }
+
+      function renderSuggestions() {
+        suggestions.replaceChildren();
+        currentCopy.questions[suggestionSetIndex].forEach((question, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = question;
+          button.addEventListener('click', () => {
+            submitQuestion(question, questionIntents[suggestionSetIndex][index]);
+            input.focus();
+          });
+          suggestions.appendChild(button);
+        });
+      }
+
+      function applyLanguage(language) {
+        currentLanguage = Object.prototype.hasOwnProperty.call(locales, language) ? language : 'en';
+        currentCopy = locales[currentLanguage];
+        const direction = currentLanguage === 'ar' ? 'rtl' : 'ltr';
+        siteHeader.lang = currentLanguage;
+        siteHeader.dir = direction;
+        panel.lang = currentLanguage;
+        panel.dir = direction;
+
+        siteHeader.querySelectorAll('[data-nav-i18n]').forEach((element) => {
+          const translation = currentCopy.nav[element.dataset.navI18n];
+          if (translation) element.textContent = translation;
+        });
+        panel.querySelectorAll('[data-chat-i18n]').forEach((element) => {
+          const translation = currentCopy.ui[element.dataset.chatI18n];
+          if (translation) element.textContent = translation;
+        });
+
+        close.setAttribute('aria-label', currentCopy.ui.closeChatButton);
+        toggle.setAttribute('aria-label', panel.hidden ? currentCopy.ui.openChat : currentCopy.ui.closeChat);
+        subtitle.textContent = detailsSubmitted ? currentCopy.ui.subtitleAfter : currentCopy.ui.subtitleBefore;
+        input.placeholder = currentCopy.ui.inputPlaceholder;
+        detailsPhone.title = currentCopy.ui.phoneTitle;
+        suggestions.setAttribute('aria-label', currentCopy.ui.suggestionsLabel);
+        renderDetailsStatus();
+        renderExistingMessages();
+        renderSuggestions();
+      }
+
+      detailsForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!detailsForm.reportValidity()) return;
+
+        detailsSubmit.disabled = true;
+        detailsStatusKey = 'submitting';
+        renderDetailsStatus();
+        try {
+          const response = await fetch('https://formspree.io/f/xoewyvyv', {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: new FormData(detailsForm)
+          });
+          if (!response.ok) {
+            detailsStatusKey = 'submitFailure';
+            detailsStatusCode = response.status;
+            renderDetailsStatus();
+            return;
+          }
+
+          detailsSubmitted = true;
+          detailsStatusKey = '';
+          detailsForm.hidden = true;
+          conversation.hidden = false;
+          subtitle.textContent = currentCopy.ui.subtitleAfter;
+          detailsForm.reset();
+          if (!panel.hidden) input.focus();
+        } catch {
+          detailsStatusKey = 'networkFailure';
+          renderDetailsStatus();
+        } finally {
+          detailsSubmit.disabled = false;
+        }
+      });
+
+      function addMessage(text, isUser, link, answerKey) {
+        const message = document.createElement('div');
+        message.className = 'chatbot-message' + (isUser ? ' user' : '');
+        if (isUser) {
+          message.textContent = text;
+        } else {
+          message.dataset.answerKey = answerKey;
+          message.dataset.link = link || '';
+          renderBotMessage(message, answerKey, link || '');
+        }
+        messages.appendChild(message);
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      function answerQuestion(question, selectedIntent) {
+        const normalized = question.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+        const words = new Set(normalized.split(' ').filter(Boolean));
+        let bestMatch = selectedIntent || null;
+        let bestScore = 0;
+
+        if (!bestMatch) {
+          Object.entries(currentCopy.keywords).forEach(([intent, keywords]) => {
+            const score = keywords.reduce((total, keyword) => {
+              const normalizedKeyword = keyword.toLowerCase().normalize('NFC');
+              return total + (normalized.includes(normalizedKeyword) || words.has(normalizedKeyword) ? 1 : 0);
+            }, 0);
+            if (score > bestScore) {
+              bestMatch = intent;
+              bestScore = score;
+            }
+          });
+        }
+
+        const answerKey = bestMatch || 'fallback';
+        addMessage('', false, answerLinks[answerKey], answerKey);
+      }
+
+      function submitQuestion(question, intent) {
+        const trimmed = question.trim();
+        if (!trimmed) return;
+        addMessage(trimmed, true);
+        answerQuestion(trimmed, intent);
+        suggestionSetIndex = (suggestionSetIndex + 1) % currentCopy.questions.length;
+        renderSuggestions();
+      }
+
+      toggle.addEventListener('click', () => setOpen(panel.hidden));
+      close.addEventListener('click', () => setOpen(false));
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        submitQuestion(input.value);
+        form.reset();
+        input.focus();
+      });
+      panel.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setOpen(false);
+      });
+      window.addEventListener('isecureone:languagechange', (event) => {
+        if (event.detail && event.detail.language) applyLanguage(event.detail.language);
+      });
+      applyLanguage('en');
+    })();
+
   // Simple form handling (no backend; message is shown only on this page)
   function handleSubmit(event) {
     event.preventDefault();
@@ -499,6 +1025,7 @@
     event.target.reset();
   }
 </script>
+
 
 </body>
 </html>
