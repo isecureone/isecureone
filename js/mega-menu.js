@@ -254,23 +254,37 @@
       return saved;
     }
 
-    function readCookie(name) {
-      const cookie = document.cookie.split(';').map((value) => value.trim())
-        .find((value) => value.startsWith(name + '='));
-      return cookie ? decodeURIComponent(cookie.slice(name.length + 1)) : '';
+    function getGoogleCookieDomains() {
+      const hostname = window.location.hostname;
+      if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(hostname)) return [];
+
+      const labels = hostname.split('.');
+      const domains = [];
+      for (let index = 0; index < labels.length - 1; index += 1) {
+        domains.push('.' + labels.slice(index).join('.'));
+      }
+      return domains;
     }
 
     function saveGoogleLanguage(language) {
       try {
         const googleCode = languages.find((item) => item.code === language).googleCode;
-        if (googleCode) {
-          document.cookie = 'googtrans=/en/' + googleCode
-            + '; Max-Age=31536000; Path=/; SameSite=Lax';
-          return readCookie('googtrans') === '/en/' + googleCode;
-        }
+        const cookieValue = googleCode ? '/en/' + googleCode : '';
+        const maxAge = googleCode ? 31536000 : 0;
+        const cookie = 'googtrans=' + cookieValue + '; Max-Age=' + maxAge
+          + '; Path=/; SameSite=Lax';
 
-        document.cookie = 'googtrans=; Max-Age=0; Path=/; SameSite=Lax';
-        return !readCookie('googtrans');
+        document.cookie = cookie;
+        getGoogleCookieDomains().forEach((domain) => {
+          document.cookie = cookie + '; Domain=' + domain;
+        });
+
+        const savedValues = document.cookie.split(';').map((value) => value.trim())
+          .filter((value) => value.startsWith('googtrans='))
+          .map((value) => decodeURIComponent(value.slice('googtrans='.length)));
+        return googleCode
+          ? savedValues.length > 0 && savedValues.every((value) => value === cookieValue)
+          : savedValues.length === 0;
       } catch (error) {
         console.warn('Google Translate could not save its language cookie; using in-page translation.', error);
         return false;
