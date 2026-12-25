@@ -240,7 +240,7 @@
   line-height: 1.2;
   white-space: nowrap;
 }
-.site-language-credit a {color: inherit;text-decoration: underline;display: none;}
+.site-language-credit a {color: inherit;text-decoration: underline;}
 .site-language-status:not(:empty) {
   position: absolute;
   right: 8px;
@@ -263,8 +263,7 @@
   height: 1px;
   overflow: hidden;
 }
-iframe.goog-te-banner-frame,
-.goog-te-banner-frame { display: none !important; }
+
 body { top: 0 !important; }
 
 @media (max-width: 1100px) {
