@@ -387,7 +387,7 @@
           pageLanguage: 'en',
           includedLanguages: 'ar,fr',
           autoDisplay: false,
-          layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE
+          layout: window.google.translate.TranslateElement.InlineLayout.HORIZONTAL
         }, 'google_translate_element');
         enableGoogleTranslation();
       } catch (error) {
