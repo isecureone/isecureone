@@ -89,6 +89,20 @@ class CareerApplicationTests(unittest.TestCase):
             count = connection.execute("SELECT COUNT(*) FROM applications").fetchone()[0]
         self.assertEqual(count, 0)
 
+    def test_linkedin_without_scheme_is_saved_as_https(self):
+        response = self.submit_application(linkedin="www.linkedin.com/in/ada")
+
+        self.assertEqual(response.status_code, 201)
+        with closing(sqlite3.connect(self.database)) as connection:
+            linkedin = connection.execute("SELECT linkedin FROM applications").fetchone()[0]
+        self.assertEqual(linkedin, "https://www.linkedin.com/in/ada")
+
+    def test_linkedin_must_still_use_https_and_linkedin_domain(self):
+        for linkedin in ("http://www.linkedin.com/in/ada", "https://example.com/in/ada"):
+            with self.subTest(linkedin=linkedin):
+                response = self.submit_application(linkedin=linkedin)
+                self.assertEqual(response.status_code, 400)
+
     def test_admin_requires_login_and_can_view_and_download_application(self):
         self.submit_application()
         response = self.client.get("/admin")

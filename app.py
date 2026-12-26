@@ -157,6 +157,9 @@ def create_app(test_config=None):
             "linkedin": request.form.get("linkedin", "").strip(),
             "cover_letter": request.form.get("cover_letter", "").strip(),
         }
+        linkedin = values["linkedin"]
+        if linkedin and not re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", linkedin):
+            values["linkedin"] = "https://" + linkedin.lstrip("/")
         required_lengths = {"name": 100, "email": 254, "phone": 30, "location": 100}
         optional_lengths = {"linkedin": 500, "cover_letter": 5000}
         if any(not values[key] or len(values[key]) > limit for key, limit in required_lengths.items()):
@@ -175,7 +178,7 @@ def create_app(test_config=None):
 
             profile = urlparse(values["linkedin"])
             if profile.scheme != "https" or profile.hostname not in {"linkedin.com", "www.linkedin.com"}:
-                return {"success": False, "message": "Please enter a valid HTTPS LinkedIn profile URL."}, 400
+                return {"success": False, "message": "Please enter a LinkedIn profile URL on linkedin.com using HTTPS."}, 400
 
         resume = request.files.get("resume")
         if resume is None or not resume.filename:

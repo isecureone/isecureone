@@ -10,6 +10,7 @@ permalink: /contact/
 <link href="/css/style.css" type="text/css" rel="stylesheet"/>
 <link href="/css/mega-menu.css" type="text/css" rel="stylesheet"/>
 <script src="/js/mega-menu.js" defer></script>
+<script src="/js/site-shell.js" defer></script>
 <script src="https://formspree.io/js/formbutton-v1.min.js" defer></script>
 <script>
   /* paste this line in verbatim */
@@ -53,22 +54,7 @@ permalink: /contact/
 </script>
 </head>
 <body>
-<nav>
-  <div class="nav-brand">
-    <a href="/" class="logo" aria-label="isecureone home"><img src="/images/isecureone-logo.svg" alt="isecureone - Identity &amp; Access Management" /></a>
-    <div class="nav-phones">
-      <a href="tel:+918105777500"><strong>IN</strong> +91 81057 77500</a>
-      <a href="tel:+19452677042"><strong>US</strong> +1 945-267-7042</a>
-    </div>
-  </div>
-  <ul>
-    <li><a href="/">Home</a></li>
-    <li><a href="/services/">Services</a></li>
-    <li><a href="/expertise/">Expertise</a></li>
-    <li><a href="/positions/">Careers</a></li>
-    <li><a href="/contact/" aria-current="page">Contact</a></li>
-  </ul>
-</nav>
+<nav id="siteHeader" data-site-header data-current-section="contact"></nav>
 
 <section class="contact" id="contact">
   <div class="contact-layout">
@@ -150,55 +136,7 @@ permalink: /contact/
   </div>
 </section>
 
-<footer>
-  <div class="footer-top">
-    <div class="footer-logo" aria-label="isecureone">
-      <img src="/images/isecureone-logo.svg" alt="isecureone" />
-    </div>
-    <div class="footer-phones">
-      <a href="tel:+918105777500"><strong>IN</strong> +91 81057 77500</a>
-      <a href="tel:+19452677042"><strong>US</strong> +1 945-267-7042</a>
-    </div>
-  </div>
-
-  <div class="footer-grid">
-    <!-- Replace the bracketed placeholders with your real office details -->
-    <div class="office">
-      <h4>United Kingdom</h4>
-      <p>[UK street address]<br />[City, Postcode]</p>
-    </div>
-    <div class="office">
-      <h4>United States</h4>
-      <p>9603 Custer Rd<br />Plano, Texas 75025</p>
-    </div>
-    <div class="office">
-      <h4>India</h4>
-      <p>IT Park, Hill No: 2, Rushikonda<br />Madhuravada, Visakhapatnam, Andhra Pradesh 530045</p>
-    </div>
-    <div class="footer-connect">
-      <h4 class="connect-title">Follow Us</h4>
-      <div class="social-links" role="group" aria-label="Social media">
-    <!-- Replace each href="#" with your real profile URL -->
-    <a href="#" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.25 9.75h3.83v1.6h.05c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.13V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg>
-    </a>
-    <a href="#" class="social-link" aria-label="X (Twitter)" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg>
-    </a>
-    <a href="#" class="social-link" aria-label="Facebook" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
-    </a>
-    <a href="#" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
-    </a>
-    <a href="#" class="social-link" aria-label="YouTube" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/></svg>
-    </a>
-  </div>
-    </div>
-  </div>
-  <p class="footer-copy">© isecureone. All rights reserved.</p>
-</footer>
+<div data-site-footer></div>
 
 <script>
   // Reveal sections and cards as they scroll into view

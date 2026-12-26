@@ -6,6 +6,7 @@
   const positionSelect = document.getElementById('career-position');
   const status = document.getElementById('career-status');
   const resumeInput = form.querySelector('input[name="resume"]');
+  const linkedinInput = form.querySelector('input[name="linkedin"]');
   const submitButton = form.querySelector('button[type="submit"]');
   let lastApplyButton = null;
   const maxResumeSize = 5 * 1024 * 1024;
@@ -36,6 +37,10 @@
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const linkedin = linkedinInput.value.trim();
+    if (linkedin && !/^[a-z][a-z0-9+.-]*:/i.test(linkedin)) {
+      linkedinInput.value = 'https://' + linkedin.replace(/^\/+/, '');
+    }
     if (!form.reportValidity()) return;
 
     const resume = resumeInput.files[0];

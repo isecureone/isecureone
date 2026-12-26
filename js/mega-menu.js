@@ -653,6 +653,24 @@
     dispatchLanguageChange();
   }
 
-  document.querySelectorAll('nav').forEach(initializeNavigation);
-  initializeLanguageSwitcher();
+  let languageSwitcherInitialized = false;
+
+  function initializeSiteNavigation() {
+    const navs = Array.from(document.querySelectorAll('nav'))
+      .filter((nav) => nav.querySelector(':scope > ul'));
+
+    navs.forEach((nav, index) => {
+      if (nav.dataset.megaMenuInitialized === 'true') return;
+      initializeNavigation(nav, index);
+      nav.dataset.megaMenuInitialized = 'true';
+    });
+
+    if (navs.length && !languageSwitcherInitialized) {
+      initializeLanguageSwitcher();
+      languageSwitcherInitialized = true;
+    }
+  }
+
+  document.addEventListener('isecureone:site-shell-ready', initializeSiteNavigation);
+  initializeSiteNavigation();
 })();

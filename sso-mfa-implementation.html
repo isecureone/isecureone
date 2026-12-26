@@ -11,24 +11,10 @@ permalink: /sso-mfa-implementation/
   <link href="/css/style.css" type="text/css" rel="stylesheet" />
 <link href="/css/mega-menu.css" type="text/css" rel="stylesheet"/>
 <script src="/js/mega-menu.js" defer></script>
+<script src="/js/site-shell.js" defer></script>
 </head>
 <body>
-  <nav>
-    <div class="nav-brand">
-      <a href="/" class="logo" aria-label="iSecureOne home"><img src="/images/isecureone-logo.svg" alt="iSecureOne - Identity &amp; Access Management" /></a>
-      <div class="nav-phones">
-        <a href="tel:+918105777500"><strong>IN</strong> +91 81057 77500</a>
-        <a href="tel:+19452677042"><strong>US</strong> +1 945-267-7042</a>
-      </div>
-    </div>
-    <ul>
-      <li><a href="/">Home</a></li>
-      <li><a href="/services/" aria-current="page">Services</a></li>
-      <li><a href="/expertise/">Expertise</a></li>
-      <li><a href="/positions/">Careers</a></li>
-      <li><a href="/contact/">Contact</a></li>
-    </ul>
-  </nav>
+  <nav id="siteHeader" data-site-header data-current-section="services"></nav>
   <main class="service-detail">
     <div class="service-detail-inner">
       <p class="service-breadcrumb"><a href="/services/#service-directory">All services</a><span aria-hidden="true"> / </span>Authentication &amp; Access</p>
@@ -47,6 +33,6 @@ permalink: /sso-mfa-implementation/
       </div>
     </div>
   </main>
-  <footer class="service-footer"><p>&copy; iSecureOne. All rights reserved.</p></footer>
+  <div data-site-footer></div>
 </body>
 </html>
