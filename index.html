@@ -139,6 +139,7 @@ permalink: /
 </style>
 <script src="/js/mega-menu.js" defer></script>
 <script src="/js/site-shell.js" defer></script>
+<script src="/js/home-services-carousel.js" defer></script>
 </head>
 <body>
 <nav id="siteHeader" data-site-header data-current-section="home"></nav>
@@ -146,28 +147,65 @@ permalink: /
 <header class="hero" id="home">
 <div class="hero-row">
   <div class="hero-text">
-    <h1>Securing Identity.<br /><span>Protecting Access.</span></h1>
-    <p>Enterprise identity, access and security architecture built for scale, compliance and Zero Trust.</p>
+    <div class="hero-copy" data-service-hero-copy>
+      <h1>
+        <span class="hero-title-primary" data-service-hero-first>Securing Identity.</span>
+        <span class="hero-title-highlight" data-service-hero-second>Protecting Access.</span>
+      </h1>
+      <p data-service-hero-description>Enterprise identity, access and security architecture built for scale, compliance and Zero Trust.</p>
+    </div>
     <div class="hero-buttons">
       <a href="/services/" class="btn btn-primary">Explore Services</a>
       <a href="/contact/" class="btn btn-outline">Contact Us</a>
     </div>
   </div>
-  <div class="hero-visual" aria-hidden="true">
-    <svg class="secure-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-      <circle class="ring ring-1" cx="200" cy="200" r="170" />
-      <circle class="ring ring-2" cx="200" cy="200" r="135" />
-      <path class="shield-fill" d="M200 70 L300 105 L300 195 C300 265 255 316 200 336 C145 316 100 265 100 195 L100 105 Z" />
-      <path class="shield" d="M200 70 L300 105 L300 195 C300 265 255 316 200 336 C145 316 100 265 100 195 L100 105 Z" />
-      <g class="lock">
-        <path class="shackle" d="M178 196 L178 176 C178 156 222 156 222 176 L222 196" />
-        <rect class="body" x="164" y="194" width="72" height="62" rx="10" />
-        <circle class="keyhole" cx="200" cy="218" r="7" />
-        <rect class="keyhole" x="197" y="222" width="6" height="16" rx="3" />
-      </g>
-      <circle class="scan-dot" cx="200" cy="200" r="6" />
-    </svg>
-    <div class="secure-label">SECURE</div>
+  <div class="hero-visual hero-services" role="region" aria-roledescription="carousel" aria-label="Featured iSecureOne services">
+    <div class="hero-services-scene">
+      <div class="hero-services-ring" id="hero-services-ring">
+        <article class="hero-service-card" data-active="true" data-hero-first="Securing Identity." data-hero-second="Protecting Access." role="group" aria-roledescription="slide" aria-label="1 of 5">
+          <div class="hero-service-icon" aria-hidden="true">🛡️</div>
+          <p class="hero-service-kicker">Identity architecture</p>
+          <h2>IAM &amp; CIAM Architecture</h2>
+          <p class="hero-service-summary">Design secure workforce and customer identity for scale and better user experiences.</p>
+          <a href="/services/" class="hero-service-link">Explore services <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="hero-service-card" aria-hidden="true" data-hero-first="Govern Every Identity." data-hero-second="Automate Every Review." role="group" aria-roledescription="slide" aria-label="2 of 5">
+          <div class="hero-service-icon" aria-hidden="true">✅</div>
+          <p class="hero-service-kicker">Governance &amp; lifecycle</p>
+          <h2>Identity Governance</h2>
+          <p class="hero-service-summary">Automate access reviews, joiner-mover-leaver workflows, and policy enforcement.</p>
+          <a href="/services/" class="hero-service-link" tabindex="-1">Explore services <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="hero-service-card" aria-hidden="true" data-hero-first="Protect Privileged Access." data-hero-second="Control Every Session." role="group" aria-roledescription="slide" aria-label="3 of 5">
+          <div class="hero-service-icon" aria-hidden="true">🔐</div>
+          <p class="hero-service-kicker">Privileged access</p>
+          <h2>Privileged Access Management</h2>
+          <p class="hero-service-summary">Protect sensitive accounts with vaulting, session controls, and least privilege.</p>
+          <a href="/services/" class="hero-service-link" tabindex="-1">Explore services <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="hero-service-card" aria-hidden="true" data-hero-first="Simplify Sign-In." data-hero-second="Strengthen Every Connection." role="group" aria-roledescription="slide" aria-label="4 of 5">
+          <div class="hero-service-icon" aria-hidden="true">🌐</div>
+          <p class="hero-service-kicker">Authentication &amp; access</p>
+          <h2>Federation, SSO &amp; MFA</h2>
+          <p class="hero-service-summary">Connect applications with modern sign-on and strong authentication.</p>
+          <a href="/services/" class="hero-service-link" tabindex="-1">Explore services <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="hero-service-card" aria-hidden="true" data-hero-first="Verify Every Request." data-hero-second="Build Zero Trust." role="group" aria-roledescription="slide" aria-label="5 of 5">
+          <div class="hero-service-icon" aria-hidden="true">🧭</div>
+          <p class="hero-service-kicker">Modern security</p>
+          <h2>Zero Trust &amp; RBAC</h2>
+          <p class="hero-service-summary">Apply role-based access and continuously verify every identity and request.</p>
+          <a href="/services/" class="hero-service-link" tabindex="-1">Explore services <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+    <div class="hero-services-controls" aria-label="Service carousel controls">
+      <button class="hero-service-arrow" type="button" data-service-previous aria-label="Previous service">‹</button>
+      <div class="hero-service-dots" data-service-dots role="group" aria-label="Choose a featured service"></div>
+      <button class="hero-service-arrow" type="button" data-service-next aria-label="Next service">›</button>
+      <button class="hero-service-pause" type="button" data-service-pause aria-label="Pause service carousel" aria-pressed="false">Pause</button>
+    </div>
+    <p class="visually-hidden" data-service-status aria-live="polite" aria-atomic="true"></p>
   </div>
 </div>
 
