@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Applications | iSecureOne recruitment</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #f4f7fb; color: #18304b; font: 15px Arial, sans-serif; }
+    main { max-width: 1100px; margin: 32px auto; padding: 28px; background: #fff; border: 1px solid #d7e0eb; border-radius: 10px; }
+    header, .pagination { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    h1 { margin: 0; font-size: 1.6rem; }
+    table { width: 100%; margin-top: 24px; border-collapse: collapse; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    th { background: #f7f9fc; }
+    a { color: #0876a8; }
+    button { padding: 8px 12px; border: 1px solid #0876a8; border-radius: 5px; background: #fff; color: #0876a8; font: inherit; cursor: pointer; }
+    .pagination { margin-top: 20px; }
+    .empty { margin: 32px 0; }
+    @media (max-width: 700px) { main { padding: 18px; overflow-x: auto; } table { min-width: 650px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Career applications</h1>
+        <p>{{ total }} application{{ '' if total == 1 else 's' }} received</p>
+      </div>
+      <form method="post" action="{{ url_for('admin_logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit">Sign out</button>
+      </form>
+    </header>
+    {% if applications %}
+      <table>
+        <thead><tr><th>Applicant</th><th>Email</th><th>Role</th><th>Experience</th><th>Submitted (UTC)</th></tr></thead>
+        <tbody>
+          {% for item in applications %}
+            <tr>
+              <td><a href="{{ url_for('admin_application', application_id=item.id) }}">{{ item.name }}</a></td>
+              <td><a href="mailto:{{ item.email }}">{{ item.email }}</a></td>
+              <td>{{ item.position }}</td>
+              <td>{{ item.experience }}</td>
+              <td>{{ item.submitted_at }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="empty">No applications have been submitted yet.</p>
+    {% endif %}
+    <nav class="pagination" aria-label="Application pages">
+      {% if page > 1 %}<a href="{{ url_for('admin_applications', page=page - 1) }}">Previous</a>{% else %}<span></span>{% endif %}
+      <span>Page {{ page }} of {{ page_count }}</span>
+      {% if page < page_count %}<a href="{{ url_for('admin_applications', page=page + 1) }}">Next</a>{% else %}<span></span>{% endif %}
+    </nav>
+  </main>
+</body>
+</html>

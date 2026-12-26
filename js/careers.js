@@ -55,7 +55,7 @@
     }
 
     submitButton.disabled = true;
-    showStatus('Sending your application to HR…', '');
+    showStatus('Saving your application securely…', '');
 
     try {
       const response = await fetch(form.action, {
@@ -65,7 +65,7 @@
       });
       const result = await response.json();
       if (!response.ok || !result.success) {
-        showStatus(result.message || 'Your application could not be sent. Please try again later.', 'error');
+        showStatus(result.message || 'Your application could not be saved. Please try again later.', 'error');
         return;
       }
 
@@ -73,7 +73,7 @@
       form.reset();
     } catch (error) {
       console.error('Career application submission failed.', error);
-      showStatus('Your application could not be sent. Please try again later.', 'error');
+      showStatus('Your application could not be saved. Please try again later.', 'error');
     } finally {
       submitButton.disabled = false;
     }

@@ -46,8 +46,8 @@ permalink: /positions/
 
   <section class="career-application" id="career-application" aria-labelledby="application-title" hidden>
     <h2 id="application-title">Apply for a role</h2>
-    <p class="career-privacy">Your application and resume will be emailed to <a href="mailto:hr@isecureone.com">hr@isecureone.com</a> for recruitment consideration.</p>
-    <form id="career-form" class="career-form" action="#" data-api-url="" method="post" enctype="multipart/form-data">
+    <p class="career-privacy">Your application details and resume will be stored securely for recruitment consideration.</p>
+    <form id="career-form" class="career-form" action="/api/applications" method="post" enctype="multipart/form-data">
       <label class="career-field">Full name
         <input type="text" name="name" autocomplete="name" maxlength="100" required />
       </label>
@@ -84,14 +84,14 @@ permalink: /positions/
       </label>
       <label class="career-field career-field-wide">Resume (PDF, DOC, or DOCX; max 5 MB)
         <input type="file" name="resume" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="resume-help" required />
-        <span class="career-help" id="resume-help">Your file is sent directly to HR and is not stored by this form.</span>
+        <span class="career-help" id="resume-help">Your file is stored securely with your application and is accessible only to recruitment administrators.</span>
       </label>
       <label class="career-field career-field-wide">Cover letter (optional)
         <textarea name="cover_letter" rows="5" maxlength="5000"></textarea>
       </label>
       <label class="career-consent career-field-wide">
         <input type="checkbox" name="consent" value="yes" required />
-        <span>I agree to have my application details and resume sent to iSecureOne HR for recruitment consideration.</span>
+        <span>I agree to have my application details and resume stored for iSecureOne HR's recruitment consideration.</span>
       </label>
       <p class="career-status career-field-wide" id="career-status" role="status" aria-live="polite"></p>
       <div class="career-actions career-field-wide">

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ application.name }} | iSecureOne recruitment</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #f4f7fb; color: #18304b; font: 15px Arial, sans-serif; }
+    main { max-width: 760px; margin: 32px auto; padding: 28px; background: #fff; border: 1px solid #d7e0eb; border-radius: 10px; }
+    h1 { margin-top: 0; }
+    dl { display: grid; grid-template-columns: minmax(150px, 1fr) 2fr; gap: 12px 20px; }
+    dt { font-weight: bold; }
+    dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+    a { color: #0876a8; }
+    .actions { display: flex; justify-content: space-between; margin-top: 28px; }
+    @media (max-width: 500px) { dl { grid-template-columns: 1fr; gap: 5px; } dd { margin-bottom: 12px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Application from {{ application.name }}</h1>
+    <dl>
+      <dt>Email</dt><dd><a href="mailto:{{ application.email }}">{{ application.email }}</a></dd>
+      <dt>Phone</dt><dd>{{ application.phone }}</dd>
+      <dt>Location</dt><dd>{{ application.location }}</dd>
+      <dt>Role</dt><dd>{{ application.position }}</dd>
+      <dt>Relevant experience</dt><dd>{{ application.experience }}</dd>
+      <dt>LinkedIn</dt><dd>{% if application.linkedin %}<a href="{{ application.linkedin }}" rel="noopener noreferrer">{{ application.linkedin }}</a>{% else %}Not provided{% endif %}</dd>
+      <dt>Cover letter</dt><dd>{{ application.cover_letter or 'Not provided' }}</dd>
+      <dt>Consent</dt><dd>{{ 'Agreed' if application.consent else 'Not recorded' }}</dd>
+      <dt>Resume</dt><dd><a href="{{ url_for('admin_resume', application_id=application.id) }}">{{ application.resume_filename }}</a></dd>
+      <dt>Submitted (UTC)</dt><dd>{{ application.submitted_at }}</dd>
+    </dl>
+    <nav class="actions">
+      <a href="{{ url_for('admin_applications') }}">Back to applications</a>
+      <form method="post" action="{{ url_for('admin_logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit">Sign out</button>
+      </form>
+    </nav>
+  </main>
+</body>
+</html>
