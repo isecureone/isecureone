@@ -1012,7 +1012,7 @@
   .service-directory-group a:focus-visible { color: var(--brand); text-decoration: underline; }
   .service-detail {
     min-height: 75vh;
-    padding: 100px 6% 80px;
+    padding: 130px 6% 80px;
     background: linear-gradient(135deg, var(--brand-light), #fff 70%);
   }
   .service-detail-inner { max-width: 1000px; margin: 0 auto; }
