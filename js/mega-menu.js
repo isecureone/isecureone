@@ -63,6 +63,117 @@
     }
   ];
 
+  const industryTiers = [
+    {
+      title: 'Tier 1: Highest Priority',
+      industries: [
+        ['Banking & Financial Services', '/industries/banking-financial-services/'],
+        ['Healthcare', '/industries/healthcare/'],
+        ['Pharmaceutical', '/industries/pharmaceutical/'],
+        ['Government', '/industries/government/'],
+        ['Insurance', '/industries/insurance/']
+      ]
+    },
+    {
+      title: 'Tier 2: Strong Potential',
+      industries: [
+        ['IT Services', '/industries/it-services/'],
+        ['Manufacturing', '/industries/manufacturing/'],
+        ['Telecom', '/industries/telecom/'],
+        ['Retail & E-Commerce', '/industries/retail-e-commerce/'],
+        ['Real Estate', '/industries/real-estate/']
+      ]
+    },
+    {
+      title: 'Tier 3: Opportunistic',
+      industries: [
+        ['Education', '/industries/education/'],
+        ['Hospitality', '/industries/hospitality/'],
+        ['Logistics', '/industries/logistics/'],
+        ['Media & Entertainment', '/industries/media-entertainment/']
+      ]
+    }
+  ];
+
+  const whatWeDoCategories = [
+    {
+      label: 'AI Solution and Services',
+      children: [
+        'Agentic AI & Automation',
+        'Data & AI Strategy',
+        'AI Products & Solutions',
+        'AI-Powered Insights & Analytics Services'
+      ]
+    },
+    {
+      label: 'Data Engineering',
+      children: [
+        'Data Advisory',
+        'Data & Analytics',
+        'Data Transformation',
+        'Data Visualization',
+        'Digital Twins / IOT / IIOT'
+      ]
+    },
+    {
+      label: 'Cloud Services & Management',
+      children: [
+        'Cloud Advisory',
+        'Cloud Migration'
+      ]
+    },
+    {
+      label: 'Cyber Security',
+      children: [
+        'Cyber Security Advisory',
+        'Cyber Security Defence & SOC',
+        'Cyber Security Services',
+        'Cyber Security Strategy'
+      ]
+    },
+    {
+      label: 'Applications Development',
+      children: [
+        'DevSecOps',
+        'Application Modernization',
+        'Legacy Application Migration',
+        'Managed Application Services',
+        'Software Engineering'
+      ]
+    },
+    {
+      label: 'Enterprise Solutions',
+      children: [
+        'ERP & CRM Implementation',
+        'SAP Implementation'
+      ]
+    },
+    {
+      label: 'Process Automation',
+      children: [
+        'Robotic Process Automation',
+        'Chatbots'
+      ]
+    },
+    {
+      label: 'Software Testing',
+      children: [
+        'Automated Testing',
+        'Manual Testing',
+        'Performance Testing',
+        'Verification & Validation Services'
+      ]
+    },
+    {
+      label: 'Professional Services',
+      children: [
+        'Squad Hiring & Staff Augmentation',
+        'Project & Product Management',
+        'Managed Service'
+      ]
+    }
+  ];
+
   function createMegaMenu() {
     const menu = document.createElement('div');
     menu.className = 'mega';
@@ -107,12 +218,94 @@
     return menu;
   }
 
+  function createIndustriesMegaMenu() {
+    const menu = document.createElement('div');
+    menu.className = 'mega industries-mega';
+    menu.setAttribute('aria-label', 'Industries');
+
+    const inner = document.createElement('div');
+    inner.className = 'mega-inner industries-inner';
+
+    industryTiers.forEach((tier) => {
+      const column = document.createElement('div');
+      column.className = 'mega-col';
+
+      const heading = document.createElement('h3');
+      heading.textContent = tier.title;
+      column.appendChild(heading);
+
+      const list = document.createElement('ul');
+      tier.industries.forEach(([label, href]) => {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = href;
+        link.textContent = label;
+        item.appendChild(link);
+        list.appendChild(item);
+      });
+
+      column.appendChild(list);
+      inner.appendChild(column);
+    });
+
+    menu.appendChild(inner);
+    return menu;
+  }
+
+  function createWhatWeDoMenu(index) {
+    const menu = document.createElement('div');
+    menu.className = 'mega what-we-do-mega';
+    menu.setAttribute('aria-label', 'What We Do');
+
+    const list = document.createElement('ul');
+    list.className = 'what-we-do-list';
+    whatWeDoCategories.forEach((category, categoryIndex) => {
+      const item = document.createElement('li');
+      if (category.children) {
+        item.className = 'what-we-do-category';
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'what-we-do-row what-we-do-category-toggle';
+        toggle.setAttribute('aria-haspopup', 'true');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-controls', 'what-we-do-submenu-' + index + '-' + categoryIndex);
+        toggle.textContent = category.label;
+
+        const submenu = document.createElement('ul');
+        submenu.className = 'what-we-do-submenu';
+        submenu.id = 'what-we-do-submenu-' + index + '-' + categoryIndex;
+        submenu.setAttribute('aria-label', category.label);
+        category.children.forEach((child) => {
+          const childItem = document.createElement('li');
+          const childLink = document.createElement('a');
+          childLink.href = '/services/#service-directory';
+          childLink.textContent = child;
+          childItem.appendChild(childLink);
+          submenu.appendChild(childItem);
+        });
+
+        item.append(toggle, submenu);
+      } else {
+        const link = document.createElement('a');
+        link.className = 'what-we-do-row';
+        link.href = '/services/#service-directory';
+        link.textContent = category.label;
+        item.appendChild(link);
+      }
+      list.appendChild(item);
+    });
+
+    menu.appendChild(list);
+    return menu;
+  }
+
   function initializeNavigation(nav, index) {
     const navList = nav.querySelector(':scope > ul');
     if (!navList) return;
 
     const serviceLink = Array.from(navList.querySelectorAll(':scope > li > a[href="/services/"]'))[0];
     if (!serviceLink) return;
+    const industriesLink = Array.from(navList.querySelectorAll(':scope > li > a[href="/industries/"]'))[0];
 
     const serviceItem = serviceLink.parentElement;
     serviceItem.classList.add('has-mega');
@@ -125,6 +318,34 @@
     menu.id = 'services-mega-' + index;
     serviceItem.appendChild(menu);
 
+    const industriesItem = industriesLink && industriesLink.parentElement;
+    if (industriesItem) {
+      industriesItem.classList.add('has-mega');
+      industriesItem.classList.add('industries-nav-item');
+      industriesLink.classList.add('mega-toggle');
+      industriesLink.setAttribute('aria-haspopup', 'true');
+      industriesLink.setAttribute('aria-expanded', 'false');
+      industriesLink.setAttribute('aria-controls', 'industries-mega-' + index);
+
+      const industriesMenu = createIndustriesMegaMenu();
+      industriesMenu.id = 'industries-mega-' + index;
+      industriesItem.appendChild(industriesMenu);
+    }
+
+    const whatWeDoLink = navList.querySelector(':scope > li > a[data-what-we-do-menu]');
+    const whatWeDoItem = whatWeDoLink && whatWeDoLink.parentElement;
+    if (whatWeDoItem) {
+      whatWeDoItem.classList.add('has-mega', 'what-we-do-nav-item');
+      whatWeDoLink.classList.add('mega-toggle');
+      whatWeDoLink.setAttribute('aria-haspopup', 'true');
+      whatWeDoLink.setAttribute('aria-expanded', 'false');
+      whatWeDoLink.setAttribute('aria-controls', 'what-we-do-menu-' + index);
+
+      const whatWeDoMenu = createWhatWeDoMenu(index);
+      whatWeDoMenu.id = 'what-we-do-menu-' + index;
+      whatWeDoItem.appendChild(whatWeDoMenu);
+    }
+
     const menuButton = document.createElement('button');
     menuButton.type = 'button';
     menuButton.className = 'nav-menu-toggle';
@@ -134,9 +355,53 @@
     nav.insertBefore(menuButton, navList);
 
     const isSmallScreen = () => window.matchMedia('(max-width: 680px)').matches;
+    const closeWhatWeDoSubmenus = () => {
+      if (!whatWeDoItem) return;
+      whatWeDoItem.querySelectorAll('.what-we-do-category.open').forEach((item) => {
+        item.classList.remove('open', 'opens-left');
+        item.querySelector('.what-we-do-category-toggle').setAttribute('aria-expanded', 'false');
+      });
+    };
     const setServiceMenuOpen = (open) => {
       serviceItem.classList.toggle('open', open);
       serviceLink.setAttribute('aria-expanded', String(open));
+      if (open && industriesItem) {
+        industriesItem.classList.remove('open');
+        industriesLink.setAttribute('aria-expanded', 'false');
+      }
+      if (open && whatWeDoItem) {
+        whatWeDoItem.classList.remove('open');
+        whatWeDoLink.setAttribute('aria-expanded', 'false');
+        closeWhatWeDoSubmenus();
+      }
+    };
+    const setIndustriesMenuOpen = (open) => {
+      if (!industriesItem) return;
+      industriesItem.classList.toggle('open', open);
+      industriesLink.setAttribute('aria-expanded', String(open));
+      if (open) {
+        serviceItem.classList.remove('open');
+        serviceLink.setAttribute('aria-expanded', 'false');
+        if (whatWeDoItem) {
+          whatWeDoItem.classList.remove('open');
+          whatWeDoLink.setAttribute('aria-expanded', 'false');
+          closeWhatWeDoSubmenus();
+        }
+      }
+    };
+    const setWhatWeDoMenuOpen = (open) => {
+      if (!whatWeDoItem) return;
+      whatWeDoItem.classList.toggle('open', open);
+      whatWeDoLink.setAttribute('aria-expanded', String(open));
+      if (!open) closeWhatWeDoSubmenus();
+      if (open) {
+        serviceItem.classList.remove('open');
+        serviceLink.setAttribute('aria-expanded', 'false');
+        if (industriesItem) {
+          industriesItem.classList.remove('open');
+          industriesLink.setAttribute('aria-expanded', 'false');
+        }
+      }
     };
     const setNavigationOpen = (open) => {
       nav.classList.toggle('site-nav-open', open);
@@ -165,6 +430,98 @@
       if (!serviceItem.contains(event.relatedTarget) && !isSmallScreen()) setServiceMenuOpen(false);
     });
 
+    if (industriesItem) {
+      industriesLink.addEventListener('click', (event) => {
+        event.preventDefault();
+        if (isSmallScreen()) {
+          setIndustriesMenuOpen(!industriesItem.classList.contains('open'));
+        } else {
+          setIndustriesMenuOpen(true);
+        }
+      });
+
+      industriesItem.addEventListener('mouseenter', () => {
+        if (!isSmallScreen()) setIndustriesMenuOpen(true);
+      });
+      industriesItem.addEventListener('mouseleave', () => {
+        if (!isSmallScreen()) setIndustriesMenuOpen(false);
+      });
+      industriesItem.addEventListener('focusin', () => {
+        if (!isSmallScreen()) setIndustriesMenuOpen(true);
+      });
+      industriesItem.addEventListener('focusout', (event) => {
+        if (!industriesItem.contains(event.relatedTarget) && !isSmallScreen()) {
+          setIndustriesMenuOpen(false);
+        }
+      });
+    }
+
+    if (whatWeDoItem) {
+      whatWeDoLink.addEventListener('click', (event) => {
+        event.preventDefault();
+        if (isSmallScreen()) {
+          setWhatWeDoMenuOpen(!whatWeDoItem.classList.contains('open'));
+        } else {
+          setWhatWeDoMenuOpen(true);
+        }
+      });
+
+      whatWeDoItem.addEventListener('mouseenter', () => {
+        if (!isSmallScreen()) setWhatWeDoMenuOpen(true);
+      });
+      whatWeDoItem.addEventListener('mouseleave', () => {
+        if (!isSmallScreen()) setWhatWeDoMenuOpen(false);
+      });
+      whatWeDoItem.addEventListener('focusin', () => {
+        if (!isSmallScreen()) setWhatWeDoMenuOpen(true);
+      });
+      whatWeDoItem.addEventListener('focusout', (event) => {
+        if (!whatWeDoItem.contains(event.relatedTarget) && !isSmallScreen()) {
+          setWhatWeDoMenuOpen(false);
+        }
+      });
+
+      whatWeDoItem.querySelectorAll('.what-we-do-category').forEach((categoryItem) => {
+        const categoryToggle = categoryItem.querySelector('.what-we-do-category-toggle');
+        if (!categoryToggle) return;
+
+        const setCategoryOpen = (open) => {
+          categoryItem.classList.toggle('open', open);
+          categoryToggle.setAttribute('aria-expanded', String(open));
+          const submenu = categoryItem.querySelector('.what-we-do-submenu');
+          const submenuWidth = parseFloat(window.getComputedStyle(submenu).minWidth) || 0;
+          const bounds = categoryItem.getBoundingClientRect();
+          const roomRight = window.innerWidth - bounds.right;
+          const roomLeft = bounds.left;
+          categoryItem.classList.toggle(
+            'opens-left',
+            open && !isSmallScreen() && roomRight < submenuWidth + 8 && roomLeft >= submenuWidth + 8
+          );
+        };
+        categoryToggle.addEventListener('click', () => {
+          if (isSmallScreen()) {
+            setCategoryOpen(!categoryItem.classList.contains('open'));
+          } else {
+            setCategoryOpen(true);
+          }
+        });
+        categoryItem.addEventListener('mouseenter', () => {
+          if (!isSmallScreen()) setCategoryOpen(true);
+        });
+        categoryItem.addEventListener('mouseleave', () => {
+          if (!isSmallScreen()) setCategoryOpen(false);
+        });
+        categoryItem.addEventListener('focusin', () => {
+          if (!isSmallScreen()) setCategoryOpen(true);
+        });
+        categoryItem.addEventListener('focusout', (event) => {
+          if (!categoryItem.contains(event.relatedTarget) && !isSmallScreen()) {
+            setCategoryOpen(false);
+          }
+        });
+      });
+    }
+
     menuButton.addEventListener('click', () => {
       setNavigationOpen(!nav.classList.contains('site-nav-open'));
     });
@@ -172,6 +529,12 @@
     document.addEventListener('click', (event) => {
       if (serviceItem.classList.contains('open') && !serviceItem.contains(event.target)) {
         setServiceMenuOpen(false);
+      }
+      if (industriesItem && industriesItem.classList.contains('open') && !industriesItem.contains(event.target)) {
+        setIndustriesMenuOpen(false);
+      }
+      if (whatWeDoItem && whatWeDoItem.classList.contains('open') && !whatWeDoItem.contains(event.target)) {
+        setWhatWeDoMenuOpen(false);
       }
       if (nav.classList.contains('site-nav-open') && !nav.contains(event.target)) {
         setNavigationOpen(false);
@@ -181,6 +544,8 @@
     document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape') return;
       setServiceMenuOpen(false);
+      setIndustriesMenuOpen(false);
+      setWhatWeDoMenuOpen(false);
       setNavigationOpen(false);
     });
   }
@@ -349,7 +714,7 @@
       languageControls.forEach((control) => {
         const selectedLanguage = languages.find((language) => language.code === activeLanguage) || languages[0];
         control.flag.replaceChildren(createFlag(selectedLanguage.flag));
-        control.label.textContent = selectedLanguage.label;
+        control.label.textContent = '';
         control.toggle.setAttribute('aria-label', 'Choose language: ' + selectedLanguage.label);
         control.options.forEach(({ element, language }) => {
           element.setAttribute('aria-selected', String(language.code === activeLanguage));
@@ -536,10 +901,7 @@
         option.setAttribute('role', 'option');
         option.setAttribute('tabindex', '-1');
         option.append(createFlag(language.flag));
-
-        const optionLabel = document.createElement('span');
-        optionLabel.textContent = language.label;
-        option.appendChild(optionLabel);
+        option.setAttribute('aria-label', language.label);
         option.addEventListener('click', () => {
           closeLanguageMenu(control, true);
           selectLanguage(language.code);

@@ -46,11 +46,12 @@
   .logo { display: inline-flex; align-items: center; }
   .logo img { height: 60px; width: auto; display: block; }
   .nav-brand { display: flex; align-items: center; gap: 28px; }
-  .nav-phones { display: flex; gap: 18px; font-size: 0.82rem; color: var(--grey); white-space: nowrap; }
-  .nav-phones a { display: inline-flex; align-items: center; gap: 4px; transition: color 0.2s ease; }
+  .nav-phones { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font-size: 0.82rem; color: var(--grey); white-space: nowrap; }
+  .nav-phones a { display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s ease; }
   .nav-phones a strong { color: var(--brand); font-weight: 700; }
   .ph-icon { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-  .flag { font-size: 1rem; line-height: 1; }
+  .flag { width: 22px; height: 15px; display: inline-flex; line-height: 1; flex-shrink: 0; }
+  .flag svg { width: 100%; height: 100%; display: block; }
   .nav-phones a:hover { color: var(--brand); }
   nav ul { display: flex; gap: 28px; list-style: none; }
   nav ul a { font-size: 0.95rem; position: relative; }
@@ -1131,6 +1132,7 @@
     border: 1px solid var(--border);
     border-radius: 14px;
   }
+  .service-directory-group h2,
   .service-directory-group h3 {
     margin-bottom: 12px;
     padding-bottom: 10px;
